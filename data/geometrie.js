@@ -11,27 +11,32 @@
       "subtitle": "Vektoren, Geraden, Ebenen, Matrizen",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Beschreibung räumlicher Objekte durch Vektoren, Geraden und Ebenen im $\\mathbb{R}^3$ sowie Modellierung mehrstufiger Prozesse mithilfe linearer Gleichungssysteme und Übergangsmatrizen.",
+      "summary": "Die Analytische Geometrie und Lineare Algebra verbindet räumliches Vorstellungsvermögen in $\\mathbb{R}^3$ mit algebraischer Präzision durch Vektoren, Geraden, Ebenen und Matrizen. Im eA-Abitur reichen die Aufgaben von der Beschreibung realer Bauwerke und Flugbahnen bis hin zur Analyse von Markow-Prozessen und Parameter-LGS.",
       "competencies": [
-        "Lagebeziehungen und Schnittgebilde bestimmen",
-        "Winkel und Abstände (auch windschiefe Geraden) berechnen",
-        "Mehrstufige Prozesse mit Matrizen modellieren"
+        "Geometrische Figuren im $\\mathbb{R}^3$ (Rechteck, Pyramide, Prisma) vektoriell nachweisen und vermessen",
+        "Geraden- und Ebenengleichungen flexibel zwischen Parameter- und Koordinatenform umwandeln",
+        "Lagebeziehungen, Schnittwinkel und Abstände (Punkt, Gerade, Ebene) zielgerichtet berechnen",
+        "Mehrstufige Prozesse mithilfe von Übergangsmatrizen, Inversen und Fixvektoren analysieren"
       ],
       "definitions": [
         {
-          "term": "Analytische Geometrie",
-          "text": "Geometrische Objekte im Raum werden in Koordinaten und Vektorgleichungen übersetzt und algebraisch gelöst."
+          "term": "Räumliche Objekte vs. Koordinatengleichungen",
+          "text": "Geraden werden im Raum stets als Parametergleichung angegeben; Ebenen lassen sich sowohl in Parameterform (über Punkt + zwei Richtungen) als auch kompakt als Koordinatengleichung über den Normalenvektor $\\vec{n}$ beschreiben."
         },
         {
-          "term": "Lineare Algebra",
-          "text": "Lösen linearer Gleichungssysteme (Gauß) und Analyse von Matrizenprodukten und Grenzverteilungen."
+          "term": "Schwerpunkte im Teil A vs. Teil B",
+          "text": "Rechnerfrei (Teil A) stehen Kollinearität, Skalarprodukt-Nachweise, Spurpunkte, Ebenenscharen und einfache HNF-Abstände im Fokus. Im Teil B kommen Kreuzprodukt, Schnittwinkel, Lotfußpunkte, windschiefe Geraden und $3\\times 3$-Matrizen hinzu."
+        },
+        {
+          "term": "Matrizen als Beschreibung von Übergangsprozessen",
+          "text": "Stochastische Matrizen und Altersmatrizen (Leslie-Matrizen) modellieren Populationen, Kundenwanderungen oder Fahrradflotten über mehrere Zeitschritte per Matrixmultiplikation und lösen Rückwärts- sowie Gleichgewichtsfragen per LGS."
         }
       ],
       "formulas": [
         {
-          "title": "Vektorraum ℝ³ & Skalarprodukt",
-          "tex": "\\vec{a} \\cdot \\vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos(\\alpha)",
-          "note": "Schlüssel für Winkel, Orthogonalität und Abstände."
+          "title": "Zentrale Raumwerkzeuge (Skalar- & Kreuzprodukt)",
+          "tex": "\\begin{gathered} \\vec{a}\\cdot\\vec{b} = 0 \\;\\Longleftrightarrow\\; \\vec{a}\\perp\\vec{b}, \\qquad \\vec{n} = \\vec{u}\\times\\vec{v} \\perp \\vec{u},\\vec{v} \\\\[6pt] E:\\; n_1 x_1 + n_2 x_2 + n_3 x_3 = d, \\qquad \\vec{v}_{k+1} = M\\cdot\\vec{v}_k \\end{gathered}",
+          "note": "Mit dem Normalenvektor n werden Ebenen-, Schnittwinkel- und Abstandsberechnungen besonders elegant."
         }
       ]
     },
@@ -44,22 +49,31 @@
       "subtitle": "Linearkombination, Betrag & Skalarprodukt",
       "eaOnly": false,
       "hilfsmittelfrei": true,
-      "summary": "Grundrechenarten im dreidimensionalen Raum: Orts- und Verbindungsvektoren, Längenberechnung, lineare Unabhängigkeit sowie Skalar- und Normalenvektoren.",
+      "summary": "Vektoren sind das Fundament der analytischen Geometrie: Sie beschreiben Punkte (Ortsvektoren) und Verschiebungen (Richtungsvektoren), testen über lineare Unabhängigkeit räumliche Strukturen und liefern über Skalar- und Kreuzprodukt Längen, Rechte Winkel und Normalenvektoren.",
       "competencies": [
-        "Punkte und Körper im Raum als Vektoren darstellen",
-        "Orthogonalität und lineare Unabhängigkeit prüfen"
+        "Abstände, Mittelpunkte und fehlende Eckpunkte geometrischer Körper vektoriell berechnen",
+        "Lineare Abhängigkeit und Unabhängigkeit von zwei oder drei Vektoren prüfen",
+        "Orthogonalität nachweisen und Normalenvektoren mittels Kreuzprodukt konstruieren"
       ],
       "definitions": [
         {
-          "term": "Vektor vs. Punkt",
-          "text": "Ein Punkt $P(p_1|p_2|p_3)$ bezeichnet einen festen Ort, der Vektor $\\vec{v}$ beschreibt eine Verschiebung im Raum."
+          "term": "Ortsvektor vs. Verbindungsvektor",
+          "text": "Der Ortsvektor $\\overrightarrow{OP}$ zeigt vom Ursprung $(0\\mid 0\\mid 0)$ zum Punkt $P$; der Verbindungsvektor $\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$ beschreibt die Verschiebung von $A$ nach $B$ („Spitze minus Fuß“)."
+        },
+        {
+          "term": "Entscheidungshilfe: Skalarprodukt oder Kreuzprodukt?",
+          "text": "Das Skalarprodukt $\\vec{a}\\cdot\\vec{b}$ liefert eine Zahl und prüft auf Orthogonalität ($=0$). Das Kreuzprodukt $\\vec{a}\\times\\vec{b}$ liefert einen Vektor, der zu beiden senkrecht steht – perfekt für Ebenengleichungen und Flächeninhalte."
+        },
+        {
+          "term": "Kollinearität & Komplanarität",
+          "text": "Zwei Vektoren sind kollinear (parallel), wenn $\\vec{b} = k\\cdot\\vec{a}$ gilt. Drei Vektoren sind linear unabhängig (nicht in einer Ebene), wenn $\\lambda_1\\vec{a}+\\lambda_2\\vec{b}+\\lambda_3\\vec{c}=\\vec{0}$ nur die triviale Lösung hat."
         }
       ],
       "formulas": [
         {
-          "title": "Verbindungsvektor & Betrag",
-          "tex": "\\begin{gathered} \\overrightarrow{AB} = \\vec{b} - \\vec{a}, \\\\[6pt] |\\vec{v}| = \\sqrt{v_1^2 + v_2^2 + v_3^2} \\end{gathered}",
-          "note": "Mittelpunkt von AB: M = ½·(a + b)."
+          "title": "Länge, Skalarprodukt & Vektorprodukt",
+          "tex": "\\begin{gathered} |\\vec{v}| = \\sqrt{v_1^2+v_2^2+v_3^2}, \\qquad \\vec{a}\\cdot\\vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 \\\\[6pt] |\\vec{a}\\times\\vec{b}| = A_{\\text{Parallelogramm}}, \\qquad A_{\\triangle} = \\frac{1}{2}|\\overrightarrow{AB}\\times\\overrightarrow{AC}| \\end{gathered}",
+          "note": "Ein rechtwinkliges Dreieck prüft man am schnellsten über das Skalarprodukt gleich 0."
         }
       ]
     },
@@ -72,22 +86,31 @@
       "subtitle": "Parameter-, Normalen- & Koordinatenform",
       "eaOnly": false,
       "hilfsmittelfrei": true,
-      "summary": "Analytische Darstellung von Geraden und Ebenen im Raum sowie souveräner Wechsel zwischen Parameterform, Normalenform und Koordinatenform.",
+      "summary": "Geraden und Ebenen im $\\mathbb{R}^3$ bilden die Grundbausteine für räumliche Konstruktionen wie Dächer, Lichtstrahlen, Flugbahnen oder Schnittflächen in Körpern. Neben der Parameterform spielt im Abitur besonders die Koordinatenform und die schnelle Visualisierung über Spurpunkte eine zentrale Rolle.",
       "competencies": [
-        "Geraden- und Ebenengleichungen aus Punkten aufstellen",
-        "Zwischen den Darstellungsformen von Ebenen sicher umwandeln"
+        "Geraden- und Ebenengleichungen aus Punkten oder Sachangaben aufstellen",
+        "Ebenen sicher zwischen Parameter-, Normalen- und Koordinatenform umrechnen",
+        "Spurpunkte, Spurgeraden und besondere Lagen zu Koordinatenachsen/-ebenen bestimmen"
       ],
       "definitions": [
         {
-          "term": "Freiheitsgrade",
-          "text": "Eine Gerade besitzt 1 Parameter ($r \\in \\mathbb{R}$, eindimensional), eine Ebene in Parameterform 2 linear unabhängige Spannvektoren ($r, s \\in \\mathbb{R}$)."
+          "term": "Geradengleichung & Streckenbedingung",
+          "text": "Die Gerade $g: \\vec{x} = \\vec{p} + r\\cdot\\vec{u}$ erfasst für $r \\in \\mathbb{R}$ alle Punkte der unbegrenzten Geraden; schränkt man auf $0 \\le r \\le 1$ ein (mit $\\vec{u}=\\overrightarrow{AB}$), beschreibt man genau die Strecke $\\overline{AB}$."
+        },
+        {
+          "term": "Parameterform vs. Koordinatenform einer Ebene",
+          "text": "Die Parameterform nutzt einen Stützpunkt und zwei nicht kollineare Spannvektoren. Die Koordinatenform $n_1 x_1 + n_2 x_2 + n_3 x_3 = d$ liest direkt den Normalenvektor ab und macht Punktproben und Schnitte extrem einfach."
+        },
+        {
+          "term": "Spurpunkte & besondere Lagen im Koordinatensystem",
+          "text": "Fehlt in der Koordinatenform eine Variable (z. B. $3x_1 + 2x_3 = 6$), so ist die Ebene parallel zur fehlenden Koordinatenachse (hier $x_2$-Achse). Gilt $d = 0$, verläuft die Ebene durch den Ursprung."
         }
       ],
       "formulas": [
         {
-          "title": "Geraden- und Ebenenform im Überblick",
-          "tex": "\\begin{gathered} g:\\;\\vec{x} = \\vec{p} + r\\vec{u}, \\\\[6pt] E:\\; n_1 x_1 + n_2 x_2 + n_3 x_3 = d \\end{gathered}",
-          "note": "Der Normalenvektor n = (n1,n2,n3)ᵀ lässt sich direkt aus der Koordinatenform ablesen!"
+          "title": "Darstellungsformen von Gerade & Ebene",
+          "tex": "\\begin{gathered} g:\\; \\vec{x} = \\vec{p} + r\\,\\vec{u}, \\qquad E:\\; \\vec{x} = \\vec{p} + r\\,\\vec{u} + s\\,\\vec{v} \\\\[6pt] E:\\; \\vec{n}\\cdot\\vec{x} = \\vec{n}\\cdot\\vec{p} \\;\\Longleftrightarrow\\; n_1 x_1 + n_2 x_2 + n_3 x_3 = d \\end{gathered}",
+          "note": "Umwandlung Parameter -> Koordinatenform in 2 Schritten: 1) n = u x v berechnen, 2) d = n · p bestimmen."
         }
       ]
     },
@@ -100,22 +123,31 @@
       "subtitle": "Schnitt, Parallelität & Windschiefheit",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Systematische Klassifikation der gegenseitigen Lage von Geraden und Ebenen (identisch, echt parallel, schneidend, windschief) inklusive Schattenwurf- und Flugbahnproblemen.",
+      "summary": "Lagebeziehungen untersuchen, wie Geraden und Ebenen im Raum zueinander liegen – ob sie sich schneiden, parallel verlaufen, identisch sind oder aneinander vorbeilaufen (windschief). Das sichere Unterscheiden der Fälle anhand von Richtungs-, Normalenvektoren und LGS spart in Prüfungen wertvolle Zeit.",
       "competencies": [
-        "Lagebeziehungen über Richtungsvektoren und LGS eindeutig klassifizieren",
-        "Schnittpunkte und Schnittgeraden berechnen"
+        "Lagebeziehungen zweier Geraden (inkl. Windschiefheit) systematisch begründen",
+        "Durchstoßpunkte von Geraden und Strahlen durch Ebenen (Schattenwurf, Seilbahnen) berechnen",
+        "Schnittgeraden zweier Ebenen mithilfe des Gauß-Verfahrens bzw. CAS bestimmen"
       ],
       "definitions": [
         {
-          "term": "Entscheidungsbaum",
-          "text": "Zuerst Kollinearität bzw. Orthogonalität der Richtungs-/Normalenvektoren prüfen, danach ggf. Gleichungssystem lösen."
+          "term": "Vier Fälle bei Gerade – Gerade",
+          "text": "Schritt 1: Sind die Richtungsvektoren kollinear? Falls ja $\\Rightarrow$ Punktprobe unterscheidet zwischen identisch und echt parallel. Falls nein $\\Rightarrow$ Gleichsetzen unterscheidet zwischen Schnittpunkt und windschief."
+        },
+        {
+          "term": "Drei Fälle bei Gerade – Ebene (mit Koordinatenform)",
+          "text": "Die Parametergleichung $g(r)$ zeilenweise in die Koordinatengleichung $E$ einsetzen: Eindeutiges $r$ $\\Rightarrow$ Durchstoßpunkt; $0\\cdot r = c\\; (c\\neq 0)$ $\\Rightarrow$ echt parallel; $0\\cdot r = 0$ $\\Rightarrow$ Gerade liegt in $E$."
+        },
+        {
+          "term": "Drei Fälle bei Ebene – Ebene",
+          "text": "Sind die Normalenvektoren $\\vec{n}_1, \\vec{n}_2$ kollinear, sind die Ebenen parallel (oder identisch, falls Gleichungen Vielfache sind). Sind sie nicht kollinear, entsteht stets eine Schnittgerade (z. B. Dachfirst)."
         }
       ],
       "formulas": [
         {
-          "title": "Lösungsfälle des LGS",
-          "tex": "\\begin{gathered} \\text{eindeutig} \\Rightarrow \\text{Schnittpunkt}, \\\\[6pt] \\infty\\text{-viele} \\Rightarrow \\text{identisch/liegt in }E, \\quad \\text{keine} \\Rightarrow \\text{parallel/windschief} \\end{gathered}",
-          "note": "Kollinearitätsprüfung trennt parallel und windschief."
+          "title": "Schnelltest über Normalen- & Richtungsvektor",
+          "tex": "\\begin{gathered} g \\parallel E \\;\\Longleftrightarrow\\; \\vec{n}\\cdot\\vec{u} = 0, \\qquad g \\perp E \\;\\Longleftrightarrow\\; \\vec{u} = k\\cdot\\vec{n} \\\\[6pt] E_1 \\parallel E_2 \\;\\Longleftrightarrow\\; \\vec{n}_1 = k\\cdot\\vec{n}_2 \\end{gathered}",
+          "note": "Bei Gerade–Ebene genügt oft schon das Skalarprodukt n · u, um Parallelität oder Orthogonalität sofort zu entscheiden."
         }
       ]
     },
@@ -128,22 +160,31 @@
       "subtitle": "Schnittwinkel & HNF / Lotfußpunkt (eA)",
       "eaOnly": true,
       "hilfsmittelfrei": false,
-      "summary": "Metrische Geometrie im eA-Kurs: Schnittwinkelberechnungen sowie alle drei Abstandsprobleme (Punkt–Ebene, Punkt–Gerade, windschiefe Geraden).",
+      "summary": "Winkel und Abstände quantifizieren räumliche Situationen: Wie steil fällt Sonnenlicht auf ein Solardach? Wie nah kommen sich zwei Drohnen auf windschiefen Kursen? Im eA-Kurs gehören besonders die Hessesche Normalenform (HNF), Lotfußpunkt-Verfahren und der Abstand windschiefer Geraden zum Pflichtrepertoire.",
       "competencies": [
-        "Unterschied $\\cos(\\alpha)$ vs. $\\sin(\\alpha)$ bei Winkeln sicher beherrschen",
-        "Alle drei eA-Abstandsverfahren (HNF, Lotfußpunkt, Hilfsebene) anwenden"
+        "Alle drei Schnittwinkel-Fälle ohne Verwechslung von $\\sin$ und $\\cos$ berechnen",
+        "Abstand Punkt–Ebene mit HNF anwenden und den Lotfußpunkt explizit bestimmen",
+        "Minimalabstände Punkt–Gerade und zwischen windschiefen Geraden sicher berechnen"
       ],
       "definitions": [
         {
-          "term": "Abstand als kürzeste Strecke",
-          "text": "Der Abstand zweier geometrischer Objekte wird stets senkrecht (orthogonal) über einen Lotvektor gemessen."
+          "term": "Kosinus vs. Sinus bei Schnittwinkeln (wichtige Falle!)",
+          "text": "Gerade–Gerade und Ebene–Ebene nutzen beide den Kosinus (Richtungs- bzw. Normalenvektoren). Nur bei Gerade–Ebene nutzt man den Sinus, weil der Normalenvektor senkrecht auf der Ebene steht (Ergänzungswinkel zu $90^\\circ$)."
+        },
+        {
+          "term": "Welches Abstandsverfahren wann wählen?",
+          "text": "Punkt–Ebene: HNF direkt (oder Lotgerade, falls auch der Lotfußpunkt gesucht ist). Punkt–Gerade: Orthogonalitätsbedingung $(g(r)-P)\\cdot\\vec{u}=0$ oder CAS-Minimierung fMin. Windschiefe Geraden: Hilfsebene / gemeinsamer Normalenvektor $\\vec{n}=\\vec{u}\\times\\vec{v}$."
+        },
+        {
+          "term": "Schnittwinkel stets spitz angeben",
+          "text": "Durch den Betrag im Zähler ($|\\vec{a}\\cdot\\vec{b}|$) liefert die Formel immer einen Winkel zwischen $0^\\circ$ und $90^\\circ$ – genau wie im Abitur für Schnittwinkel definiert."
         }
       ],
       "formulas": [
         {
-          "title": "Winkel- und HNF-Übersicht",
-          "tex": "\\begin{gathered} \\cos(\\alpha) = \\frac{|\\vec{u}\\cdot\\vec{v}|}{|\\vec{u}|\\cdot|\\vec{v}|}, \\\\[6pt] d(P,E) = \\frac{|\\vec{n}\\cdot\\vec{p} - d|}{|\\vec{n}|} \\end{gathered}",
-          "note": "Bei Gerade–Ebene steht sin(α) statt cos(α)!"
+          "title": "Schnittwinkel & HNF-Abstandsformeln",
+          "tex": "\\begin{gathered} \\cos(\\alpha) = \\frac{|\\vec{u}\\cdot\\vec{v}|}{|\\vec{u}|\\cdot|\\vec{v}|} \\;\\;(\\text{G–G / E–E}), \\qquad \\sin(\\alpha) = \\frac{|\\vec{n}\\cdot\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|} \\;\\;(\\text{G–E}) \\\\[6pt] d(P, E) = \\frac{|\\vec{n}\\cdot\\vec{p} - d|}{|\\vec{n}|}, \\qquad d(g, h) = \\frac{|(\\vec{p}_2-\\vec{p}_1)\\cdot(\\vec{u}\\times\\vec{v})|}{|\\vec{u}\\times\\vec{v}|} \\end{gathered}",
+          "note": "Mit dem HNF-Term lassen sich im CAS auch alle Punkte einer Geraden mit festem Abstand zu einer Ebene bestimmen!"
         }
       ]
     },
@@ -156,22 +197,31 @@
       "subtitle": "Gauß, Übergangsmatrizen & Markow (eA)",
       "eaOnly": true,
       "hilfsmittelfrei": false,
-      "summary": "Lösen linearer Gleichungssysteme mit dem Gauß-Algorithmus sowie Beschreibung mehrstufiger Populations- und Verflechtungsprozesse durch Matrizen (eA).",
+      "summary": "Lineare Gleichungssysteme (LGS) und Matrizen beschreiben algebraische Lösungsräume ebenso wie dynamische Übergangs- und Verflechtungsprozesse (eA). Im Mittelpunkt stehen der Gauß-Algorithmus mit Parametern, Matrix-Vektor-Operationen, Inverse Matrizen für Rückrechnungen sowie Fixvektoren stationärer Grenzverteilungen.",
       "competencies": [
-        "LGS hilfsmittelfrei mit Gauß lösen und Lösbarkeit deuten",
-        "Übergangsmatrizen aufstellen, Potenzen und Fixvektoren berechnen"
+        "LGS (auch mit Parameter) mit Gauß in Stufenform überführen und Lösungsfälle deuten",
+        "Prozessdiagramme in Übergangsmatrizen übersetzen und Folge- sowie Vorzustände berechnen",
+        "Stationäre Verteilungen / Fixvektoren über Gleichungssysteme bestimmen und deuten"
       ],
       "definitions": [
         {
-          "term": "Stochastische Matrix",
-          "text": "In einer Übergangsmatrix $M$ für Markow-Prozesse sind alle Einträge $\\ge 0$ und jede Spaltensumme beträgt $1$."
+          "term": "Lösungsvielfalt beim Gauß-Algorithmus",
+          "text": "Entsteht in der letzten Zeile der Stufenform $0\\cdot z = b$ mit $b\\neq 0$, existiert keine Lösung; bei $0\\cdot z = 0$ gibt es unendlich viele Lösungen (ein freier Parameter); sonst ist die Lösung eindeutig."
+        },
+        {
+          "term": "Stochastische Matrix vs. Populationsmatrix",
+          "text": "Bei stochastischen Übergangsmatrizen (Markow-Ketten) hat jede Spalte die Summe $1$, sodass der Gesamtbestand konstant bleibt. Bei Alters- bzw. Leslie-Matrizen können Populationen dagegen wachsen, schrumpfen oder stagnieren."
+        },
+        {
+          "term": "Rückwärtsrechnen mit der Inversen $M^{-1}$",
+          "text": "Gilt $\\vec{v}_{n+1} = M\\cdot\\vec{v}_n$ und ist $M$ invertierbar, so erhält man den Zustand einen Schritt zuvor durch $\\vec{v}_n = M^{-1}\\cdot\\vec{v}_{n+1}$."
         }
       ],
       "formulas": [
         {
-          "title": "Mehrstufiger Prozess & Fixvektor",
-          "tex": "\\begin{gathered} \\vec{v}_{n} = M^n \\cdot \\vec{v}_0, \\\\[6pt] M \\cdot \\vec{v}^* = \\vec{v}^* \\end{gathered}",
-          "note": "Spaltensumme 1 in M garantiert Erhaltung der Gesamtpopulation!"
+          "title": "Mehrstufige Prozesse, Rückrechnung & Fixvektor",
+          "tex": "\\begin{gathered} \\vec{v}_n = M^n \\cdot \\vec{v}_0, \\qquad \\vec{v}_0 = M^{-1}\\cdot\\vec{v}_1 \\\\[6pt] M \\cdot \\vec{v}^* = \\vec{v}^* \\quad\\text{mit Nebenbedingung z.\\,B. }\\sum v_i^* = 1 \\end{gathered}",
+          "note": "Bei Matrixprodukten im TI-Nspire immer das normale Malzeichen „*“ verwenden, nicht dotP!"
         }
       ]
     },
@@ -248,7 +298,25 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Mittelpunkt, Abstand & Parallelogramm-Vektorrechnung",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben sind $A(2\\mid -1\\mid 3)$, $B(6\\mid 2\\mid 3)$ und $C(6\\mid 2\\mid 7)$. Berechnen Sie die Seitenlängen $|\\overrightarrow{AB}|$ und $|\\overrightarrow{BC}|$, den Mittelpunkt $M$ der Strecke $\\overline{AC}$ sowie den vierten Punkt $D$ des Parallelogramms $ABCD$.",
+          "steps": [
+            {
+              "label": "Verbindungsvektoren & Längen",
+              "tex": "\\overrightarrow{AB}=\\begin{pmatrix}4\\\\3\\\\0\\end{pmatrix}\\Rightarrow |\\overrightarrow{AB}|=5,\\qquad \\overrightarrow{BC}=\\begin{pmatrix}0\\\\0\\\\4\\end{pmatrix}\\Rightarrow |\\overrightarrow{BC}|=4"
+            },
+            {
+              "label": "Mittelpunkt & Punkt D",
+              "tex": "M\\!\\left(\\tfrac{2+6}{2}\\,\\middle|\\,\\tfrac{-1+2}{2}\\,\\middle|\\,\\tfrac{3+7}{2}\\right) = M(4\\mid 0{,}5\\mid 5);\\qquad \\overrightarrow{OD} = \\overrightarrow{OA} + \\overrightarrow{BC} = \\begin{pmatrix}2\\\\-1\\\\7\\end{pmatrix}"
+            }
+          ],
+          "answerTex": "|\\overrightarrow{AB}|=5,\\; |\\overrightarrow{BC}|=4,\\; M(4\\mid 0{,}5\\mid 5),\\; D(2\\mid -1\\mid 7)"
+        }
+      ]
     },
     {
       "id": "geo-lin-unabh",
@@ -298,7 +366,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Lineare Unabhängigkeit dreier Raumvektoren prüfen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Untersuchen Sie, ob die Vektoren $\\vec{a}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}$, $\\vec{b}=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$ und $\\vec{c}=\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}$ linear unabhängig sind.",
+          "steps": [
+            {
+              "label": "Homogenes LGS aufstellen",
+              "tex": "r\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+s\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}+t\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\\\0\\end{pmatrix} \\;\\Rightarrow\\; \\text{I: }r=-2t,\\;\\; \\text{II: }s=-3t"
+            },
+            {
+              "label": "In III einsetzen",
+              "tex": "2(-2t) - (-3t) + t = -4t + 3t + t = 0 \\;\\text{(für alle } t \\in \\mathbb{R}\\text{!)} \\;\\Rightarrow\\; \\text{linear abhängig } (2\\vec{a}+3\\vec{b}=\\vec{c})"
+            }
+          ],
+          "answerTex": "\\text{Linear abhängig } (\\vec{c} = 2\\vec{a} + 3\\vec{b})"
+        }
+      ]
     },
     {
       "id": "geo-skalar",
@@ -414,6 +500,46 @@
             }
           },
           "answerTex": "k = 0 \\quad\\text{(also } C(2|3|0)\\text{)}"
+        },
+        {
+          "title": "Orthogonalen Vektor zu einer Geraden im Raum finden",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Bestimmen Sie den Parameter $t$, sodass der Vektor $\\vec{v}_t = \\begin{pmatrix}2+t\\\\4-2t\\\\1\\end{pmatrix}$ senkrecht auf $\\vec{u} = \\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix}$ steht.",
+          "steps": [
+            {
+              "label": "Skalarprodukt gleich 0 setzen",
+              "tex": "(2+t)\\cdot 1 + (4-2t)\\cdot 3 + 1\\cdot(-2) = 0 \\Leftrightarrow 2+t + 12 - 6t - 2 = 0"
+            },
+            {
+              "label": "Nach t auflösen",
+              "tex": "12 - 5t = 0 \\;\\Rightarrow\\; t = 2{,}4"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "solve(dotP([2+t, 4-2*t, 1], [1, 3, -2]) = 0, t)",
+                  "res": "t = 2.4"
+                }
+              ],
+              "hint": "Bei orthogonalen Vektoren ist das Skalarprodukt dotP immer 0."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Löse((2+t)*1 + (4-2*t)*3 - 2 = 0, t)",
+                  "res": "{t = 2.4}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "t = 2{,}4"
         }
       ]
     },
@@ -426,7 +552,7 @@
       "subtitle": "Orthogonaler Vektor zu zwei Richtungen",
       "eaOnly": false,
       "hilfsmittelfrei": true,
-      "summary": "Bestimmung eines Normalenvektors $\\vec{n}$, der auf zwei Spannvektoren $\\vec{u}$ und $\\vec{v}$ senkrecht steht — über LGS ($\n\\cdot\\vec{u}=0, \\vec{n}\\cdot\\vec{v}=0$) oder Kreuzprodukt $\\vec{u}\\times\\vec{v}$.",
+      "summary": "Berechnung eines orthogonalen Vektors ($\\vec{n}\\cdot\\vec{u}=0,\\; \\vec{n}\\cdot\\vec{v}=0$) mithilfe des Vektorprodukts.",
       "competencies": [
         "Normalenvektor hilfsmittelfrei via Gleichungssystem oder Kreuzprodukt bestimmen",
         "Dreiecks- und Parallelogrammflächen über $|\\vec{u}\\times\\vec{v}|$ berechnen"
@@ -466,7 +592,64 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Normalenvektor & Dreiecksfläche mithilfe des Kreuzprodukts (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Gegeben ist das Dreieck $ABC$ mit $A(1\\mid 0\\mid 2)$, $B(4\\mid 2\\mid 2)$ und $C(1\\mid 3\\mid 5)$. Bestimmen Sie einen Normalenvektor $\\vec{n}$ der Dreiecksebene sowie den Flächeninhalt des Dreiecks.",
+          "steps": [
+            {
+              "label": "Spannvektoren & Kreuzprodukt",
+              "tex": "\\overrightarrow{AB}=\\begin{pmatrix}3\\\\2\\\\0\\end{pmatrix},\\quad \\overrightarrow{AC}=\\begin{pmatrix}0\\\\3\\\\3\\end{pmatrix} \\;\\Rightarrow\\; \\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC} = \\begin{pmatrix}6\\\\-9\\\\9\\end{pmatrix}"
+            },
+            {
+              "label": "Halber Betrag als Dreiecksfläche",
+              "tex": "A_{\\triangle} = \\frac{1}{2}|\\vec{n}| = \\frac{1}{2}\\sqrt{36+81+81} = \\frac{1}{2}\\sqrt{198} \\approx 7{,}04\\text{ FE}"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "AB:=[3,2,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "AC:=[0,3,3]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "n:=crossP(AB, AC)",
+                  "res": "[6, -9, 9]"
+                },
+                {
+                  "expr": "approx(0.5*norm(n))",
+                  "res": "7.03562"
+                }
+              ],
+              "hint": "Für eine Koordinatenform darf der Normalenvektor beliebig gekürzt werden (z. B. [2, -3, 3]); für die Dreiecksfläche muss jedoch der ursprüngliche Betrag |AB × AC| genutzt werden!"
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "n:=Kreuzprodukt((3,2,0), (0,3,3))",
+                  "res": "(6, -9, 9)"
+                },
+                {
+                  "expr": "0.5*Länge(n)",
+                  "res": "7.04"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\vec{n}=\\begin{pmatrix}6\\\\-9\\\\9\\end{pmatrix},\\quad A_{\\triangle}\\approx 7{,}04\\text{ FE}"
+        }
+      ]
     },
     {
       "id": "geo-geraden",
@@ -517,7 +700,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Punktprobe auf einer Strecke prüfen",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben sind $A(1\\mid 4\\mid -2)$ und $B(5\\mid 0\\mid 6)$. Stellen Sie eine Gleichung der Geraden $g$ durch $A$ und $B$ auf und prüfen Sie, ob $P(3\\mid 2\\mid 2)$ auf der Strecke $\\overline{AB}$ liegt.",
+          "steps": [
+            {
+              "label": "Parametergleichung aufstellen",
+              "tex": "g:\\; \\vec{x} = \\begin{pmatrix}1\\\\4\\\\-2\\end{pmatrix} + r\\begin{pmatrix}4\\\\-4\\\\8\\end{pmatrix}"
+            },
+            {
+              "label": "Punktprobe & Parameterbereich prüfen",
+              "tex": "\\begin{pmatrix}1+4r\\\\4-4r\\\\-2+8r\\end{pmatrix} = \\begin{pmatrix}3\\\\2\\\\2\\end{pmatrix} \\;\\Rightarrow\\; r = 0{,}5 \\text{ in allen 3 Zeilen}. \\text{ Da } 0\\le 0{,}5\\le 1 \\Rightarrow P \\in \\overline{AB}."
+            }
+          ],
+          "answerTex": "r = 0{,}5 \\in [0;1] \\;\\Rightarrow\\; P \\text{ liegt genau in der Mitte von } \\overline{AB}"
+        }
+      ]
     },
     {
       "id": "geo-ebenen-param",
@@ -568,7 +769,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Parameterform einer Ebene & Kontrolle eines vierten Punkts",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Stellen Sie eine Parametergleichung der Ebene $E$ durch $A(1\\mid 2\\mid 0)$, $B(3\\mid 2\\mid 1)$ und $C(1\\mid 5\\mid 2)$ auf und prüfen Sie, ob $D(3\\mid 5\\mid 3)$ in $E$ liegt.",
+          "steps": [
+            {
+              "label": "Parametergleichung mit Stützpunkt A",
+              "tex": "E:\\; \\vec{x} = \\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix} + r\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix} + s\\begin{pmatrix}0\\\\3\\\\2\\end{pmatrix}"
+            },
+            {
+              "label": "Punkt D einsetzen",
+              "tex": "1+2r=3 \\Rightarrow r=1;\\quad 2+3s=5 \\Rightarrow s=1;\\quad 0+1+2 = 3\\;\\checkmark \\;\\Rightarrow\\; D \\in E"
+            }
+          ],
+          "answerTex": "E:\\;\\vec{x}=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}+r\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}+s\\begin{pmatrix}0\\\\3\\\\2\\end{pmatrix},\\quad D\\in E"
+        }
+      ]
     },
     {
       "id": "geo-ebenen-koord",
@@ -777,7 +996,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Spurpunkte & Spurgeraden einer Ebene berechnen",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben ist die Ebene $E: 3x_1 + 2x_2 + 6x_3 = 12$. Bestimmen Sie die drei Spurpunkte von $E$ sowie eine Gleichung der Spurgeraden in der $x_1x_2$-Ebene.",
+          "steps": [
+            {
+              "label": "Jeweils zwei Koordinaten gleich 0 setzen",
+              "tex": "S_1(4\\mid 0\\mid 0),\\qquad S_2(0\\mid 6\\mid 0),\\qquad S_3(0\\mid 0\\mid 2)"
+            },
+            {
+              "label": "Spurgerade durch S1 und S2",
+              "tex": "g_{12}:\\; \\vec{x} = \\begin{pmatrix}4\\\\0\\\\0\\end{pmatrix} + r\\begin{pmatrix}-4\\\\6\\\\0\\end{pmatrix}"
+            }
+          ],
+          "answerTex": "S_1(4\\mid 0\\mid 0),\\; S_2(0\\mid 6\\mid 0),\\; S_3(0\\mid 0\\mid 2)"
+        }
+      ]
     },
     {
       "id": "geo-lage-gg",
@@ -837,7 +1074,7 @@
           "steps": [
             {
               "label": "1. Richtungsvektoren prüfen",
-              "tex": "\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix} \\neq k\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} \\quad\\text{(nicht kollinear $\\Rightarrow$ Schnitt oder windschief)}"
+              "tex": "\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix} \\neq k\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} \\quad\\text{(nicht kollinear } \\Rightarrow \\text{ Schnitt oder windschief)}"
             },
             {
               "label": "2. LGS lösen",
@@ -892,6 +1129,23 @@
             }
           },
           "answerTex": "g \\text{ und } h \\text{ sind windschief.}"
+        },
+        {
+          "title": "Schnittpunkt zweier Geraden im Raum berechnen",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Weisen Sie nach, dass sich die Geraden $g: \\vec{x}=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+r\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$ und $h: \\vec{x}=\\begin{pmatrix}5\\\\-2\\\\3\\end{pmatrix}+s\\begin{pmatrix}-1\\\\1\\\\2\\end{pmatrix}$ schneiden, und berechnen Sie den Schnittpunkt.",
+          "steps": [
+            {
+              "label": "Aus Zeile I und III r und s bestimmen",
+              "tex": "\\text{I: } 1+r = 5-s \\Rightarrow r+s=4;\\qquad \\text{III: } 3+2r = 3+2s \\Rightarrow r=s \\;\\Rightarrow\\; r=2,\\; s=2"
+            },
+            {
+              "label": "Probe in Zeile II & Schnittpunkt S",
+              "tex": "\\text{II: } 2-2 = 0,\\; -2+2 = 0\\;\\checkmark \\;\\Rightarrow\\; S(3\\mid 0\\mid 7)"
+            }
+          ],
+          "answerTex": "r=2,\\; s=2 \\;\\Rightarrow\\; S(3\\mid 0\\mid 7)"
         }
       ]
     },
@@ -960,7 +1214,64 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Durchstoßpunkt einer Flugbahn durch eine Ebene (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Bestimmen Sie den Durchstoßpunkt der Geraden $g: \\vec{x} = \\begin{pmatrix}2\\\\1\\\\5\\end{pmatrix} + r\\begin{pmatrix}1\\\\-2\\\\-1\\end{pmatrix}$ durch die Ebene $E: 2x_1 - x_2 + 3x_3 = 10$.",
+          "steps": [
+            {
+              "label": "g(r) in die Koordinatengleichung einsetzen",
+              "tex": "2(2+r) - (1-2r) + 3(5-r) = 10 \\Leftrightarrow 4 + 2r - 1 + 2r + 15 - 3r = 10 \\Leftrightarrow r + 18 = 10"
+            },
+            {
+              "label": "Parameter r = -8 in g einsetzen",
+              "tex": "r = -8 \\;\\Rightarrow\\; D(2-8\\mid 1+16\\mid 5+8) = D(-6\\mid 17\\mid 13)"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g(r):=[2,1,5]+r*[1,-2,-1]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "r0:=solve(dotP([2,-1,3], g(r))=10, r)",
+                  "res": "r = -8"
+                },
+                {
+                  "expr": "g(-8)",
+                  "res": "[-6, 17, 13]"
+                }
+              ],
+              "hint": "Mit dem Skalarprodukt dotP([2,-1,3], g(r)) = 10 prüft man den Schnitt von Gerade und Ebene in einer Gleichung."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g:=Gerade((2,1,5), Vektor((1,-2,-1)))",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "E: 2x - y + 3z = 10",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Schneide(g, E)",
+                  "res": "(-6, 17, 13)"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "D(-6\\mid 17\\mid 13)"
+        }
+      ]
     },
     {
       "id": "geo-lage-ee",
@@ -1010,7 +1321,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Schnittgerade zweier Ebenen bestimmen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Bestimmen Sie eine Parametergleichung der Schnittgeraden $s$ der beiden Ebenen $E_1: x_1 + x_2 + x_3 = 6$ und $E_2: x_1 - x_2 + 3x_3 = 2$.",
+          "steps": [
+            {
+              "label": "Additionsverfahren: E1 + E2 und E1 - E2",
+              "tex": "\\text{I+II: } 2x_1 + 4x_3 = 8 \\Rightarrow x_1 = 4 - 2x_3;\\qquad \\text{I-II: } 2x_2 - 2x_3 = 4 \\Rightarrow x_2 = 2 + x_3"
+            },
+            {
+              "label": "x3 = t wählen",
+              "tex": "s:\\; \\vec{x} = \\begin{pmatrix}4\\\\2\\\\0\\end{pmatrix} + t\\begin{pmatrix}-2\\\\1\\\\1\\end{pmatrix},\\quad t \\in \\mathbb{R}"
+            }
+          ],
+          "answerTex": "s:\\; \\vec{x}=\\begin{pmatrix}4\\\\2\\\\0\\end{pmatrix}+t\\begin{pmatrix}-2\\\\1\\\\1\\end{pmatrix}"
+        }
+      ]
     },
     {
       "id": "geo-winkel",
@@ -1066,7 +1395,68 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Schnittwinkel Gerade–Ebene vs. Ebene–Ebene (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Gegeben sind die Ebene $E: 2x_1 + x_2 - 2x_3 = 7$ und die Gerade $g: \\vec{x}=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}+r\\begin{pmatrix}1\\\\4\\\\1\\end{pmatrix}$. Berechnen Sie den Schnittwinkel zwischen $g$ und $E$ sowie den Schnittwinkel von $E$ mit der $x_1x_2$-Ebene.",
+          "steps": [
+            {
+              "label": "Winkel Gerade–Ebene mit Sinus",
+              "tex": "\\sin(\\alpha) = \\frac{|\\vec{n}\\cdot\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|} = \\frac{|2+4-2|}{3\\cdot\\sqrt{18}} = \\frac{4}{9\\sqrt{2}} \\;\\Rightarrow\\; \\alpha \\approx 18{,}32^\\circ"
+            },
+            {
+              "label": "Winkel Ebene–Ebene mit Kosinus",
+              "tex": "\\cos(\\beta) = \\frac{|\\vec{n}\\cdot\\vec{e}_3|}{|\\vec{n}|\\cdot 1} = \\frac{2}{3} \\;\\Rightarrow\\; \\beta \\approx 48{,}19^\\circ"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "n:=[2,1,-2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "u:=[1,4,1]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "approx(arcsin(abs(dotP(n,u))/(norm(n)*norm(u)))*180/pi)",
+                  "res": "18.3168"
+                },
+                {
+                  "expr": "approx(arccos(2/3)*180/pi)",
+                  "res": "48.1897"
+                }
+              ],
+              "hint": "Gerade–Ebene nutzt arcsin(), Ebene–Ebene hingegen arccos()!"
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "E: 2x + y - 2z = 7",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "g:=Gerade((0,0,1), Vektor((1,4,1)))",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Winkel(g, E)",
+                  "res": "18.32°"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\alpha \\approx 18{,}32^\\circ,\\quad \\beta \\approx 48{,}19^\\circ"
+        }
+      ]
     },
     {
       "id": "geo-abst-pe",
@@ -1324,7 +1714,64 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Abstand eines Punkts von einer Geraden über das Lot (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Berechnen Sie den minimalen Abstand des Punkts $P(4\\mid 3\\mid 0)$ von der Geraden $g: \\vec{x}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+r\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$ sowie den Lotfußpunkt $F$.",
+          "steps": [
+            {
+              "label": "Lotbedingung auf Richtungsvektor",
+              "tex": "(\\vec{g}(r)-\\overrightarrow{OP})\\cdot\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix} = 0 \\Leftrightarrow 2(2r-3)+1(r-3)-2(2-2r)=0 \\Leftrightarrow 9r-13=0 \\Rightarrow r=\\frac{13}{9}"
+            },
+            {
+              "label": "Lotfußpunkt & Abstand",
+              "tex": "F\\!\\left(\\tfrac{35}{9}\\,\\middle|\\,\\tfrac{13}{9}\\,\\middle|\\,-\\tfrac{8}{9}\\right),\\qquad d(P,g) = |\\overrightarrow{PF}| = \\frac{\\sqrt{29}}{3} \\approx 1{,}80\\text{ LE}"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g(r):=[1,0,2]+r*[2,1,-2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "P:=[4,3,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "r0:=solve(dotP(g(r)-P, [2,1,-2])=0, r)",
+                  "res": "r = 13/9"
+                },
+                {
+                  "expr": "approx(norm(g(13/9)-P))",
+                  "res": "1.79505"
+                }
+              ],
+              "hint": "Alternativ liefert fMin(norm(g(r)-P), r) ohne Skalarprodukt denselben Parameter r = 13/9."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g:=Gerade((1,0,2), Vektor((2,1,-2)))",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Abstand((4,3,0), g)",
+                  "res": "1.80"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "F\\!\\left(\\tfrac{35}{9}\\,\\middle|\\,\\tfrac{13}{9}\\,\\middle|\\,-\\tfrac{8}{9}\\right),\\quad d(P,g) \\approx 1{,}80\\text{ LE}"
+        }
+      ]
     },
     {
       "id": "geo-abst-ww",
@@ -1563,6 +2010,23 @@
             }
           },
           "answerTex": "\\begin{gathered} a \\neq 0:\\;\\text{eindeutig } (4|-1|0); \\\\[6pt] a = 0:\\;\\infty\\text{ viele Lösungen} \\end{gathered}"
+        },
+        {
+          "title": "Parameter-LGS eindeutig / unendlich / nicht lösbar",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben ist ein lineares Gleichungssystem nach Anwendung des Gauß-Algorithmus in Stufenform: $(1)\\; x+y+z=4$, $(2)\\; y-z=1$, $(3)\\; (k-2)z = k^2 - 4$. Für welche Werte von $k\\in\\mathbb{R}$ besitzt das LGS keine, eine oder unendlich viele Lösungen?",
+          "steps": [
+            {
+              "label": "Koeffizienten vor z untersuchen",
+              "tex": "k-2 = 0 \\Leftrightarrow k = 2.\\quad \\text{Für } k=2 \\text{ entsteht } 0\\cdot z = 4 - 4 = 0 \\;\\Rightarrow\\; \\text{unendlich viele Lösungen!}"
+            },
+            {
+              "label": "Fall k ≠ 2",
+              "tex": "z = \\frac{k^2-4}{k-2} = k + 2 \\text{ ist eindeutig bestimmt} \\;\\Rightarrow\\; \\text{für alle } k\\neq 2 \\text{ genau eine Lösung; „keine Lösung“ tritt hier nie auf.}"
+            }
+          ],
+          "answerTex": "k=2: \\infty\\text{ Lsg.};\\quad k\\neq 2: \\text{1 Lsg.}"
         }
       ]
     },
@@ -1631,7 +2095,68 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Matrixmultiplikation & inverse Rückrechnung (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Gegeben sind $M = \\begin{pmatrix}0{,}8 & 0{,}3\\\\ 0{,}2 & 0{,}7\\end{pmatrix}$ und $\\vec{v}_1 = \\begin{pmatrix}55\\\\ 45\\end{pmatrix}$. Berechnen Sie $\\vec{v}_2 = M\\cdot\\vec{v}_1$ sowie die Vorverteilung $\\vec{v}_0 = M^{-1}\\cdot\\vec{v}_1$.",
+          "steps": [
+            {
+              "label": "Folgeverteilung v2 = M · v1",
+              "tex": "\\vec{v}_2 = \\begin{pmatrix}0{,}8\\cdot 55 + 0{,}3\\cdot 45 \\\\ 0{,}2\\cdot 55 + 0{,}7\\cdot 45\\end{pmatrix} = \\begin{pmatrix}57{,}5 \\\\ 42{,}5\\end{pmatrix}"
+            },
+            {
+              "label": "Vorverteilung v0 = M^(-1) · v1",
+              "tex": "M^{-1} = \\frac{1}{0{,}5}\\begin{pmatrix}0{,}7 & -0{,}3 \\\\ -0{,}2 & 0{,}8\\end{pmatrix} \\;\\Rightarrow\\; \\vec{v}_0 = \\begin{pmatrix}50 \\\\ 50\\end{pmatrix}"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "M:=[0.8,0.3; 0.2,0.7]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "v1:=[55; 45]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "M*v1",
+                  "res": "[57.5; 42.5]"
+                },
+                {
+                  "expr": "M^(-1)*v1",
+                  "res": "[50; 50]"
+                }
+              ],
+              "hint": "Die Kontrolle M*[50; 50] liefert sofort [0,8·50 + 0,3·50 ; 0,2·50 + 0,7·50] = [55; 45]."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "M:={{0.8,0.3},{0.2,0.7}}",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "M*{{55},{45}}",
+                  "res": "{{57.5},{42.5}}"
+                },
+                {
+                  "expr": "Invertiere(M)*{{55},{45}}",
+                  "res": "{{50},{50}}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\vec{v}_2=\\begin{pmatrix}57{,}5\\\\42{,}5\\end{pmatrix},\\quad \\vec{v}_0=\\begin{pmatrix}50\\\\50\\end{pmatrix}"
+        }
+      ]
     },
     {
       "id": "geo-uebergang",
@@ -1763,6 +2288,23 @@
             }
           },
           "answerTex": "\\vec{v}_2 = \\begin{pmatrix}600\\\\400\\end{pmatrix}"
+        },
+        {
+          "title": "Übergangsdiagramm in Matrixform übersetzen & Startzustand prüfen",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Bei einem Leihradsystem mit Stationen $A$ und $B$ verbleiben täglich $75\\,\\%$ der Räder an $A$ ($25\\,\\%$ wechseln zu $B$), während an $B$ täglich $60\\,\\%$ bleiben ($40\\,\\%$ wechseln zu $A$). Stellen Sie $M$ auf und berechnen Sie $\\vec{v}_1$ für $\\vec{v}_0 = \\begin{pmatrix}100\\\\100\\end{pmatrix}$.",
+          "steps": [
+            {
+              "label": "Spalte 1 (von A) und Spalte 2 (von B)",
+              "tex": "M = \\begin{pmatrix}0{,}75 & 0{,}40 \\\\ 0{,}25 & 0{,}60\\end{pmatrix}"
+            },
+            {
+              "label": "Multiplikation mit Startvektor",
+              "tex": "\\vec{v}_1 = M\\cdot\\begin{pmatrix}100\\\\100\\end{pmatrix} = \\begin{pmatrix}75+40\\\\25+60\\end{pmatrix} = \\begin{pmatrix}115\\\\85\\end{pmatrix}"
+            }
+          ],
+          "answerTex": "M=\\begin{pmatrix}0{,}75&0{,}4\\\\0{,}25&0{,}6\\end{pmatrix},\\quad \\vec{v}_1=\\begin{pmatrix}115\\\\85\\end{pmatrix}"
         }
       ]
     },
@@ -1831,7 +2373,25 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Grenzverteilung einer 2×2-Markow-Kette bestimmen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Bestimmen Sie zur Übergangsmatrix $M = \\begin{pmatrix}0{,}75 & 0{,}40\\\\ 0{,}25 & 0{,}60\\end{pmatrix}$ den normierten Fixvektor $\\vec{g} = \\begin{pmatrix}x\\\\y\\end{pmatrix}$ mit $x + y = 1$.",
+          "steps": [
+            {
+              "label": "Fixvektorgleichung M·g = g ansetzen",
+              "tex": "0{,}75x + 0{,}40y = x \\;\\Longleftrightarrow\\; -0{,}25x + 0{,}40y = 0 \\;\\Longleftrightarrow\\; 5x = 8y"
+            },
+            {
+              "label": "Normierung x + y = 1 einsetzen",
+              "tex": "y = 1 - x \\;\\Rightarrow\\; 5x = 8(1-x) \\Leftrightarrow 13x = 8 \\;\\Rightarrow\\; x = \\frac{8}{13} \\approx 61{,}5\\,\\%,\\;\\; y = \\frac{5}{13} \\approx 38{,}5\\,\\%"
+            }
+          ],
+          "answerTex": "\\vec{g} = \\begin{pmatrix}\\tfrac{8}{13}\\\\[4pt]\\tfrac{5}{13}\\end{pmatrix}"
+        }
+      ]
     }
   );
 })();

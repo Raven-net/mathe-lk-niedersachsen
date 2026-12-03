@@ -129,6 +129,22 @@
     body.appendChild(sec);
   }
 
+  function appendCompetencies(body, competencies, heading) {
+    if (!competencies || !competencies.length) return;
+    const sec = document.createElement('section');
+    sec.innerHTML = '<div class="section-heading"><span>' + escapeHtml(heading || 'Kompetenzen im Niedersachsen-Abitur') + '</span></div>';
+    const list = document.createElement('div');
+    list.className = 'comp-list';
+    for (const comp of competencies) {
+      const chip = document.createElement('div');
+      chip.className = 'comp-chip';
+      renderTextWithInlineMath(chip, comp);
+      list.appendChild(chip);
+    }
+    sec.appendChild(list);
+    body.appendChild(sec);
+  }
+
   function appendDefinitions(body, definitions, heading) {
     if (!definitions || !definitions.length) return;
     const sec = document.createElement('section');
@@ -149,6 +165,22 @@
       grid.appendChild(card);
     }
     sec.appendChild(grid);
+    body.appendChild(sec);
+  }
+
+  function appendCompetencies(body, competencies, heading) {
+    if (!competencies || !competencies.length) return;
+    const sec = document.createElement('section');
+    sec.innerHTML = '<div class="section-heading"><span>' + escapeHtml(heading || 'Kompetenzen im Niedersachsen-Abitur') + '</span></div>';
+    const list = document.createElement('div');
+    list.className = 'comp-list';
+    for (const comp of competencies) {
+      const chip = document.createElement('div');
+      chip.className = 'comp-chip';
+      renderTextWithInlineMath(chip, comp);
+      list.appendChild(chip);
+    }
+    sec.appendChild(list);
     body.appendChild(sec);
   }
 
@@ -222,7 +254,8 @@
     body.appendChild(secTop);
 
     appendDefinitions(body, node.definitions, 'Niedersachsen Abiturstruktur (eA) & Anforderungsbereiche');
-    appendFormulaCards(body, node.formulas, 'Leitideen & Querverbindungen');
+    appendFormulaCards(body, node.formulas, 'Leitideen & Prüfungsaufbau');
+    appendCompetencies(body, node.competencies, 'Prüfungsfokus & Arbeitsweisen im eA');
   }
 
   /* =========================================================================
@@ -288,8 +321,9 @@
     sec.appendChild(grid);
     body.appendChild(sec);
 
-    appendDefinitions(body, node.definitions, 'Fachliche Leitidee');
-    appendFormulaCards(body, node.formulas, 'Kernzusammenhang');
+    appendDefinitions(body, node.definitions, 'Fachliche Leitideen & Kerninhalte');
+    appendFormulaCards(body, node.formulas, 'Kernzusammenhänge & Formeln');
+    appendCompetencies(body, node.competencies, 'Zentrale Kompetenzen in ' + node.title);
   }
 
   /* =========================================================================
@@ -352,8 +386,9 @@
     sec.appendChild(grid);
     body.appendChild(sec);
 
-    appendDefinitions(body, node.definitions, 'Grundlagen dieses Kapitels');
-    appendFormulaCards(body, node.formulas, 'Kapitel-Überblicksformeln');
+    appendDefinitions(body, node.definitions, 'Kerninhalte & Entscheidungshilfen');
+    appendFormulaCards(body, node.formulas, 'Überblicksformeln');
+    appendCompetencies(body, node.competencies, 'Zentrale Kompetenzen dieses Kapitels');
     appendCrossLinksSection(body, node.id);
   }
 
@@ -366,22 +401,7 @@
     if (tab === 'defs') {
       appendDefinitions(body, node.definitions, 'Definitionen & Zentrale Sätze');
       appendFormulaCards(body, node.formulas, 'Zentrale Merkformeln');
-
-      if (node.competencies && node.competencies.length) {
-        const sec = document.createElement('section');
-        sec.innerHTML = '<div class="section-heading"><span>Kompetenzen im Niedersachsen-Abitur</span></div>';
-        const list = document.createElement('div');
-        list.className = 'comp-list';
-        for (const comp of node.competencies) {
-          const chip = document.createElement('div');
-          chip.className = 'comp-chip';
-          renderTextWithInlineMath(chip, comp);
-          list.appendChild(chip);
-        }
-        sec.appendChild(list);
-        body.appendChild(sec);
-      }
-
+      appendCompetencies(body, node.competencies, 'Kompetenzen im Niedersachsen-Abitur');
       appendCrossLinksSection(body, node.id);
       return;
     }

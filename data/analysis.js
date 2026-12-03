@@ -11,27 +11,41 @@
       "subtitle": "Niedersachsen · eA",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Gesamtkarte für das erhöhte Anforderungsniveau (eA) nach dem niedersächsischen Kerncurriculum: Analysis, Analytische Geometrie & Lineare Algebra sowie Stochastik – inkl. TI-Nspire CAS-Lösungsattribut und Schnittstelle für frühere Abituraufgaben.",
+      "summary": "Gesamtüberblick für das erhöhte Anforderungsniveau (eA) in Niedersachsen: Alle drei Kernbereiche Analysis, Analytische Geometrie & Lineare Algebra sowie Stochastik – verknüpft mit kompakten Übungsaufgaben, abiturähnlichen Trainingsaufgaben (Teil A & B) und interaktiven Simulationen.",
       "competencies": [
-        "Teil A: Hilfsmittelfreies Lösen (ca. 110 Min.) vs. Teil B: Digitales Mathematikwerkzeug (220 Min.)",
-        "Verknüpfung von Sachkontext, symbolischer Rechnung und graphischer Interpretation",
-        "Sicheres Beherrschen der Operatoren (Bestimmen, Begründen, Zeigen, Untersuchen)"
+        "Teil A (ohne Rechner/Formelsammlung) und Teil B (mit CAS & Formelsammlung) methodisch sicher trennen",
+        "Mathematische Ergebnisse stets in den gegebenen Sachkontext mit Einheiten übersetzen",
+        "CAS-Befehle (solve, integral, linSolve, dotP, binomCdf, normCdf) zeilenweise sauber dokumentieren",
+        "Graphische Darstellungen (Ableitungsgraphen, Baumdiagramme, Raumskizzen) zur Plausibilitätskontrolle nutzen"
       ],
       "definitions": [
         {
           "term": "Abiturstruktur Niedersachsen (eA)",
-          "text": "Die schriftliche Abiturprüfung dauert 330 Minuten und gliedert sich in einen hilfsmittelfreien Pflichtteil (Teil A) und einen hilfsmittelgestützten Wahlteil (Teil B mit TI-Nspire CAS bzw. perspektivisch GeoGebra sowie offizieller Formelsammlung)."
+          "text": "Die schriftliche Prüfung (330 Min.) trennt strikt zwischen dem hilfsmittelfreien Pflicht-/Wahlteil (Teil A, ca. 110 Min.) und dem hilfsmittelgestützten Hauptteil (Teil B, ca. 220 Min. mit CAS/GTR und Formelsammlung)."
         },
         {
           "term": "Anforderungsbereiche (AFB I–III)",
-          "text": "AFB I umfasst Reproduzieren und Standardverfahren, AFB II das selbstständige Verknüpfen und Anwenden, AFB III komplexes Problemlösen, Beweisen und Bewerten."
+          "text": "AFB I prüft sichere Grundfertigkeiten (Rechnen, Ablesen), AFB II das selbstständige Anwenden und Verknüpfen in Sachkontexten, AFB III komplexes Modellieren, Beweisen, Beurteilen und Parameter-Transfer."
+        },
+        {
+          "term": "Operatoren gezielt umsetzen",
+          "text": "„Geben Sie an / Nennen Sie“ erfordert keine Rechnung; „Ermitteln / Berechnen“ verlangt nachvollziehbare Zwischenschritte; „Zeigen / Begründen / Beurteilen“ verlangt eine vollständige mathematische Argumentationskette."
+        },
+        {
+          "term": "Querverbindungen zwischen den Gebieten",
+          "text": "Viele eA-Aufgaben verbinden Gebiete: Gauß-Verfahren löst Steckbriefaufgaben und Lagebeziehungen; Integrale über Dichtefunktionen verknüpfen Analysis und Stochastik; Markow-Ketten verbinden Matrizen mit bedingten Wahrscheinlichkeiten."
         }
       ],
       "formulas": [
         {
           "title": "Leitideen des Kerncurriculums",
           "tex": "\\text{Analysis} \\;\\longleftrightarrow\\; \\text{Geometrie / Lin. Algebra} \\;\\longleftrightarrow\\; \\text{Stochastik}",
-          "note": "Alle drei Säulen sind über Querverbindungen (z. B. LGS, Dichte-Integrale, Markow-Ketten) verbunden."
+          "note": "Alle drei Sachgebiete greifen im eA-Abitur durch gemeinsame Methoden (LGS, Integrale, Wahrscheinlichkeiten) ineinander."
+        },
+        {
+          "title": "Prüfungsaufbau & Zeitorientierung (330 Min.)",
+          "tex": "\\text{Teil A (rechnerfrei: Pflicht + 2 Wahlaufgaben)} \\;\\big|\\; \\text{Teil B (mit CAS: Analysis + Stochastik + Geometrie)}",
+          "note": "Jedes Thema im Graphen trainiert gezielt rechnerfreie Konzepte (Teil A) und CAS-gestützte Anwendungen (Teil B)."
         }
       ]
     },
@@ -44,23 +58,41 @@
       "subtitle": "Funktionen, Ableiten, Integrieren, Wachstum",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Untersuchung von Änderungsraten, Beständen und funktionalen Zusammenhängen. Schwerpunkte im eA sind ganzrationale, Exponential-, Logarithmus- und trigonometrische Funktionen sowie Funktionenscharen und Differenzialgleichungen.",
+      "summary": "Die Analysis untersucht funktionale Zusammenhänge mithilfe von Änderungsraten (Differentialrechnung) und akkumulierten Beständen (Integralrechnung). Im eA-Kurs stehen neben ganzrationalen Funktionen besonders e-, ln- und trigonometrische Funktionen, Funktionenscharen sowie Wachstums- und Differentialgleichungen im Mittelpunkt.",
       "competencies": [
-        "Funktionsklassen sicher analysieren",
-        "Änderungsrate und Bestand deuten",
-        "Parameterabhängigkeiten in Scharen untersuchen"
+        "Ganzrationale, e-, ln- und trigonometrische Funktionen sicher ableiten und integrieren",
+        "Änderungsraten und rekonstruierte Bestände (inkl. Anfangsbestand) im Sachkontext deuten",
+        "Parameterabhängigkeiten in Funktionenscharen und Ortskurven allgemein herleiten",
+        "Exponentielle, beschränkte und logistische Wachstumsprozesse über ihre DGL identifizieren"
       ],
       "definitions": [
         {
-          "term": "Kernidee der Analysis",
-          "text": "Lokale Änderung (Ableitung $f'$) und akkumulierter Bestand (Integral $\\int f$) bilden über den Hauptsatz ein duales Paar."
+          "term": "Kernidee: Lokale Änderung vs. Gesamtbestand",
+          "text": "Die Ableitung $f'(x)$ beschreibt die momentane Änderungsrate (Steigung) an einer Stelle; das bestimmte Integral $\\int_a^b f(t)\\,dt$ rekonstruiert umgekehrt die gesamte Bestandsänderung aus einer gegebenen Rate."
+        },
+        {
+          "term": "Rechnerfreie Schwerpunkte (Teil A)",
+          "text": "Im Teil A werden besonders Ableitungsregeln (Produkt-, Kettenregel), exakte Integrale einfacher Potenz-, e- und Sinusfunktionen, graphische Zusammenhänge zwischen $f$, $f'$ und $F$ sowie Parameter-Begründungen geprüft."
+        },
+        {
+          "term": "CAS-Schwerpunkte (Teil B)",
+          "text": "Im Teil B modellieren komplexe Funktionsterme reale Vorgänge (Zuflussraten, Brückenbögen, Wirkstoffkonzentrationen). Gefordert sind neben Gleichungs- und Extremwertlösungen vor allem Deutungen vorgegebener Rechenschritte im Sachzusammenhang."
+        },
+        {
+          "term": "Typische Stolperfalle im Sachkontext",
+          "text": "Sorgfältig unterscheiden: Ist $f(t)$ selbst ein Bestand (z. B. Wasserhöhe in $\\text{m}$) oder bereits eine Rate (z. B. Zufluss in $\\text{m}^3/\\text{h}$)? Davon hängt ab, ob man $f'$, $f$ oder $\\int f$ benötigt."
         }
       ],
       "formulas": [
         {
-          "title": "Dualität Ableitung & Integral",
+          "title": "Dualität Ableitung & Integral (Hauptsatz)",
           "tex": "\\begin{gathered} f'(x_0) = \\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0)}{h} \\\\[6pt] \\Longleftrightarrow\\quad \\int_a^b f'(x)\\,dx = f(b)-f(a) \\end{gathered}",
-          "note": "Verbindet Differential- und Integralrechnung."
+          "note": "Ableiten und Integrieren heben einander bis auf eine additive Konstante auf."
+        },
+        {
+          "title": "Typische Übersetzung in Funktionsgleichungen",
+          "tex": "\\begin{gathered} \\text{Maximaler Bestand: } f'(t)=0,\\; f''(t)<0 \\\\[4pt] \\text{Stärkste Abnahme/Zunahme: } f''(t)=0 \\end{gathered}",
+          "note": "Bei gegebener Änderungsrate r(t) ist der maximale Bestand bereits bei r(t)=0 (Vorzeichenwechsel + nach -) erreicht!"
         }
       ]
     },
@@ -73,22 +105,37 @@
       "subtitle": "Ganzrational, eˣ, ln(x), Trig & Umkehr",
       "eaOnly": false,
       "hilfsmittelfrei": true,
-      "summary": "Sichere Kenntnis der im Abitur vorkommenden Funktionstypen, ihrer Definitionsbereiche, Symmetrien, Asymptoten sowie Transformationen (Strecken, Verschieben).",
+      "summary": "Dieser Bereich versammelt alle im niedersächsischen eA-Abitur relevanten Funktionsklassen: ganzrationale Funktionen, $e$-Funktion, natürlichen Logarithmus $\\ln(x)$, trigonometrische Funktionen sowie Umkehrfunktionen und Grenzwertuntersuchungen. Wer ihre Eigenschaften und Transformationen sicher kennt, löst Teil-A-Aufgaben oft auf einen Blick.",
       "competencies": [
-        "Globalverhalten und Symmetrie erkennen",
-        "Transformationen algebraisch und graphisch zuordnen"
+        "Globalverhalten, Symmetrie und Asymptoten direkt am Funktionsterm erkennen",
+        "Transformationen algebraisch aus Termen ablesen und graphisch skizzieren",
+        "Definitionsbereiche von verketteten $\\ln$- und Wurzelfunktionen exakt bestimmen",
+        "Umkehrfunktionen zwischen $e^x$ und $\\ln(x)$ sowie eingeschränkten Parabeln bilden"
       ],
       "definitions": [
         {
-          "term": "Allgemeine Transformation",
-          "text": "Aus $f(x)$ entsteht $g(x) = a\\cdot f(b(x-c)) + d$ durch Streckung/Spiegelung ($a, b$) und Verschiebung ($c, d$)."
+          "term": "Allgemeine Transformation von Graphen",
+          "text": "Aus $f(x)$ entsteht $g(x) = a\\cdot f(b\\cdot(x-c)) + d$ durch vertikale Streckung/Spiegelung ($a$), horizontale Stauchung/Streckung um $\\frac{1}{b}$ ($b$), Rechtsverschiebung ($c$) und Hochverschiebung ($d$)."
+        },
+        {
+          "term": "Definitions- und Wertebereiche beachten",
+          "text": "Polynome und $e^x$ sind auf ganz $\\mathbb{R}$ definiert; bei $\\ln(u(x))$ muss stets das Argument $u(x) > 0$ sein, bei gebrochenen Termen darf der Nenner nicht $0$ werden."
+        },
+        {
+          "term": "Dominanzverhalten für $x \\to \\pm\\infty$",
+          "text": "Im Unendlichen wächst jede Exponentialfunktion $e^{kx}$ ($k>0$) schneller als jede Potenzfunktion $x^n$, und jede Potenzfunktion schneller als $\\ln(x)$ („e schlägt x schlägt ln“)."
         }
       ],
       "formulas": [
         {
           "title": "Transformationsformel",
           "tex": "g(x) = a \\cdot f\\bigl(b\\cdot(x - c)\\bigr) + d",
-          "note": "a: vertikal strecken; b: horizontal mit 1/b strecken; c: rechts; d: hoch."
+          "note": "a: vertikal strecken (a < 0 spiegelt an x-Achse); b: mit Faktor 1/|b| horizontal strecken; c: rechts; d: hoch."
+        },
+        {
+          "title": "Symmetrie & Umkehrprinzip",
+          "tex": "\\begin{gathered} f(-x)=f(x) \\;\\text{(Achse)},\\quad f(-x)=-f(x) \\;\\text{(Ursprung)} \\\\[4pt] y = f(x) \\;\\Longleftrightarrow\\; x = f^{-1}(y) \\quad (\\text{Spiegelung an } y=x) \\end{gathered}",
+          "note": "Eine Funktion ist genau dann umkehrbar, wenn sie auf ihrem Definitionsbereich streng monoton ist."
         }
       ]
     },
@@ -101,22 +148,37 @@
       "subtitle": "Ableitung, Regeln, Kurven & Scharen",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Bestimmung lokaler Änderungsraten, Anwendung der Ableitungsregeln sowie vollständige Funktionsuntersuchungen inklusive Rekonstruktion, Extremwertproblemen und Scharen.",
+      "summary": "Die Differentialrechnung verbindet den geometrischen Begriff der Tangentensteigung mit vielfältigen Kurvendiskussionen und Modellierungsaufgaben. Im Fokus stehen Produkt- und Kettenregel, Extremwertprobleme unter Nebenbedingungen, Steckbriefaufgaben über lineare Gleichungssysteme sowie Funktionenscharen und Ortskurven.",
       "competencies": [
-        "Ableitungsregeln fehlerfrei (auch hilfsmittelfrei) anwenden",
-        "Extrem-, Wende- und Sattelpunkte nachweisen"
+        "Produkt- und Kettenregel auch hilfsmittelfrei sicher kombinieren und vereinfachen",
+        "Graphische Zusammenhänge zwischen $f$, $f'$ und $f''$ („NEW-Regel“) argumentativ nutzen",
+        "Extremwertprobleme mit Nebenbedingungen und Randwertkontrolle lösen",
+        "Funktionenscharen untersuchen und Ortskurven durch Parameterelimination aufstellen"
       ],
       "definitions": [
         {
-          "term": "Notwendige & hinreichende Kriterien",
-          "text": "Extrema und Wendestellen werden über Vorzeichenwechsel oder höhere Ableitungen ($f''$, $f'''$) abgesichert."
+          "term": "Notwendige vs. hinreichende Kriterien",
+          "text": "Die Gleichung $f'(x)=0$ liefert nur mögliche Extremstellen (Kandidaten). Erst $f''(x) \\neq 0$ oder ein Vorzeichenwechsel von $f'$ entscheidet zwischen Hochpunkt, Tiefpunkt und Sattelpunkt."
+        },
+        {
+          "term": "Entscheidungshilfe: Ableitungsregeln kombinieren",
+          "text": "Bei Produkten wie $(ax+b)\\cdot e^{cx}$ zuerst Produktregel $(u\\cdot v)' = u'v + uv'$ anwenden, für $v'$ die Kettenregel nutzen und am Ende stets $e^{cx}$ ausklammern, um Nullstellen leicht abzulesen."
+        },
+        {
+          "term": "Rezept für Extremwert- und Steckbriefaufgaben",
+          "text": "Bei Extremwertproblemen: Zielfunktion aufstellen → Nebenbedingung einsetzen (1 Variable!) → Ränder prüfen. Bei Steckbriefaufgaben: jeden Punkt/Steigung/Krümmung als Gleichung in das LGS übersetzen."
         }
       ],
       "formulas": [
         {
-          "title": "Notwendige Bedingungen",
-          "tex": "\\begin{gathered} \\text{Extremstelle: } f'(x_E)=0 \\\\[6pt] \\text{Wendestelle: } f''(x_W)=0 \\end{gathered}",
-          "note": "Immer mit Vorzeichenwechsel oder nächster Ableitung hinreichend prüfen."
+          "title": "Ableitungsregeln & Kriterien",
+          "tex": "\\begin{gathered} (u\\cdot v)' = u'\\cdot v + u\\cdot v', \\qquad \\bigl(u(v(x))\\bigr)' = u'(v(x))\\cdot v'(x) \\\\[6pt] \\text{Extremstelle: } f'(x_E)=0 \\;\\land\\; f''(x_E)\\neq 0, \\qquad \\text{Wendestelle: } f''(x_W)=0 \\;\\land\\; f'''(x_W)\\neq 0 \\end{gathered}",
+          "note": "Immer auch Randwerte eines abgeschlossenen Intervalls [a; b] auf globale Maxima/Minima prüfen!"
+        },
+        {
+          "title": "Steigungswinkel & Tangente",
+          "tex": "t(x) = f'(x_0)\\cdot(x - x_0) + f(x_0), \\qquad \\tan(\\alpha) = f'(x_0)",
+          "note": "Für einen spitzen Schnittwinkel mit der x-Achse gilt α = arctan(|f'(x₀)|)."
         }
       ]
     },
@@ -129,22 +191,37 @@
       "subtitle": "Bestand, HDI, Flächen & Rotation",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Rekonstruktion von Beständen aus Änderungsraten, Stammfunktionen, der Hauptsatz (HDI), Integralfunktionen sowie Flächen- und Rotationsvolumenberechnungen.",
+      "summary": "Die Integralrechnung verknüpft die geometrische Flächenbestimmung mit der Rekonstruktion von Beständen aus Änderungsraten. Wichtige Themen im eA sind Stammfunktionen (inkl. linearer Substitution), der Hauptsatz (HDI), Integralfunktionen $I_a(x)$, Flächen zwischen zwei Graphen, Mittelwerte sowie Rotationskörper um die $x$-Achse.",
       "competencies": [
-        "Bestände aus Änderungsraten rekonstruieren",
-        "Orientierte Integrale von geometrischen Flächeninhalten unterscheiden"
+        "Stammfunktionen (inkl. linearer Substitution) hilfsmittelfrei bilden und durch Ableiten prüfen",
+        "Bestimmte Integrale als Flächenbilanz und Bestandsänderung im Sachkontext interpretieren",
+        "Flächen zwischen Graphen sowie Mittelwerte exakt und mit CAS berechnen",
+        "Volumina von Rotationskörpern um die $x$-Achse modellieren und einheitengerecht auswerten"
       ],
       "definitions": [
         {
-          "term": "Integral vs. Flächeninhalt",
-          "text": "Das bestimmte Integral liefert die Flächenbilanz; für den gesamten Flächeninhalt müssen Nullstellen als Teilgrenzen berücksichtigt werden."
+          "term": "Bestimmtes Integral vs. geometrischer Flächeninhalt",
+          "text": "Das Integral $\\int_a^b f(x)\\,dx$ liefert die orientierte Flächenbilanz (Flächen unterhalb der $x$-Achse zählen negativ). Für den geometrischen Flächeninhalt müssen alle Nullstellen im Intervall als Trenngrenzen berücksichtigt werden."
+        },
+        {
+          "term": "Zusammenhang zwischen Rate und Bestand",
+          "text": "Ist $r(t)$ eine Änderungsrate (z. B. in $\\text{m}^3/\\text{h}$ oder $\\text{kW}$) und $B(t_0)$ ein Anfangsbestand, so gilt $B(t) = B(t_0) + \\int_{t_0}^t r(x)\\,dx$."
+        },
+        {
+          "term": "Integralfunktion $I_a(x)$ und Stammfunktion",
+          "text": "Die Integralfunktion $I_a(x) = \\int_a^x f(t)\\,dt$ ist die spezielle Stammfunktion von $f$, die an der festen Untergrenze $x = a$ den Wert $I_a(a) = 0$ annimmt; nach dem HDI gilt $I_a'(x) = f(x)$."
         }
       ],
       "formulas": [
         {
-          "title": "Flächeninhalt vs. Integral",
-          "tex": "A = \\int_a^b |f(x)|\\,dx \\quad\\text{vs.}\\quad \\text{Bilanz} = \\int_a^b f(x)\\,dx",
-          "note": "Nullstellen im Intervall [a;b] aufteilen!"
+          "title": "Flächeninhalt, Mittelwert & Rotationsvolumen",
+          "tex": "\\begin{gathered} A = \\int_a^b |f(x) - g(x)|\\,dx, \\qquad \\bar{m} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx \\\\[6pt] V_x = \\pi \\int_a^b \\bigl(f(x)\\bigr)^2\\,dx \\end{gathered}",
+          "note": "Beim Rotationsvolumen nicht vergessen: Zuerst f(x) quadrieren, danach integrieren und mit π multiplizieren!"
+        },
+        {
+          "title": "Hauptsatz (HDI) & Lineare Substitution",
+          "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a), \\qquad \\int f(mx+c)\\,dx = \\frac{1}{m} F(mx+c) + C",
+          "note": "Besonders wichtig für e^(kx+c), sin(bx) und (mx+c)^n im hilfsmittelfreien Teil A."
         }
       ]
     },
@@ -157,22 +234,32 @@
       "subtitle": "Exponentiell, Beschränkt, Logistisch",
       "eaOnly": true,
       "hilfsmittelfrei": false,
-      "summary": "Modellierung realer Wachstums- und Abklingprozesse mithilfe von Exponentialfunktionen und Differentialgleichungen (DGL) im eA.",
+      "summary": "Wachstums- und Abklingprozesse bilden die zentrale Brücke zwischen Analysis und Naturwissenschaften. Im Leistungskurs werden exponentielles, beschränktes und logistisches Wachstum über charakteristische Differentialgleichungen (DGL) charakterisiert, gelöst und auf reale Sättigungsgrenzen oder kritische Modellannahmen geprüft.",
       "competencies": [
-        "Wachstumsarten anhand von Daten und DGL identifizieren",
-        "Differentialgleichungen verifizieren und deuten"
+        "Wachstumstypen anhand von Termen, Graphen oder Verbalbeschreibungen erkennen",
+        "Durch Ableiten und Einsetzen nachweisen, dass eine Funktion eine DGL löst",
+        "Zeitpunkte bestimmter Bestände sowie maximale Wachstumsraten bestimmen",
+        "Modellannahmen (z. B. fehlende Saisonalität oder Ressourcenbegrenzung) kritisch beurteilen"
       ],
       "definitions": [
         {
-          "term": "Differentialgleichung (DGL)",
-          "text": "Eine Gleichung, die eine Funktion $f$ mit ihrer eigenen Ableitung $f'$ in Beziehung setzt."
+          "term": "Differentialgleichung (DGL) als Modellgesetz",
+          "text": "Eine Differentialgleichung setzt eine Bestandsgröße $f(t)$ mit ihrer eigenen Änderungsrate $f'(t)$ in Beziehung. Im Abitur wird häufig gefordert, per Ableiten nachzuweisen, dass ein gegebener Term eine bestimmte DGL erfüllt."
+        },
+        {
+          "term": "Entscheidungshilfe: Welches Wachstumsmodell liegt vor?",
+          "text": "Konstante relative Änderung $\\Rightarrow$ exponentiell ($f' = k\\cdot f$). Änderungsrate proportional zur Restlücke $(S-f)$ $\\Rightarrow$ beschränkt. S-förmiger Verlauf mit Wendepunkt bei $\\frac{S}{2}$ $\\Rightarrow$ logistisch."
+        },
+        {
+          "term": "Langzeitverhalten und Modellgrenzen",
+          "text": "Unbegrenztes exponentielles Wachstum beschreibt oft nur die Anfangsphase; reale Systeme mit Ressourcenlimit gehen in beschränktes oder logistisches Wachstum mit Kapazitätsgrenze $S = \\lim_{t\\to\\infty} f(t)$ über."
         }
       ],
       "formulas": [
         {
-          "title": "Überblick der DGL-Strukturen",
-          "tex": "\\begin{gathered} f'=k\\cdot f \\quad\\text{(exp.)} \\\\[6pt] f'=k\\cdot(S-f) \\quad\\text{(beschr.)} \\\\[6pt] f'=k\\cdot f\\cdot(S-f) \\quad\\text{(log.)} \\end{gathered}",
-          "note": "Im eA müssen insbesondere Differentialgleichungen geprüft und interpretiert werden."
+          "title": "Die drei Wachstums-DGL und ihre Lösungen",
+          "tex": "\\begin{gathered} \\text{Exponentiell: } f'=k f \\;\\Rightarrow\\; f(t)=c\\,e^{kt} \\\\[4pt] \\text{Beschränkt: } f'=k(S-f) \\;\\Rightarrow\\; f(t)=S - c\\,e^{-kt} \\\\[4pt] \\text{Logistisch: } f'=k f(S-f) \\;\\Rightarrow\\; f(t)=\\frac{S}{1+c\\,e^{-kSt}} \\end{gathered}",
+          "note": "Beim logistischen Wachstum liegt das maximale Wachstum (Wendepunkt) exakt beim halben Sättigungsbestand f = S/2."
         }
       ]
     },
@@ -230,7 +317,77 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Symmetrie & Nullstellen einer biquadratischen Funktion",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben ist $f(x) = x^4 - 5x^2 + 4$. Begründen Sie die Symmetrie des Graphen von $f$ und bestimmen Sie alle Nullstellen sowie das Verhalten für $x \\to \\pm\\infty$.",
+          "steps": [
+            {
+              "label": "Symmetrie & Globalverhalten",
+              "tex": "f(-x) = (-x)^4 - 5(-x)^2 + 4 = f(x) \\;\\Rightarrow\\; \\text{Achsensymmetrie zur y-Achse;}\\quad \\lim_{x\\to\\pm\\infty} f(x) = +\\infty"
+            },
+            {
+              "label": "Substitution z = x² für die Nullstellen",
+              "tex": "z^2 - 5z + 4 = (z-1)(z-4) = 0 \\;\\Rightarrow\\; z_1=1,\\; z_2=4 \\;\\Rightarrow\\; x \\in \\{-2,\\,-1,\\,1,\\,2\\}"
+            }
+          ],
+          "answerTex": "\\text{Achsensymmetrisch,}\\;\\; x \\in \\{-2,-1,1,2\\},\\;\\; \\lim_{x\\to\\pm\\infty}f(x)=+\\infty"
+        },
+        {
+          "title": "Faktorisierte Darstellung & mehrfache Nullstellen (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Bestimmen Sie die Nullstellen von $g(x) = 0{,}25x^4 - 1{,}5x^3 + 2{,}25x^2$ inklusive ihrer Vielfachheit und deuten Sie das graphische Verhalten an diesen Stellen.",
+          "steps": [
+            {
+              "label": "Ausklammern & binomische Formel / CAS",
+              "tex": "g(x) = 0{,}25x^2(x^2 - 6x + 9) = 0{,}25x^2(x - 3)^2"
+            },
+            {
+              "label": "Deutung doppelter Nullstellen",
+              "tex": "x_1=0\\;\\text{(doppelt)},\\;\\; x_2=3\\;\\text{(doppelt)} \\;\\Rightarrow\\; \\text{Graph berührt die x-Achse jeweils ohne Vorzeichenwechsel.}"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g(x):=0.25*x^4-1.5*x^3+2.25*x^2",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "factor(g(x))",
+                  "res": "0.25*x^2*(x-3)^2"
+                },
+                {
+                  "expr": "solve(g(x)=0, x)",
+                  "res": "x = 0 or x = 3"
+                }
+              ],
+              "hint": "Mit factor() zeigt das CAS sofort die doppelten Nullstellen durch die Exponenten an den Klammern."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "g(x):=0.25*x^4-1.5*x^3+2.25*x^2",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Faktorisiere(g(x))",
+                  "res": "1/4 x² (x - 3)²"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "x_1=0,\\; x_2=3\\;\\text{(jeweils Berührpunkte mit der x-Achse)}"
+        }
+      ]
     },
     {
       "id": "ana-exp",
@@ -286,7 +443,81 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Exponentialgleichung ohne Taschenrechner lösen",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Bestimmen Sie die genauen Nullstellen der Funktion $f(x) = 3\\cdot e^{2x-4} - 12$.",
+          "steps": [
+            {
+              "label": "e-Term isolieren",
+              "tex": "3\\,e^{2x-4} = 12 \\;\\Longleftrightarrow\\; e^{2x-4} = 4"
+            },
+            {
+              "label": "Logarithmieren und nach x auflösen",
+              "tex": "2x - 4 = \\ln(4) \\;\\Longleftrightarrow\\; x = 2 + \\frac{1}{2}\\ln(4) = 2 + \\ln(2)"
+            }
+          ],
+          "answerTex": "x_0 = 2 + \\ln(2)"
+        },
+        {
+          "title": "Schnittpunkte einer e-Funktion mit einer Geraden (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Untersuchen Sie, an welchen Stellen sich $f(x) = e^{0{,}5x} - 1$ und $g(x) = x + 1$ schneiden, und geben Sie die Koordinaten auf zwei Nachkommastellen an.",
+          "steps": [
+            {
+              "label": "Schnittgleichung aufstellen",
+              "tex": "e^{0{,}5x} - 1 = x + 1 \\;\\Longleftrightarrow\\; e^{0{,}5x} - x - 2 = 0"
+            },
+            {
+              "label": "Lösungen mit CAS bestimmen",
+              "tex": "x_1 \\approx -1{,}54\\; (y_1 \\approx -0{,}54),\\qquad x_2 \\approx 3{,}36\\; (y_2 \\approx 4{,}36)"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=exp(0.5*x)-1",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "g(x):=x+1",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "solve(f(x)=g(x), x)",
+                  "res": "x = -1.53608 or x = 3.35669"
+                }
+              ],
+              "hint": "Gleichungen mit e^x und linearem x lassen sich analytisch nur numerisch über das CAS lösen."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=e^(0.5*x)-1",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "g(x):=x+1",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Schneide(f, g)",
+                  "res": "(-1.54, -0.54), (3.36, 4.36)"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "S_1(-1{,}54\\mid -0{,}54),\\quad S_2(3{,}36\\mid 4{,}36)"
+        }
+      ]
     },
     {
       "id": "ana-ln",
@@ -342,7 +573,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Definitionsbereich, Nullstelle & Ableitung einer ln-Funktion",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Gegeben ist $f(x) = \\ln(4 - 2x) - 1$. Bestimmen Sie den maximalen Definitionsbereich $D_f$, die Nullstelle sowie die Ableitung $f'(x)$.",
+          "steps": [
+            {
+              "label": "Argument positiv setzen",
+              "tex": "4 - 2x > 0 \\;\\Longleftrightarrow\\; x < 2 \\;\\Rightarrow\\; D_f = (-\\infty;\\, 2)"
+            },
+            {
+              "label": "Nullstelle & Ableitung",
+              "tex": "\\ln(4-2x)=1 \\Leftrightarrow 4-2x=e \\Rightarrow x_0 = 2 - \\frac{e}{2};\\qquad f'(x) = \\frac{-2}{4-2x} = \\frac{1}{x-2}"
+            }
+          ],
+          "answerTex": "D_f = (-\\infty;\\, 2),\\quad x_0 = 2 - \\frac{e}{2},\\quad f'(x) = \\frac{1}{x-2}"
+        }
+      ]
     },
     {
       "id": "ana-trig",
@@ -398,7 +647,56 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Tageslichtdauer trigonometrisch modellieren (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Die Tageslichtdauer (in Stunden) wird modelliert durch $L(t) = 12 + 4{,}2\\sin\\!\\left(\\frac{\\pi}{6}(t - 3)\\right)$ ($t$ in Monaten ab Jahresbeginn, $0\\le t\\le 12$). Berechnen Sie Minimum, Maximum und die Monate mit mindestens $14$ Stunden Licht.",
+          "steps": [
+            {
+              "label": "Amplitude & Mittellage nutzen",
+              "tex": "L_{\\max} = 12 + 4{,}2 = 16{,}2\\,\\text{h}\\; (t=6),\\qquad L_{\\min} = 12 - 4{,}2 = 7{,}8\\,\\text{h}\\; (t=0\\text{ bzw. }12)"
+            },
+            {
+              "label": "Gleichung L(t) = 14 im Bogenmaß lösen",
+              "tex": "12 + 4{,}2\\sin\\!\\left(\\tfrac{\\pi}{6}(t-3)\\right) = 14 \\;\\Rightarrow\\; t_1 \\approx 3{,}95,\\;\\; t_2 \\approx 8{,}05"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "L(t):=12+4.2*sin(pi/6*(t-3))",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "solve(L(t)=14, t) | 0<=t<=12",
+                  "res": "t = 3.95252 or t = 8.04748"
+                }
+              ],
+              "hint": "Auf RAD (Bogenmaß) achten! Im Bereich von t ≈ 3,95 bis t ≈ 8,05 liegt die Tageslichtdauer über 14 Stunden."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "L(t):=12+4.2*sin(pi/6*(t-3))",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Löse(L(t)=14, t)",
+                  "res": "{t = 3.95, t = 8.05}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "L_{\\max}=16{,}2\\,\\text{h},\\;\\; L_{\\min}=7{,}8\\,\\text{h},\\;\\; 3{,}95 \\le t \\le 8{,}05"
+        }
+      ]
     },
     {
       "id": "ana-umkehr",
@@ -454,7 +752,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Umkehrfunktion einer eingeschränkten Parabel & einer e-Funktion",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Bestimmen Sie jeweils die Gleichung der Umkehrfunktion und deren Definitionsbereich: a) $f(x) = (x + 1)^2 - 4$ für $x \\ge -1$, b) $g(x) = 3e^x + 2$ für $x \\in \\mathbb{R}$.",
+          "steps": [
+            {
+              "label": "Zu a) Nach x auflösen (Wurzel ≥ 0 wegen x ≥ -1)",
+              "tex": "y + 4 = (x+1)^2 \\;\\Rightarrow\\; x = \\sqrt{y+4} - 1 \\;\\Rightarrow\\; f^{-1}(x) = \\sqrt{x+4} - 1,\\;\\; D_{f^{-1}} = [-4;\\,\\infty)"
+            },
+            {
+              "label": "Zu b) Nach x auflösen mit ln",
+              "tex": "y - 2 = 3e^x \\Leftrightarrow e^x = \\frac{y-2}{3} \\;\\Rightarrow\\; g^{-1}(x) = \\ln\\!\\left(\\frac{x-2}{3}\\right),\\;\\; D_{g^{-1}} = (2;\\,\\infty)"
+            }
+          ],
+          "answerTex": "f^{-1}(x)=\\sqrt{x+4}-1\\;([-4;\\infty));\\;\\; g^{-1}(x)=\\ln\\!\\left(\\frac{x-2}{3}\\right)\\;((2;\\infty))"
+        }
+      ]
     },
     {
       "id": "ana-grenzwerte",
@@ -504,7 +820,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Asymptoten bei e-Funktionen und gebrochenen Termen bestimmen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Untersuchen Sie das Verhalten von a) $f(x) = (4x^2 - 1)\\cdot e^{-x}$ für $x \\to \\pm\\infty$ und b) $g(x) = 3 + \\frac{2}{x-1}$ für $x \\to \\pm\\infty$ sowie nahe der Definitionslücke $x = 1$.",
+          "steps": [
+            {
+              "label": "Zu a) Dominanz der e-Funktion",
+              "tex": "\\lim_{x\\to+\\infty} (4x^2-1)e^{-x} = 0\\;(\\text{waagerechte Asymptote } y=0);\\qquad \\lim_{x\\to-\\infty} (4x^2-1)e^{-x} = +\\infty"
+            },
+            {
+              "label": "Zu b) Waagerechte & senkrechte Asymptote",
+              "tex": "\\lim_{x\\to\\pm\\infty} g(x) = 3\\;(y=3);\\qquad \\lim_{x\\to 1^+} g(x) = +\\infty,\\;\\; \\lim_{x\\to 1^-} g(x) = -\\infty\\;\\text{ (Polstelle mit VZW bei } x=1\\text{)}"
+            }
+          ],
+          "answerTex": "\\text{a) } y=0 \\text{ für } x\\to+\\infty;\\quad \\text{b) } y=3 \\text{ und Polstelle } x=1"
+        }
+      ]
     },
     {
       "id": "ana-ableitung",
@@ -641,6 +975,58 @@
             }
           },
           "answerTex": "m_s = -0{,}5, \\qquad t(x) = 1{,}5x - 4"
+        },
+        {
+          "title": "Tangente an einem vorgegebenen Punkt aufstellen (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Gegeben ist $f(x) = \\frac{4}{x^2+1}$. Bestimmen Sie die Gleichung der Tangente an den Graphen von $f$ an der Stelle $x_0 = 1$ sowie ihren Schnittpunkt mit der $x$-Achse.",
+          "steps": [
+            {
+              "label": "Funktionswert & Steigung an x0 = 1",
+              "tex": "f(1) = \\frac{4}{2} = 2,\\qquad f'(x) = \\frac{-8x}{(x^2+1)^2} \\;\\Rightarrow\\; f'(1) = \\frac{-8}{4} = -2"
+            },
+            {
+              "label": "Tangentengleichung & Nullstelle",
+              "tex": "t(x) = -2(x - 1) + 2 = -2x + 4,\\qquad t(x)=0 \\;\\Rightarrow\\; N(2\\mid 0)"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=4/(x^2+1)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "tangentLine(f(x), x, 1)",
+                  "res": "-2*x + 4"
+                },
+                {
+                  "expr": "solve(-2*x+4=0, x)",
+                  "res": "x = 2"
+                }
+              ],
+              "hint": "Mit tangentLine() bestimmt das CAS die fertige Tangentengleichung in einem Schritt."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=4/(x^2+1)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Tangente(1, f)",
+                  "res": "y = -2x + 4"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "t(x) = -2x + 4,\\quad N(2\\mid 0)"
         }
       ]
     },
@@ -755,6 +1141,23 @@
             }
           },
           "answerTex": "f'(x) = (-2x + 5)\\cdot e^{-0{,}5x}"
+        },
+        {
+          "title": "Verkettung mit ln und Wurzel ableiten",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Bilden Sie die erste Ableitung von $f(x) = \\ln(x^2 + 3)$ und von $g(x) = (2x - 1)^4$ mithilfe der Kettenregel.",
+          "steps": [
+            {
+              "label": "Kettenregel bei ln(u(x))",
+              "tex": "f'(x) = \\frac{1}{x^2+3}\\cdot 2x = \\frac{2x}{x^2+3}"
+            },
+            {
+              "label": "Kettenregel bei Potenzfunktion",
+              "tex": "g'(x) = 4(2x-1)^3\\cdot 2 = 8(2x-1)^3"
+            }
+          ],
+          "answerTex": "f'(x)=\\frac{2x}{x^2+3},\\quad g'(x)=8(2x-1)^3"
         }
       ]
     },
@@ -893,6 +1296,23 @@
             }
           },
           "answerTex": "H(2 \\mid 0{,}74), \\qquad W(4 \\mid 0{,}54)"
+        },
+        {
+          "title": "Graphisches Zuordnen zwischen f und Ableitung f'",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Eine in $\\mathbb{R}$ definierte Funktion $f$ hat eine Ableitung $f'$, die an den Stellen $x_1 = -1$ und $x_2 = 3$ Nullstellen hat. Für $x < -1$ ist $f'(x) > 0$, zwischen $-1$ und $3$ gilt $f'(x) < 0$ (Minimum bei $x = 1$) und für $x > 3$ wieder $f'(x) > 0$. Bestimmen Sie Extrem- und Wendestellen von $f$.",
+          "steps": [
+            {
+              "label": "Extremstellen über VZW von f'",
+              "tex": "x_1=-1\\;(\\text{VZW } +\\to -)\\;\\Rightarrow\\; \\text{Hochpunkt};\\qquad x_2=3\\;(\\text{VZW } -\\to +)\\;\\Rightarrow\\; \\text{Tiefpunkt}"
+            },
+            {
+              "label": "Wendestelle über Extremstelle von f'",
+              "tex": "f' \\text{ hat bei } x=1 \\text{ ein Minimum} \\;\\Rightarrow\\; f''(1)=0 \\text{ mit VZW } -\\to + \\;\\Rightarrow\\; \\text{Wendestelle } x_W=1"
+            }
+          ],
+          "answerTex": "\\text{HP bei } x=-1,\\;\\; \\text{TP bei } x=3,\\;\\; \\text{WP bei } x=1"
         }
       ]
     },
@@ -944,7 +1364,60 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Flächenmaximales Rechteck unter einer Parabel (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Zwischen der Parabel $f(x) = 9 - x^2$ und der $x$-Achse liegt achsensymmetrisch ein Rechteck mit den Eckpunkten $(-u\\mid 0)$, $(u\\mid 0)$, $(u\\mid f(u))$ und $(-u\\mid f(u))$ ($0 < u < 3$). Bestimmen Sie $u$ und den maximalen Flächeninhalt exakt.",
+          "steps": [
+            {
+              "label": "Zielfunktion A(u) aufstellen",
+              "tex": "A(u) = 2u\\cdot f(u) = 2u(9 - u^2) = 18u - 2u^3 \\qquad (0 < u < 3)"
+            },
+            {
+              "label": "Ableiten & globales Maximum prüfen",
+              "tex": "A'(u) = 18 - 6u^2 = 0 \\Rightarrow u = \\sqrt{3} \\approx 1{,}73,\\quad A''(\\sqrt{3}) = -12\\sqrt{3} < 0 \\;\\Rightarrow\\; A_{\\max} = 12\\sqrt{3} \\approx 20{,}78"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "A(u):=2*u*(9-u^2)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "solve(d/du(A(u),u)=0, u) | 0<u<3",
+                  "res": "u = sqrt(3)"
+                },
+                {
+                  "expr": "A(sqrt(3))",
+                  "res": "12*sqrt(3)"
+                }
+              ],
+              "hint": "An beiden Intervallrändern gilt A(0)=0 und A(3)=0, also ist das lokale Maximum bei u = √3 auch global."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "A(u):=2*u*(9-u^2)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Extremum(A, 0, 3)",
+                  "res": "(1.73, 20.78)"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "u = \\sqrt{3} \\approx 1{,}73,\\quad A_{\\max} = 12\\sqrt{3} \\approx 20{,}78\\text{ FE}"
+        }
+      ]
     },
     {
       "id": "ana-steckbrief",
@@ -1010,7 +1483,64 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Polynom 3. Grades aus Punkt, Hochpunkt und Wendestelle (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Der Graph einer ganzrationalen Funktion $f$ dritten Grades verläuft durch $O(0\\mid 0)$, hat bei $H(2\\mid 4)$ einen Hochpunkt und bei $x = 1$ eine Wendestelle. Bestimmen Sie den Funktionsterm.",
+          "steps": [
+            {
+              "label": "Vier Bedingungen übersetzen",
+              "tex": "f(x)=ax^3+bx^2+cx+d:\\quad f(0)=0\\Rightarrow d=0,\\quad f(2)=4,\\quad f'(2)=0,\\quad f''(1)=0"
+            },
+            {
+              "label": "LGS lösen",
+              "tex": "f''(1)=6a+2b=0 \\Rightarrow b=-3a;\\quad 8a+4b+2c=4,\\; 12a+4b+c=0 \\;\\Rightarrow\\; a=-1,\\; b=3,\\; c=0"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=a*x^3+b*x^2+c*x+d",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "df(x):=d/dx(f(x),x)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "d2f(x):=d/dx(df(x),x)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "linSolve({f(0)=0, f(2)=4, df(2)=0, d2f(1)=0}, {a,b,c,d})",
+                  "res": "{a=-1, b=3, c=0, d=0}"
+                }
+              ],
+              "hint": "Hilfsfunktionen df(x) und d2f(x) machen die Eingabe von Ableitungsbedingungen im linSolve-Befehl besonders übersichtlich."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "f(x):=a*x^3+b*x^2+c*x+d",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Löse({f(0)=0, f(2)=4, f'(2)=0, f''(1)=0}, {a,b,c,d})",
+                  "res": "{{a=-1, b=3, c=0, d=0}}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "f(x) = -x^3 + 3x^2"
+        }
+      ]
     },
     {
       "id": "ana-scharen",
@@ -1277,7 +1807,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Bestand aus linearer Änderungsrate & Anfangsbestand berechnen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Zu Beginn ($t = 0$) befinden sich $10\\,\\text{m}^3$ Wasser in einem Becken. Für $0 \\le t \\le 8$ (in Stunden) gilt die Zuflussrate $r(t) = 4 - t$ (in $\\text{m}^3/\\text{h}$). Bestimmen Sie den maximalen Wasserbestand sowie den Bestand nach $8$ Stunden.",
+          "steps": [
+            {
+              "label": "Zeitpunkt des Maximums über r(t) = 0",
+              "tex": "r(t)=4-t=0 \\;\\Rightarrow\\; t=4\\text{ (VZW }+\\to -\\text{)},\\quad B(4)=10+\\int_0^4(4-t)\\,dt = 10 + 8 = 18\\,\\text{m}^3"
+            },
+            {
+              "label": "Bestand nach 8 Stunden (Flächenbilanz = 0)",
+              "tex": "\\int_0^8 (4-t)\\,dt = \\Big[4t - 0{,}5t^2\\Big]_0^8 = 32 - 32 = 0 \\;\\Rightarrow\\; B(8) = 10\\,\\text{m}^3"
+            }
+          ],
+          "answerTex": "B_{\\max} = B(4) = 18\\,\\text{m}^3,\\quad B(8) = 10\\,\\text{m}^3"
+        }
+      ]
     },
     {
       "id": "ana-stammfunktion",
@@ -1332,7 +1880,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Stammfunktionen mit linearer Substitution & Nebenbedingung",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Bestimmen Sie jeweils eine Stammfunktion $F$ zu $f_1(x) = 3e^{0{,}5x - 1}$ und $f_2(x) = \\cos(2x)$, sowie bei $f_1$ die spezielle Stammfunktion mit $F(2) = 8$.",
+          "steps": [
+            {
+              "label": "Lineare Substitution: Faktor 1/m nicht vergessen",
+              "tex": "F_1(x) = \\frac{3}{0{,}5}e^{0{,}5x-1} + C = 6e^{0{,}5x-1} + C,\\qquad F_2(x) = \\frac{1}{2}\\sin(2x)"
+            },
+            {
+              "label": "Konstante C aus F1(2) = 8",
+              "tex": "F_1(2) = 6e^{0} + C = 8 \\;\\Rightarrow\\; C = 2 \\;\\Rightarrow\\; F_1(x) = 6e^{0{,}5x-1} + 2"
+            }
+          ],
+          "answerTex": "F_1(x) = 6e^{0{,}5x-1} + 2,\\quad F_2(x) = \\frac{1}{2}\\sin(2x)"
+        }
+      ]
     },
     {
       "id": "ana-hdi",
@@ -1612,7 +2178,60 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Nullstellen und Extremstellen einer Integralfunktion",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Gegeben ist die Integralfunktion $I_{-1}(x) = \\int_{-1}^x (t^2 - 1)\\,dt$. Bestimmen Sie den Funktionsterm von $I_{-1}(x)$ sowie sämtliche Null- und Extremstellen von $I_{-1}$.",
+          "steps": [
+            {
+              "label": "Term explizit integrieren",
+              "tex": "I_{-1}(x) = \\Big[\\frac{1}{3}t^3 - t\\Big]_{-1}^x = \\frac{1}{3}x^3 - x - \\left(-\\frac{1}{3} + 1\\right) = \\frac{1}{3}x^3 - x - \\frac{2}{3}"
+            },
+            {
+              "label": "Null- & Extremstellen bestimmen",
+              "tex": "I_{-1}'(x) = x^2 - 1 = 0 \\Rightarrow x_H = -1,\\; x_T = 1;\\qquad I_{-1}(x)=0 \\Rightarrow x_1=-1\\;\\text{(doppelt)},\\; x_2=2"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Ia(x):=integral(t^2-1, t, -1, x)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "expand(Ia(x))",
+                  "res": "x^3/3 - x - 2/3"
+                },
+                {
+                  "expr": "solve(Ia(x)=0, x)",
+                  "res": "x = -1 or x = 2"
+                }
+              ],
+              "hint": "Bei x = -1 liegt sowohl eine Nullstelle (Untergrenze!) als auch ein Hochpunkt (da f(-1)=0 mit VZW + nach -)."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Ia(x):=Integral(t^2-1, -1, x)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "Löse(Ia(x)=0, x)",
+                  "res": "{x = -1, x = 2}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "I_{-1}(x) = \\frac{1}{3}x^3-x-\\frac{2}{3};\\;\\; x_0 \\in \\{-1, 2\\};\\;\\; \\text{HP bei }-1,\\; \\text{TP bei }1"
+        }
+      ]
     },
     {
       "id": "ana-flaechen",
@@ -1753,6 +2372,23 @@
             }
           },
           "answerTex": "A = 4{,}5\\text{ FE}"
+        },
+        {
+          "title": "Fläche zwischen Graph und x-Achse bei Vorzeichenwechsel",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Berechnen Sie den gesamten geometrischen Flächeninhalt, den $f(x) = x^2 - 4$ im Intervall $[0;\\, 3]$ mit der $x$-Achse einschließt.",
+          "steps": [
+            {
+              "label": "Nullstelle im Intervall [0; 3] finden",
+              "tex": "x^2 - 4 = 0 \\;\\Rightarrow\\; x = 2 \\in [0;\\,3]"
+            },
+            {
+              "label": "Teilintegrale betragsmäßig addieren",
+              "tex": "A = \\left|\\int_0^2(x^2-4)\\,dx\\right| + \\int_2^3(x^2-4)\\,dx = \\left|-\\frac{16}{3}\\right| + \\left(-3 - \\left(-\\frac{16}{3}\\right)\\right) = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3}"
+            }
+          ],
+          "answerTex": "A = \\frac{23}{3}\\text{ FE}"
         }
       ]
     },
@@ -1854,6 +2490,23 @@
             }
           },
           "answerTex": "V = 8\\pi \\approx 25{,}13\\text{ VE}"
+        },
+        {
+          "title": "Rotationskegel durch Integration verifizieren",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Eine Gerade $f(x) = \\frac{1}{2}x$ rotiert für $0 \\le x \\le 6$ um die $x$-Achse. Zeigen Sie mithilfe des Rotationsintegrals, dass das Volumen exakt dem Kegelvolumen $V = \\frac{1}{3}\\pi r^2 h$ mit $r = f(6) = 3$ und $h = 6$ entspricht.",
+          "steps": [
+            {
+              "label": "Rotationsintegral auswerten",
+              "tex": "V = \\pi\\int_0^6 \\left(\\frac{1}{2}x\\right)^2 dx = \\pi\\Big[\\frac{1}{12}x^3\\Big]_0^6 = \\pi\\cdot \\frac{216}{12} = 18\\pi"
+            },
+            {
+              "label": "Vergleich mit Kegelformel",
+              "tex": "\\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi \\cdot 3^2 \\cdot 6 = 18\\pi \\quad (\\text{stimmt exakt überein!})"
+            }
+          ],
+          "answerTex": "V = 18\\pi \\approx 56{,}55\\text{ VE}"
         }
       ]
     },
@@ -1906,7 +2559,60 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Halbwertszeit & Funktionsgleichung aufstellen (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Zu Beginn ($t = 0$) sind $120\\,\\text{mg}$ eines Medikaments im Körper; alle $4$ Stunden halbiert sich die Menge. Stellen Sie die Exponentialfunktion $f(t) = c\\cdot e^{k t}$ auf und berechnen Sie, wann noch $15\\,\\text{mg}$ vorhanden sind.",
+          "steps": [
+            {
+              "label": "Wachstums-/Zerfallskonstante k aus f(4) = 60",
+              "tex": "120 e^{4k} = 60 \\Leftrightarrow e^{4k} = 0{,}5 \\Rightarrow k = \\frac{\\ln(0{,}5)}{4} \\approx -0{,}1733"
+            },
+            {
+              "label": "Zeitpunkt für 15 mg (3 Halbwertszeiten)",
+              "tex": "120\\cdot 0{,}5^{t/4} = 15 \\Leftrightarrow 0{,}5^{t/4} = \\frac{1}{8} = 0{,}5^3 \\;\\Rightarrow\\; t = 12\\,\\text{h}"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "solve(120*exp(4*k)=60, k)",
+                  "res": "k = -0.173287"
+                },
+                {
+                  "expr": "f(t):=120*exp(-0.173287*t)",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "solve(f(t)=15, t)",
+                  "res": "t = 12"
+                }
+              ],
+              "hint": "Bei Halbwertszeit 4 h sinkt 120 mg → 60 mg (4 h) → 30 mg (8 h) → 15 mg (12 h)."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Löse(120*e^(4*k)=60, k)",
+                  "res": "{k = -0.1733}"
+                },
+                {
+                  "expr": "Löse(120*e^(-0.1733*t)=15, t)",
+                  "res": "{t = 12}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "f(t)\\approx 120e^{-0{,}1733t},\\quad t = 12\\,\\text{h}"
+        }
+      ]
     },
     {
       "id": "ana-wachstum-beschr",
@@ -1957,7 +2663,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Erwärmung bis zur Sättigungsgrenze modellieren",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Eine zunächst $5\\,\\text{°C}$ kalte Flüssigkeit wird in ein $25\\,\\text{°C}$ warmes Labor gestellt. Ihre Temperatur folgt $T(t) = 25 - a\\cdot e^{-0{,}2t}$ ($t$ in Minuten). Bestimmen Sie $a$ und weisen Sie nach, dass $T'(t) = 0{,}2\\cdot(25 - T(t))$ gilt.",
+          "steps": [
+            {
+              "label": "Parameter a aus Anfangstemperatur T(0) = 5",
+              "tex": "5 = 25 - a\\cdot e^0 \\;\\Rightarrow\\; a = 20 \\;\\Rightarrow\\; T(t) = 25 - 20e^{-0{,}2t}"
+            },
+            {
+              "label": "Differentialgleichung prüfen",
+              "tex": "T'(t) = -20\\cdot(-0{,}2)e^{-0{,}2t} = 0{,}2\\cdot 20e^{-0{,}2t} = 0{,}2\\cdot(25 - T(t))"
+            }
+          ],
+          "answerTex": "a = 20,\\quad T'(t) = 0{,}2\\cdot(25-T(t))"
+        }
+      ]
     },
     {
       "id": "ana-wachstum-log",
@@ -2142,7 +2866,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "DGL-Probe & Anfangsbedingung bei Exponentialfunktion",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Zeigen Sie, dass $y(x) = c\\cdot e^{3x} + 2$ für jede Konstante $c\\in\\mathbb{R}$ eine Lösung der Differentialgleichung $y'(x) = 3y(x) - 6$ ist, und bestimmen Sie $c$ so, dass $y(0) = 5$ gilt.",
+          "steps": [
+            {
+              "label": "Ableiten und in rechte Seite einsetzen",
+              "tex": "\\text{LS: } y'(x) = 3c\\,e^{3x};\\qquad \\text{RS: } 3(c\\,e^{3x} + 2) - 6 = 3c\\,e^{3x} + 6 - 6 = 3c\\,e^{3x}\\;\\checkmark"
+            },
+            {
+              "label": "Anfangswertbedingung y(0) = 5",
+              "tex": "y(0) = c\\cdot 1 + 2 = 5 \\;\\Rightarrow\\; c = 3 \\;\\Rightarrow\\; y(x) = 3e^{3x} + 2"
+            }
+          ],
+          "answerTex": "c = 3 \\;\\Rightarrow\\; y(x) = 3e^{3x} + 2"
+        }
+      ]
     }
   );
 })();

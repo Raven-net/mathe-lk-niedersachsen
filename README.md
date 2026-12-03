@@ -6,12 +6,12 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 
 - **74 Themenknoten & 14 Querverbindungen**: Radial-Graph vom Zentrum *Mathematik LK* in die drei Sachgebiete **Analysis**, **Analytische Geometrie & Lineare Algebra** und **Stochastik**, inklusive kontextbezogener Querverbindungen (*Fokus / Alle / Aus*).
 - **Kontextabhängige dynamische Masken**:
-  - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt je Sachgebiet.
-  - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Strukturierte Kapitel- und Themen-Kataloge mit Status-, Simulations- und Aufgaben-Markern.
+  - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt, Prüfungsaufbau und Arbeitsweisen.
+  - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Vertiefte Fachüberblicke mit Leitideen, Entscheidungsregeln, Formeln, Kompetenzen und Themen-Katalog.
   - **Ebene 3 (Einzelthemen)**: Dynamische Tabs (*Überblick & Formeln*, *Aufgaben*, sowie *Interaktive Simulation*, sofern für das Thema vorhanden).
-- **Abiturähnliche Aufgaben (Teil A & Teil B) & Übungsaufgaben**:
-  - **36 eigenständige, am Niedersachsen-Abitur orientierte Aufgaben** (18 × **Teil A · Rechnerfrei** ohne CAS-Hilfsmittel und 18 × **Teil B · Mit Hilfsmitteln** inklusive strukturiertem Erwartungshorizont sowie **TI-Nspire CX II-T CAS** / **GeoGebra CAS**-Eingabefenstern) plus kompakte Übungsaufgaben pro Thema.
-  - Filterbar nach Prüfungsteil (*Alle*, *Teil A · Rechnerfrei*, *Teil B · Mit Hilfsmitteln*) sowie nach Anforderungsbereichen (*AFB I*, *AFB II*, *AFB III*).
+- **Abiturähnliche Aufgaben (Teil A & Teil B) & kompakte Übungsaufgaben**:
+  - **54 eigenständige, am Niedersachsen-Abitur orientierte Aufgaben** (27 × **Teil A · Rechnerfrei** ohne CAS-Hilfsmittel und 27 × **Teil B · Mit Hilfsmitteln** inklusive strukturiertem Erwartungshorizont sowie **TI-Nspire CX II-T CAS** / **GeoGebra CAS**-Eingabefenstern).
+  - **82 kompakte Übungsaufgaben** direkt zu allen **57 Einzelthemen**, gemeinsam mit den Abiturtrainings filterbar nach Prüfungsteil (*Alle*, *Teil A · Rechnerfrei*, *Teil B · Mit Hilfsmitteln*) sowie *AFB I–III*.
 - **Saubere Formeldarstellung**: Formeln über KaTeX (mit Offline-Fallback) mehrzeilig und ohne störende Scrollbalken dargestellt; mehrschrittige CAS-Lösungen stehen übersichtlich Zeile für Zeile.
 - **9 Interaktive JavaScript-/Canvas-Simulationen**:
   1. Funktionsklassen, Transformationen & Umkehrfunktion (`functions`)
@@ -38,7 +38,7 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 │   ├── analysis.js              # Root + Analysis-Knoten
 │   ├── geometrie.js             # Geometrie & Lineare Algebra
 │   ├── stochastik.js            # Stochastik
-│   └── abitur-tasks.js          # 36 eigenständige abiturähnliche Aufgaben (Teil A / B)
+│   └── abitur-tasks.js          # 54 eigenständige abiturähnliche Aufgaben (Teil A / B)
 ├── js/
 │   ├── latex.js                 # KaTeX-Renderer + Offline-Fallback
 │   ├── state.js                 # Zustand, Filter & localStorage-Persistenz

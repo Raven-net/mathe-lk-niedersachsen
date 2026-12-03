@@ -11,23 +11,32 @@
       "subtitle": "Wahrscheinlichkeit, Verteilungen, Testen",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Mathematische Beschreibung von Zufallsexperimenten, diskreten (Binomialverteilung) und stetigen Verteilungen (Normalverteilung) sowie schließende Statistik mit Hypothesentests und Konfidenzintervallen.",
+      "summary": "Die Stochastik modelliert Zufallsexperimente, beurteilt empirische Daten und zieht statistische Schlüsse auf unbekannte Grundgesamtheiten. Im eA-Abitur sind sichere Wechsel zwischen Baumdiagramm und Vierfeldertafel, Binomial- und Normalverteilung sowie Hypothesentests und Konfidenzintervalle unverzichtbar.",
       "competencies": [
-        "Mehrstufige Zufallsexperimente und bedingte Wahrscheinlichkeiten berechnen",
-        "Binomial- und Normalverteilung sicher anwenden",
-        "Hypothesentests und Konfidenzintervalle durchführen"
+        "Mehrstufige Zufallsexperimente mit Baumdiagramm, Vierfeldertafel und Bayes auswerten",
+        "Binomialverteilungen (inkl. 3M-Aufgaben) und Normalverteilungen sicher anwenden",
+        "Ein- und zweiseitige Signifikanztests inklusive Fehler 1. und 2. Art durchführen",
+        "Konfidenzintervalle berechnen und Verträglichkeitshypothesen beurteilen"
       ],
       "definitions": [
         {
           "term": "Beschreibende vs. Beurteilende Statistik",
-          "text": "Im eA steht neben der Wahrscheinlichkeitsrechnung besonders der Rückschluss von Stichproben auf unbekannte Grundgesamtheiten im Fokus."
+          "text": "In der Wahrscheinlichkeitsrechnung ist die Trefferwahrscheinlichkeit $p$ bekannt und man berechnet Wahrscheinlichkeiten von Stichprobenergebnissen. In der beurteilenden Statistik schließt man umgekehrt aus einer beobachteten Stichprobe auf das unbekannte $p$."
+        },
+        {
+          "term": "Diskret vs. Stetig als Grundunterscheidung",
+          "text": "Zählbare Ergebnisse (Trefferanzahlen $0, 1, \\dots, n$) folgen diskreten Verteilungen wie der Binomialverteilung. Messwerte (Füllmenge, Länge, Zeit) werden durch stetige Verteilungen wie die Normalverteilung beschrieben."
+        },
+        {
+          "term": "Abitur-Fokus Teil A vs. Teil B",
+          "text": "Ohne Rechner prüft das Abitur Vierfeldertafeln, Pfadregeln, Erwartungswert-Formeln, Normierung einfacher Dichtefunktionen sowie die qualitativen Folgen von Fehlern 1. und 2. Art. Im Teil B werden binomCdf, normCdf und exakte Konfidenzgrenzen gefordert."
         }
       ],
       "formulas": [
         {
-          "title": "Bernoulli-Formel & Erwartungswert",
-          "tex": "\\begin{gathered} P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}, \\\\[6pt] \\mu = n\\cdot p, \\quad \\sigma = \\sqrt{np(1-p)} \\end{gathered}",
-          "note": "Grundlage für Binomialverteilung, Moivre-Laplace und Tests."
+          "title": "Bernoulli, Erwartungswert & Normalverteilung",
+          "tex": "\\begin{gathered} P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}, \\qquad \\mu = n p, \\quad \\sigma = \\sqrt{n p(1-p)} \\\\[6pt] P(a\\le X\\le b) = \\int_a^b \\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}\\,dx \\end{gathered}",
+          "note": "Für σ > 3 lässt sich die Binomialverteilung gut durch eine Normalverteilung (mit Stetigkeitskorrektur) annähern."
         }
       ]
     },
@@ -40,22 +49,32 @@
       "subtitle": "Pfadregeln, Bayes, Unabhängigkeit",
       "eaOnly": false,
       "hilfsmittelfrei": true,
-      "summary": "Fundament der Stochastik: Mehrstufige Zufallsversuche, Zählprinzipien und bedingte Wahrscheinlichkeiten in Baumdiagrammen und Vierfeldertafeln.",
+      "summary": "Das Fundament der Stochastik verbindet systematische Zählstrategien (Kombinatorik) mit mehrstufigen Zufallsexperimenten. Sicher beherrscht werden müssen Pfadregeln, das Umrechnen zwischen Baumdiagrammen und Vierfeldertafeln, der Satz von Bayes (umgekehrte Bedingung) sowie die Prüfung auf stochastische Unabhängigkeit.",
       "competencies": [
-        "Baumdiagramme und Vierfeldertafeln ineinander überführen",
-        "Kombinatorische Auswahlprobleme korrekt zählen"
+        "Baumdiagramme und Vierfeldertafeln vollständig ineinander überführen",
+        "Bedingte Wahrscheinlichkeiten mit Bayes sicher berechnen und im Sachkontext unterscheiden",
+        "Stochastische Unabhängigkeit rechnerisch prüfen",
+        "Geeignete Zählmodelle (mit/ohne Zurücklegen, mit/ohne Reihenfolge) auswählen"
       ],
       "definitions": [
         {
-          "term": "Pfadregeln",
-          "text": "1. Pfadmultiplikation entlang eines Pfades; 2. Pfadaddition über alle günstigen Pfade eines Ereignisses."
+          "term": "Baumdiagramm vs. Vierfeldertafel",
+          "text": "In der Vierfeldertafel stehen unmittelbar die Schnittwahrscheinlichkeiten $P(A\\cap B)$ und die Randwahrscheinlichkeiten $P(A), P(B)$. Im Baumdiagramm stehen auf der 2. Stufe dagegen die bedingten Wahrscheinlichkeiten $P_A(B)$."
+        },
+        {
+          "term": "Satz von Bayes als Pfad-Umkehrung",
+          "text": "Ist $P_A(B)$ bekannt und man sucht die umgekehrte bedingte Wahrscheinlichkeit $P_B(A)$, berechnet man das Verhältnis aus günstigem Zweig und totaler Wahrscheinlichkeit: $P_B(A) = \\frac{P(A\\cap B)}{P(B)}$."
+        },
+        {
+          "term": "Stochastische Unabhängigkeit",
+          "text": "Zwei Ereignisse $A$ und $B$ heißen unabhängig, wenn $P(A\\cap B) = P(A)\\cdot P(B)$ (bzw. $P_B(A) = P(A)$) gilt – das Eintreten von $B$ ändert also die Wahrscheinlichkeit von $A$ nicht."
         }
       ],
       "formulas": [
         {
-          "title": "Satz von der totalen Wahrscheinlichkeit",
-          "tex": "P(B) = P(A)\\cdot P_A(B) + P(\\overline{A})\\cdot P_{\\overline{A}}(B)",
-          "note": "Verbindet Baumdiagramm direkt mit der Vierfeldertafel."
+          "title": "Bedingte Wahrscheinlichkeit, Bayes & Kombinatorik",
+          "tex": "\\begin{gathered} P_B(A) = \\frac{P(A \\cap B)}{P(B)} = \\frac{P(A)\\cdot P_A(B)}{P(A)\\cdot P_A(B) + P(\\overline{A})\\cdot P_{\\overline{A}}(B)} \\\\[6pt] \\binom{n}{k} = \\frac{n!}{k!\\cdot(n-k)!} \\quad (\\text{ohne Zurücklegen, ohne Reihenfolge}) \\end{gathered}",
+          "note": "Die Binomialkoeffizienten (n über k) zählen, auf wie viele Arten k aus n Elementen ohne Beachtung der Reihenfolge gezogen werden."
         }
       ]
     },
@@ -68,22 +87,32 @@
       "subtitle": "Erwartungswert, Bernoulli & 3M",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Beschreibung der Trefferanzahl in unabhängigen Ja/Nein-Experimenten, inklusive kumulierter Wahrscheinlichkeiten und Bestimmen von unbekanntem $n$, $p$ oder $k$.",
+      "summary": "Sobald ein Zufallsexperiment aus $n$ unabhängigen Stufen mit jeweils derselben Trefferwahrscheinlichkeit $p$ besteht, liegt eine Bernoulli-Kette vor. Neben dem Berechnen von Einzel- und Intervallwahrscheinlichkeiten stehen Verteilungen allgemeiner Zufallsgrößen ($E(X), V(X)$) und 3M-Aufgaben („Mindestens wie viele …?“) im Fokus.",
       "competencies": [
-        "Modellvoraussetzungen einer Bernoulli-Kette am Kontext prüfen",
-        "3M-Aufgaben („Mindestens wie viele …?“) sicher lösen"
+        "Erwartungswert und Varianz beliebiger diskreter Zufallsgrößen (z. B. faires Spiel) berechnen",
+        "Voraussetzungen einer Bernoulli-Kette im Kontext begründen oder kritisch hinterfragen",
+        "Kumulierte Intervallwahrscheinlichkeiten mit binomPdf/binomCdf fehlerfrei berechnen",
+        "3M-Aufgaben analytisch per Logarithmus oder mit CAS lösen"
       ],
       "definitions": [
         {
-          "term": "Bernoulli-Kette",
-          "text": "Eine Folge von $n$ unabhängigen Stufen, bei der jede Stufe genau zwei Ausgänge (Treffer/Niete) mit jeweils konstanter Trefferwahrscheinlichkeit $p$ besitzt."
+          "term": "Modellkriterien für die Binomialverteilung",
+          "text": "Zwei Voraussetzungen müssen am Kontext begründet werden: 1) Es gibt genau zwei Ausgänge (Treffer/Niete), 2) die Trefferwahrscheinlichkeit $p$ bleibt auf jeder Stufe konstant (Unabhängigkeit bzw. Ziehen mit Zurücklegen / große Grundgesamtheit)."
+        },
+        {
+          "term": "Typische Operator-Übersetzung bei Intervallen",
+          "text": "„Höchstens $k$“ $\\Rightarrow X\\le k$; „weniger als $k$“ $\\Rightarrow X\\le k-1$; „mindestens $k$“ $\\Rightarrow X\\ge k = 1 - P(X\\le k-1)$; „mehr als $k$“ $\\Rightarrow X\\ge k+1$."
+        },
+        {
+          "term": "Strategie bei 3M-Aufgaben",
+          "text": "„Wie viele Versuche $n$ braucht man mindestens, damit mit mindestens $99\\,\\%$ mindestens $1$ Treffer gelingt?“ Ansatz über Gegenereignis: $1 - (1-p)^n \\ge 0{,}99 \\Leftrightarrow (1-p)^n \\le 0{,}01$, auflösen mit $\\ln$."
         }
       ],
       "formulas": [
         {
-          "title": "Kennzahlen der Binomialverteilung",
-          "tex": "\\begin{gathered} \\mu = n\\cdot p, \\\\[6pt] V(X)=n p(1-p), \\\\[6pt] \\sigma = \\sqrt{np(1-p)} \\end{gathered}",
-          "note": "Standardabweichung σ misst die mittlere Streuung um μ."
+          "title": "Zufallsgröße allgemein vs. Binomialverteilung",
+          "tex": "\\begin{gathered} E(X) = \\sum x_i P(X=x_i), \\qquad V(X) = \\sum (x_i - E(X))^2 P(X=x_i) \\\\[6pt] \\text{Spezialfall } B(n;p):\\;\\; \\mu = n p, \\quad \\sigma = \\sqrt{n p(1-p)}, \\quad P(X\\ge 1)=1-(1-p)^n \\end{gathered}",
+          "note": "Bei einer Gleichung mit unbekanntem n oder p und k ≥ 1 bestimmt man die Lösung im Teil B über Wertetabelle oder nSolve."
         }
       ]
     },
@@ -96,22 +125,31 @@
       "subtitle": "Stetige Dichte, Gauß, Moivre-Laplace (eA)",
       "eaOnly": true,
       "hilfsmittelfrei": false,
-      "summary": "Zentraler eA-Lernbereich: Stetige Zufallsgrößen, Gauß’sche Glockenkurve mit Parametern $\\mu$ und $\\sigma$, Sigma-Regeln sowie Näherung der Binomialverteilung.",
+      "summary": "Stetige Zufallsgrößen nehmen Werte aus ganzen Intervallen reeller Zahlen an – etwa Füllmengen, Längen oder Reaktionszeiten. Im eA-Abitur verbinden sich hier die Gauß’sche Dichtefunktion $\\varphi_{\\mu,\\sigma}$ und Sigma-Regeln mit der Normalapproximation großer Binomialverteilungen (Satz von Moivre-Laplace inkl. Stetigkeitskorrektur).",
       "competencies": [
-        "Flächen unter Dichtekurven als Wahrscheinlichkeiten deuten",
-        "Sigma-Regeln und Quantile mit `invNorm` berechnen"
+        "Normierungsbedingungen $\\int f(x)\\,dx = 1$ und Erwartungswert bei allgemeinen Dichten berechnen",
+        "Mit normCdf, invNorm und den Sigma-Regeln Wahrscheinlichkeiten und Parameter (μ oder σ) bestimmen",
+        "Laplace-Bedingung prüfen und Moivre-Laplace inklusive Stetigkeitskorrektur $\\pm 0{,}5$ anwenden"
       ],
       "definitions": [
         {
-          "term": "Stetig vs. Diskret",
-          "text": "Bei stetigen Verteilungen ist jede Einzelpunkt-Wahrscheinlichkeit $P(X=c)=0$; nur Intervalle $P(a\\le X\\le b)$ besitzen positive Wahrscheinlichkeit."
+          "term": "Dichtefunktion: Fläche statt Säulenhöhe",
+          "text": "Bei einer stetigen Zufallsgröße ist jede Punktwahrscheinlichkeit $P(X=c)=0$, daher gilt $P(X<c)=P(X\\le c)$. Die Wahrscheinlichkeit für ein Intervall $[a;b]$ ist der Flächeninhalt $\\int_a^b f(x)\\,dx$ unter der Dichtekurve."
+        },
+        {
+          "term": "Einfluss von $\\mu$ und $\\sigma$ auf die Glockenkurve",
+          "text": "Der Erwartungswert $\\mu$ legt die Symmetrieachse (Maximum) fest; die Wendepunkte liegen bei $\\mu \\pm \\sigma$. Ein kleineres $\\sigma$ macht die Kurve schmaler und höher, wobei der Gesamtflächeninhalt immer $1$ bleibt."
+        },
+        {
+          "term": "Satz von Moivre-Laplace & Stetigkeitskorrektur",
+          "text": "Ist bei einer Binomialverteilung die Laplace-Bedingung $\\sigma = \\sqrt{np(1-p)} > 3$ erfüllt, liefert die Normalverteilung eine gute Näherung. Für die Trefferzahl $a\\le X\\le b$ integriert man wegen der Rechteckbreite $1$ von $a-0{,}5$ bis $b+0{,}5$."
         }
       ],
       "formulas": [
         {
-          "title": "Normalverteilungsintegral",
-          "tex": "P(a \\le X \\le b) = \\int_a^b \\varphi_{\\mu,\\sigma}(x)\\,dx",
-          "note": "Verknüpfung zwischen Stochastik und Analysis-Integralrechnung!"
+          "title": "Gauß-Integral, Sigma-Regeln & Stetigkeitskorrektur",
+          "tex": "\\begin{gathered} P(a\\le X\\le b) = \\int_a^b \\varphi_{\\mu,\\sigma}(x)\\,dx, \\qquad P(|X-\\mu|\\le 1{,}96\\,\\sigma) \\approx 95\\,\\% \\\\[6pt] P_{\\text{Binom}}(a\\le X\\le b) \\approx \\Phi\\!\\left(\\frac{b+0{,}5-\\mu}{\\sigma}\\right) - \\Phi\\!\\left(\\frac{a-0{,}5-\\mu}{\\sigma}\\right) \\end{gathered}",
+          "note": "Mit invNorm(q, μ, σ) findet man umgekehrt zu einer vorgegebenen Wahrscheinlichkeit q die passende Grenze."
         }
       ]
     },
@@ -124,23 +162,31 @@
       "subtitle": "Hypothesentests & Konfidenzintervalle (eA)",
       "eaOnly": true,
       "hilfsmittelfrei": false,
-      "summary": "Schließende Statistik im eA-Kurs: Testen von Vermutungen über unbekannte Wahrscheinlichkeiten (ein- und zweiseitig, $\\alpha$-/$\\beta$-Fehler) und Intervallschätzungen.",
+      "summary": "Die beurteilende (schließende) Statistik prüft mithilfe von Stichproben Hypothesen über eine unbekannte Grundgesamtheit oder schätzt unbekannte Anteile durch Konfidenzintervalle. Entscheidend sind das präzise Aufstellen von $H_0$ und $H_1$, das Verstehen der Fehler 1. und 2. Art sowie die Interpretation von Verträglichkeitsbereichen.",
       "competencies": [
-        "Verwerfungsbereich und Entscheidungsregel bestimmen",
-        "Fehler 1. und 2. Art im Kontext deuten und berechnen",
-        "Konfidenzintervalle konstruieren"
+        "Ein- und zweiseitige Ablehnungsbereiche bestimmen und Entscheidungsregeln formulieren",
+        "Fehler 1. und 2. Art im Kontext deuten sowie bei bekanntem $p_1$ den $\\beta$-Fehler berechnen",
+        "Genäherte und exakte Konfidenzintervalle aufstellen, auf Verträglichkeit prüfen und Mindest-Stichproben planen"
       ],
       "definitions": [
         {
-          "term": "Kernfrage der Inferenz",
-          "text": "Nicht mehr „Wie wahrscheinlich ist die Stichprobe bei bekanntem $p$?“, sondern „Was sagt die beobachtete Stichprobe über das unbekannte $p$ aus?“"
+          "term": "Hypothesenwahl bei ein- und zweiseitigen Tests",
+          "text": "Beim einseitigen Test wird das Risiko, das man besonders streng kontrollieren will („Irrtümliche Ablehnung unter $\\alpha$“), in $H_0$ formuliert (die vermutete Veränderung steht in $H_1$). Beim zweiseitigen Test $H_0: p = p_0$ teilt sich $\\alpha$ symmetrisch auf beide Ränder ($\\alpha/2$)."
+        },
+        {
+          "term": "Fehler 1. Art ($\\alpha$) vs. Fehler 2. Art ($\\beta$)",
+          "text": "Fehler 1. Art: Die Nullhypothese $H_0$ ist wahr, wird aber fälschlich verworfen ($P_{H_0}(X\\in K) \\le \\alpha$). Fehler 2. Art: $H_0$ ist falsch (es gilt $p = p_1$), wird aber nicht verworfen ($P_{p_1}(X\\notin K)$)."
+        },
+        {
+          "term": "Konfidenzintervall und Verträglichkeit",
+          "text": "Ein $95\\,\\%$-Konfidenzintervall schätzt aus einem Stichprobenanteil $h = \\frac{k}{n}$ den Bereich verträglicher wahrer Werte $p$. Eine Behauptung $p_0$ ist genau dann mit dem Stichprobenergebnis verträglich, wenn $p_0$ im Intervall liegt."
         }
       ],
       "formulas": [
         {
-          "title": "Signifikanzniveau α",
-          "tex": "P_{H_0}(X \\in K) \\le \\alpha",
-          "note": "Der Ablehnungsbereich K wird so groß gewählt, dass α maximal eingehalten wird."
+          "title": "Signifikanztest & 95%-Konfidenzintervall",
+          "tex": "\\begin{gathered} P_{n;\\,p_0}(X \\in K) \\le \\alpha, \\qquad \\beta(p_1) = P_{n;\\,p_1}(X \\notin K) \\\\[6pt] \\text{Genähert: } h \\pm z\\sqrt{\\frac{h(1-h)}{n}}, \\qquad \\text{Exakt: } (p-h)^2 \\le z^2\\frac{p(1-p)}{n} \\end{gathered}",
+          "note": "Sicherheitswerte z: 90 % -> 1,645; 95 % -> 1,960; 99 % -> 2,576. Bei der exakten Methode im CAS liefert solve() die quadratischen Grenzen."
         }
       ]
     },
@@ -192,7 +238,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Zweimaliges Würfeln & Gegenereignis im Baumdiagramm",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Ein fairer sechsseitiger Würfel wird zweimal geworfen. Berechnen Sie die Wahrscheinlichkeiten für A: „Augensumme ist 9“ und B: „Mindestens einmal eine 6“.",
+          "steps": [
+            {
+              "label": "Günstige Paare für Summe 9 (von 36)",
+              "tex": "A = \\{(3;6),(4;5),(5;4),(6;3)\\} \\;\\Rightarrow\\; P(A) = \\frac{4}{36} = \\frac{1}{9}"
+            },
+            {
+              "label": "Mindestens eine 6 über Gegenereignis „keine 6“",
+              "tex": "P(B) = 1 - P(\\text{keine 6}) = 1 - \\left(\\frac{5}{6}\\right)^2 = 1 - \\frac{25}{36} = \\frac{11}{36}"
+            }
+          ],
+          "answerTex": "P(A)=\\frac{1}{9},\\quad P(B)=\\frac{11}{36}"
+        }
+      ]
     },
     {
       "id": "sto-kombinatorik",
@@ -242,7 +306,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Auswahl aus Gruppen ohne Reihenfolge (nCr)",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "In einem Kurs befinden sich $10$ Schülerinnen und $8$ Schüler. Für ein Gremium werden $3$ Personen zufällig ausgelost. Berechnen Sie die Wahrscheinlichkeit dafür, dass genau $2$ Schülerinnen und $1$ Schüler ausgewählt werden.",
+          "steps": [
+            {
+              "label": "Günstige und mögliche Kombinationen zählen",
+              "tex": "P = \\frac{\\binom{10}{2}\\cdot\\binom{8}{1}}{\\binom{18}{3}} = \\frac{45\\cdot 8}{816}"
+            },
+            {
+              "label": "Vollständig kürzen",
+              "tex": "P = \\frac{360}{816} = \\frac{15}{34} \\approx 44{,}1\\,\\%"
+            }
+          ],
+          "answerTex": "P = \\frac{15}{34} \\approx 44{,}1\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-bedingt",
@@ -353,6 +435,23 @@
             }
           },
           "answerTex": "\\begin{gathered} P(T)=6{,}8\\,\\%, \\\\[6pt] P_T(I) = \\frac{19}{68} \\approx 27{,}9\\,\\% \\end{gathered}"
+        },
+        {
+          "title": "Bedingte Wahrscheinlichkeit in der Qualitätskontrolle",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Aus einer Lieferung von $100$ Bauteilen sind $12$ mechanisch defekt ($M$), $10$ elektrisch defekt ($E$) und $4$ weisen beide Fehler auf. Bestimmen Sie $P_M(E)$ sowie $P(M \\cup E)$.",
+          "steps": [
+            {
+              "label": "Bedingte Wahrscheinlichkeit",
+              "tex": "P_M(E) = \\frac{P(M\\cap E)}{P(M)} = \\frac{0{,}04}{0{,}12} = \\frac{1}{3}"
+            },
+            {
+              "label": "Additionssatz für M oder E",
+              "tex": "P(M\\cup E) = P(M)+P(E)-P(M\\cap E) = 0{,}12 + 0{,}10 - 0{,}04 = 0{,}18"
+            }
+          ],
+          "answerTex": "P_M(E)=\\frac{1}{3},\\quad P(M\\cup E)=18\\,\\%"
         }
       ]
     },
@@ -404,7 +503,56 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Umkehrung bedingter Wahrscheinlichkeiten bei Sensoren (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "In einer Fabrik treten bei $5\\,\\%$ der Werkstücke Haarrisse ($H$) auf. Ein Ultraschalltest meldet einen Riss mit $96\\,\\%$ Wahrscheinlichkeit, falls wirklich einer vorliegt, gibt aber bei rissfreien Teilen in $2\\,\\%$ der Fälle Fehlalarm ($A$). Berechnen Sie $P_A(H)$.",
+          "steps": [
+            {
+              "label": "Totale Alarmwahrscheinlichkeit P(A)",
+              "tex": "P(A) = 0{,}05\\cdot 0{,}96 + 0{,}95\\cdot 0{,}02 = 0{,}048 + 0{,}019 = 0{,}067"
+            },
+            {
+              "label": "Satz von Bayes",
+              "tex": "P_A(H) = \\frac{0{,}048}{0{,}067} = \\frac{48}{67} \\approx 71{,}64\\,\\%"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "pA:=0.05*0.96 + 0.95*0.02",
+                  "res": "0.067"
+                },
+                {
+                  "expr": "0.05*0.96 / pA",
+                  "res": "0.716418"
+                }
+              ],
+              "hint": "Bei häufigerem Defekt (5 %) und niedriger Fehlalarmrate (2 %) ist ein positiver Alarm zu knapp 72 % echt."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "pA:=0.05*0.96 + 0.95*0.02",
+                  "res": "0.067"
+                },
+                {
+                  "expr": "0.048 / pA",
+                  "res": "0.7164"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "P_A(H)=\\frac{48}{67}\\approx 71{,}64\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-unabh",
@@ -454,7 +602,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Vierfeldertafel auf stochastische Unabhängigkeit prüfen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "In einem Kurs belegen $60\\,\\%$ der Lernenden das Fach Physik ($P$) und $50\\,\\%$ das Fach Informatik ($I$); genau $30\\,\\%$ belegen beide Fächer. Prüfen Sie, ob $P$ und $I$ stochastisch unabhängig sind.",
+          "steps": [
+            {
+              "label": "Produktregel prüfen",
+              "tex": "P(P)\\cdot P(I) = 0{,}60 \\cdot 0{,}50 = 0{,}30 = P(P\\cap I)"
+            },
+            {
+              "label": "Ergebnis deuten",
+              "tex": "\\text{Gleichheit erfüllt } \\Rightarrow\\; P \\text{ und } I \\text{ sind stochastisch unabhängig } (P_I(P) = 0{,}60 = P(P))."
+            }
+          ],
+          "answerTex": "0{,}6\\cdot 0{,}5 = 0{,}30 = P(P\\cap I) \\;\\Rightarrow\\; \\text{unabhängig}"
+        }
+      ]
     },
     {
       "id": "sto-zufall",
@@ -528,7 +694,25 @@
           ]
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Erwartungswert und Varianz eines Glücksrads berechnen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Ein Glücksrad zeigt zu $50\\,\\%$ eine $0$, zu $30\\,\\%$ eine $2$ und zu $20\\,\\%$ eine $5$ (Auszahlung in €). Berechnen Sie den Erwartungswert $E(X)$ sowie die Varianz $V(X)$.",
+          "steps": [
+            {
+              "label": "Erwartungswert E(X)",
+              "tex": "E(X) = 0\\cdot 0{,}5 + 2\\cdot 0{,}3 + 5\\cdot 0{,}2 = 0{,}6 + 1{,}0 = 1{,}6\\,\\text{€}"
+            },
+            {
+              "label": "Varianz V(X)",
+              "tex": "V(X) = (-1{,}6)^2\\cdot 0{,}5 + 0{,}4^2\\cdot 0{,}3 + 3{,}4^2\\cdot 0{,}2 = 1{,}28 + 0{,}048 + 2{,}312 = 3{,}64"
+            }
+          ],
+          "answerTex": "E(X) = 1{,}6\\,\\text{€},\\quad V(X) = 3{,}64"
+        }
+      ]
     },
     {
       "id": "sto-bernoulli",
@@ -539,7 +723,7 @@
       "subtitle": "Trefferanzahl bei n Versuchen",
       "eaOnly": false,
       "hilfsmittelfrei": false,
-      "summary": "Berechnung von Einzel- und Intervallwahrscheinlichkeiten einer $B_{n;p}$-verteilten Zufallsgröße mit `binomPdf` und `binomCdf`.",
+      "summary": "Berechnung von Einzel- und Intervallwahrscheinlichkeiten einer $B_{n;p}$-verteilten Zufallsgröße mit binomPdf und binomCdf.",
       "competencies": [
         "Wahrscheinlichkeitsaussagen („höchstens“, „mindestens“, „mehr als“, „genau“) sauber in Ungleichungen übersetzen",
         "Erwartungswert und Standardabweichung deuten"
@@ -714,7 +898,7 @@
       "summary": "Bestimmung des Mindestumfangs $n$ („Wie oft muss man mindestens ziehen, damit…?“), einer Grenze $k$ oder einer Wahrscheinlichkeit $p$.",
       "competencies": [
         "3M-Gleichungen über Gegenereignis und $\\ln$ algebraisch lösen",
-        "Unbekanntes $n$ oder $p$ mit CAS-Wertetabelle bzw. `nSolve` ermitteln"
+        "Unbekanntes $n$ oder $p$ mit CAS-Wertetabelle bzw. nSolve ermitteln"
       ],
       "definitions": [
         {
@@ -751,7 +935,56 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "3M-Aufgabe & unbekannte Trefferwahrscheinlichkeit p (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "a) Wie oft muss man einen fairen Würfel mindestens werfen, damit mit über $95\\,\\%$ Wahrscheinlichkeit mindestens einmal eine $6$ fällt? b) Bei einer $20$-stufigen Bernoulli-Kette soll die Wahrscheinlichkeit für keinen Treffer höchstens $5\\,\\%$ betragen; wie groß muss $p$ mindestens sein?",
+          "steps": [
+            {
+              "label": "Zu a) 3M-Ansatz über Gegenereignis",
+              "tex": "1 - \\left(\\frac{5}{6}\\right)^n > 0{,}95 \\Leftrightarrow \\left(\\frac{5}{6}\\right)^n < 0{,}05 \\;\\Rightarrow\\; n > \\frac{\\ln(0{,}05)}{\\ln(5/6)} \\approx 16{,}43 \\;\\Rightarrow\\; n_{\\min}=17"
+            },
+            {
+              "label": "Zu b) Ungleichung nach p auflösen",
+              "tex": "(1-p)^{20} \\le 0{,}05 \\;\\Rightarrow\\; 1 - p \\le 0{,}05^{1/20} \\approx 0{,}8609 \\;\\Rightarrow\\; p \\ge 0{,}1391\\;(13{,}91\\,\\%)"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "solve((5/6)^n = 0.05, n)",
+                  "res": "n = 16.431"
+                },
+                {
+                  "expr": "solve((1-p)^20 = 0.05, p) | 0<p<1",
+                  "res": "p = 0.139108"
+                }
+              ],
+              "hint": "Bei mindestens 17 Würfen fällt mit über 95 % mindestens einmal eine 6."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Löse((5/6)^n = 0.05, n)",
+                  "res": "{n = 16.43}"
+                },
+                {
+                  "expr": "Löse((1-p)^20 = 0.05, p)",
+                  "res": "{p = 0.1391}"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\text{a) } n_{\\min}=17;\\quad \\text{b) } p \\ge 13{,}91\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-dichte",
@@ -802,7 +1035,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Dreiecks-Dichtefunktion prüfen & Intervall berechnen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Eine stetige Zufallsgröße $X$ besitzt auf $[0;\\, 4]$ die Dichte $f(x) = \\frac{1}{8}x$ (sonst $0$). Weisen Sie nach, dass $f$ normiert ist, und berechnen Sie $P(2 \\le X \\le 4)$.",
+          "steps": [
+            {
+              "label": "Normierung (Dreiecksfläche = 1)",
+              "tex": "\\int_0^4 \\frac{1}{8}x\\,dx = \\Big[\\frac{1}{16}x^2\\Big]_0^4 = \\frac{16}{16} = 1\\;\\checkmark"
+            },
+            {
+              "label": "Intervallwahrscheinlichkeit [2; 4]",
+              "tex": "P(2\\le X\\le 4) = \\Big[\\frac{1}{16}x^2\\Big]_2^4 = 1 - \\frac{4}{16} = \\frac{3}{4} = 75\\,\\%"
+            }
+          ],
+          "answerTex": "\\int_0^4 f(x)\\,dx=1,\\quad P(2\\le X\\le 4)=75\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-gauss",
@@ -816,7 +1067,7 @@
       "summary": "Die wichtigste stetige Verteilung im eA: symmetrisch zu $x = \\mu$, mit Hochpunkt bei $\\mu$ und Wendepunkten exakt an den Stellen $\\mu \\pm \\sigma$.",
       "competencies": [
         "Einfluss von $\\mu$ (Verschiebung) und $\\sigma$ (Stauchung/Breite) auf die Kurve erklären",
-        "Direkte und inverse Fragestellungen mit `normCdf` und `invNorm` lösen"
+        "Direkte und inverse Fragestellungen mit normCdf und invNorm lösen"
       ],
       "definitions": [
         {
@@ -1021,7 +1272,52 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Binomialverteilung mit Moivre-Laplace & Stetigkeitskorrektur (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Bei einem fairen Münzwurf ($n = 400$, $p = 0{,}5$) wird die Anzahl $X$ von „Zahl“ betrachtet. Prüfen Sie die Laplace-Bedingung und vergleichen Sie die Näherung nach Moivre-Laplace (mit Stetigkeitskorrektur) für $P(190 \\le X \\le 210)$ mit dem exakten Binomialwert.",
+          "steps": [
+            {
+              "label": "Laplace-Bedingung prüfen",
+              "tex": "\\mu = 400\\cdot 0{,}5 = 200,\\qquad \\sigma = \\sqrt{400\\cdot 0{,}5\\cdot 0{,}5} = 10 > 3\\;\\checkmark"
+            },
+            {
+              "label": "Normalapproximation vs. binomCdf",
+              "tex": "\\text{Stetigkeitskorrektur: } \\int_{189{,}5}^{210{,}5}\\varphi_{200;10}(x)\\,dx \\approx 0{,}7063 \\;\\text{ vs. }\\; B_{400;0{,}5}(190\\le X\\le 210)\\approx 0{,}7063"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "normCdf(189.5, 210.5, 200, 10)",
+                  "res": "0.706282"
+                },
+                {
+                  "expr": "binomCdf(400, 0.5, 190, 210)",
+                  "res": "0.706292"
+                }
+              ],
+              "hint": "Bei p = 0,5 ist die Binomialverteilung exakt symmetrisch; die Abweichung beträgt nur 0,001 Prozentpunkte!"
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Normal(200, 10, 210.5) - Normal(200, 10, 189.5)",
+                  "res": "0.7063"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\text{Näherung } 70{,}63\\,\\%,\\quad \\text{Exakt } 70{,}63\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-sigma",
@@ -1072,7 +1368,25 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Zweiseitiges 95%- und 99%-Prognoseintervall angeben",
+          "afb": 1,
+          "hilfsmittelfrei": true,
+          "task": "Eine normalverteilte Zufallsgröße hat $\\mu = 500$ und $\\sigma = 10$. Bestimmen Sie mithilfe der Sigma-Regeln das Intervall um $\\mu$, in dem rund $95{,}4\\,\\%$ (bzw. rund $68{,}3\\,\\%$) aller Werte liegen.",
+          "steps": [
+            {
+              "label": "1-Sigma-Umgebung (ca. 68,3 %)",
+              "tex": "[\\mu - \\sigma;\\, \\mu + \\sigma] = [490;\\, 510]"
+            },
+            {
+              "label": "2-Sigma-Umgebung (ca. 95,4 %)",
+              "tex": "[\\mu - 2\\sigma;\\, \\mu + 2\\sigma] = [480;\\, 520]"
+            }
+          ],
+          "answerTex": "68{,}3\\,\\%: [490;\\,510],\\quad 95{,}4\\,\\%: [480;\\,520]"
+        }
+      ]
     },
     {
       "id": "sto-test-ein",
@@ -1176,6 +1490,23 @@
             }
           },
           "answerTex": "\\begin{gathered} \\text{Ablehnungsbereich } K = \\{0, \\dots, 21\\} \\\\[6pt] (\\alpha_{\\text{eff}} \\approx 3{,}1\\,\\%) \\end{gathered}"
+        },
+        {
+          "title": "Nullhypothese und Signifikanzniveau im Kontext begründen",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Ein Online-Händler wirbt damit, dass mindestens $90\\,\\%$ seiner Pakete pünktlich ankommen. Eine Verbraucherschutz-Organisation vermutet eine niedrigere Quote ($n=50$, $\\alpha=5\\,\\%$). Formulieren Sie $H_0$ und $H_1$ und begründen Sie die Wahl von $H_0$.",
+          "steps": [
+            {
+              "label": "Hypothesen aufstellen",
+              "tex": "H_0:\\; p \\ge 0{,}90 \\quad\\text{gegen}\\quad H_1:\\; p < 0{,}90 \\;\\;(\\text{linksseitiger Test})"
+            },
+            {
+              "label": "Begründung über Fehler 1. Art",
+              "tex": "\\text{Die Behauptung der vermuteten Abweichung steht in } H_1, \\text{ damit ein fälschlicher Vorwurf (Fehler 1. Art) auf } \\le 5\\,\\% \\text{ begrenzt bleibt.}"
+            }
+          ],
+          "answerTex": "H_0: p\\ge 0{,}90,\\quad H_1: p<0{,}90"
         }
       ]
     },
@@ -1228,7 +1559,64 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Zweiseitigen Hypothesentest auf α = 5 % durchführen (CAS)",
+          "afb": 2,
+          "hilfsmittelfrei": false,
+          "task": "Eine Maschine produziert Schrauben mit bisherigem Ausschussanteil $p_0 = 0{,}10$. Nach einer Wartung soll an $n = 200$ Schrauben zweiseitig auf $\\alpha = 5\\,\\%$ ($2{,}5\\,\\%$ pro Rand) geprüft werden, ob sich der Anteil verändert hat. Bestimmen Sie den Ablehnungsbereich.",
+          "steps": [
+            {
+              "label": "Linken Rand k1 suchen (P ≤ 0,025)",
+              "tex": "P_{200;0{,}10}(X \\le 11) \\approx 0{,}0168 \\le 0{,}025,\\qquad P(X \\le 12) \\approx 0{,}0321 > 0{,}025 \\;\\Rightarrow\\; k_1 = 11"
+            },
+            {
+              "label": "Rechten Rand k2 suchen (P ≤ 0,025)",
+              "tex": "P_{200;0{,}10}(X \\ge 29) \\approx 0{,}0271 > 0{,}025,\\qquad P(X \\ge 30) \\approx 0{,}0163 \\le 0{,}025 \\;\\Rightarrow\\; k_2 = 30"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "binomCdf(200, 0.10, 0, 11)",
+                  "res": "0.01679"
+                },
+                {
+                  "expr": "binomCdf(200, 0.10, 0, 12)",
+                  "res": "0.03205"
+                },
+                {
+                  "expr": "binomCdf(200, 0.10, 29, 200)",
+                  "res": "0.02709"
+                },
+                {
+                  "expr": "binomCdf(200, 0.10, 30, 200)",
+                  "res": "0.01633"
+                }
+              ],
+              "hint": "Der Annahmebereich von H0 lautet A = {12, ..., 29}; die tatsächliche Irrtumswahrscheinlichkeit beträgt α_real ≈ 0,0168 + 0,0163 = 3,31 %."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "Summe(Folge(Binomial(200, 0.10, k, false), k, 0, 11))",
+                  "res": "0.0168"
+                },
+                {
+                  "expr": "1 - Summe(Folge(Binomial(200, 0.10, k, false), k, 0, 29))",
+                  "res": "0.0163"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "K = \\{0,\\dots,11\\} \\cup \\{30,\\dots,200\\}"
+        }
+      ]
     },
     {
       "id": "sto-fehler",
@@ -1278,7 +1666,56 @@
           "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "title": "Fehler 1. und 2. Art bei gegebener Entscheidungsregel (CAS)",
+          "afb": 3,
+          "hilfsmittelfrei": false,
+          "task": "Bei einem Medikamententest ($n = 100$) prüft man $H_0: p \\le 0{,}30$ gegen $H_1: p > 0{,}30$ mit dem Ablehnungsbereich $K = \\{39, \\dots, 100\\}$. Berechnen Sie $\\alpha$ sowie den Fehler 2. Art $\\beta$, falls die wahre Heilungsquote $p_1 = 0{,}45$ beträgt.",
+          "steps": [
+            {
+              "label": "Fehler 1. Art unter p0 = 0,30",
+              "tex": "\\alpha = P_{100;\\,0{,}30}(X \\ge 39) \\approx 0{,}0340 \\;(3{,}40\\,\\%)"
+            },
+            {
+              "label": "Fehler 2. Art unter p1 = 0,45",
+              "tex": "\\beta = P_{100;\\,0{,}45}(X \\le 38) \\approx 0{,}0951 \\;(9{,}51\\,\\%)"
+            }
+          ],
+          "casSolution": {
+            "attribute": "casSolution",
+            "tiNspire": {
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "binomCdf(100, 0.30, 39, 100)",
+                  "res": "0.03398"
+                },
+                {
+                  "expr": "binomCdf(100, 0.45, 0, 38)",
+                  "res": "0.09514"
+                }
+              ],
+              "hint": "Je weiter der tatsächliche Wert p1 = 0,45 vom alten Wert 0,30 entfernt liegt, desto kleiner wird der Fehler 2. Art."
+            },
+            "geogebra": {
+              "title": "GeoGebra CAS · Eingabefenster",
+              "lines": [
+                {
+                  "expr": "1 - Summe(Folge(Binomial(100, 0.30, k, false), k, 0, 38))",
+                  "res": "0.034"
+                },
+                {
+                  "expr": "Summe(Folge(Binomial(100, 0.45, k, false), k, 0, 38))",
+                  "res": "0.0951"
+                }
+              ],
+              "hint": "Alternativer Lösungsweg für GeoGebra CAS."
+            }
+          },
+          "answerTex": "\\alpha \\approx 3{,}40\\,\\%,\\quad \\beta \\approx 9{,}51\\,\\%"
+        }
+      ]
     },
     {
       "id": "sto-konfidenz",
@@ -1431,6 +1868,23 @@
             }
           },
           "answerTex": "\\begin{gathered} \\text{KI}_{95\\%} \\approx [31{,}1\\,\\%;\\; 36{,}9\\,\\%], \\\\[6pt] n \\ge 2401 \\end{gathered}"
+        },
+        {
+          "title": "Einfluss von Stichprobenumfang & Sicherheit auf die Intervallbreite",
+          "afb": 2,
+          "hilfsmittelfrei": true,
+          "task": "Erklären Sie ohne Rechnung, wie sich die Breite eines Konfidenzintervalls verändert, wenn a) der Stichprobenumfang $n$ vervierfacht wird und b) die Sicherheitswahrscheinlichkeit von $95\\,\\%$ auf $99\\,\\%$ erhöht wird.",
+          "steps": [
+            {
+              "label": "Zu a) Faktor 1/√n in der halben Breite e",
+              "tex": "e = z\\sqrt{\\frac{h(1-h)}{n}}:\\;\\; \\text{Vervierfachung von } n \\;\\Rightarrow\\; \\sqrt{4n}=2\\sqrt{n} \\;\\Rightarrow\\; \\text{Breite halbiert sich!}"
+            },
+            {
+              "label": "Zu b) Größeres z bei 99 %",
+              "tex": "z_{99\\,\\%}\\approx 2{,}58 > 1{,}96 = z_{95\\,\\%} \\;\\Rightarrow\\; \\text{Höhere Sicherheit erfordert ein breiteres Intervall.}"
+            }
+          ],
+          "answerTex": "\\text{a) Breite halbiert sich};\\quad \\text{b) Intervall wird breiter}"
         }
       ]
     }

@@ -614,17 +614,17 @@
       afbRange: 'AFB I–III',
       be: 13,
       title: 'Abkühlungsprozess: Beschränktes Wachstum, DGL & Umkehrfunktion',
-      intro: 'Die Temperatur eines Heißwasserspeichers in einem $20\\,^\\circ\\text{C}$ warmen Technikraum wird für $t \\ge 0$ (in Stunden) beschrieben durch',
-      introTex: String.raw`T(t) = 20 + 65\cdot e^{-0{,}15t} \quad (\text{in } ^\circ\text{C})`,
+      intro: 'Die Temperatur eines Heißwasserspeichers in einem $20\\,\\text{°C}$ warmen Technikraum wird für $t \\ge 0$ (in Stunden) beschrieben durch',
+      introTex: String.raw`T(t) = 20 + 65\cdot e^{-0{,}15t} \quad (\text{in °C})`,
       subtasks: [
-        { label: 'a)', text: 'Bestimmen Sie die Anfangstemperatur bei $t = 0$ sowie den Zeitpunkt, zu dem die Temperatur auf $40\\,^\\circ\\text{C}$ gesunken ist.', be: 4, afb: 1 },
+        { label: 'a)', text: 'Bestimmen Sie die Anfangstemperatur bei $t = 0$ sowie den Zeitpunkt, zu dem die Temperatur auf $40\\,\\text{°C}$ gesunken ist.', be: 4, afb: 1 },
         { label: 'b)', text: 'Weisen Sie rechnerisch nach, dass $T$ die Differentialgleichung des beschränkten Wachstums $T\'(t) = -0{,}15\\cdot(T(t) - 20)$ erfüllt, und interpretieren Sie dies.', be: 4, afb: 2 },
         { label: 'c)', text: 'Bestimmen Sie die Umkehrfunktion $t(T)$ für $T > 20$ sowie die mittlere Abkühlungsrate in den ersten $10$ Stunden.', be: 5, afb: 3 }
       ],
       solutionSteps: [
-        { label: 'Zu a) Startwert & Gleichung lösen', tex: String.raw`T(0)=85\,^\circ\text{C};\qquad 20+65e^{-0{,}15t}=40 \Leftrightarrow e^{-0{,}15t}=\frac{20}{65} \Rightarrow t = \frac{\ln(4/13)}{-0{,}15} \approx 7{,}86\,\text{h}` },
+        { label: 'Zu a) Startwert & Gleichung lösen', tex: String.raw`T(0)=85\,\text{°C};\qquad 20+65e^{-0{,}15t}=40 \Leftrightarrow e^{-0{,}15t}=\frac{20}{65} \Rightarrow t = \frac{\ln(4/13)}{-0{,}15} \approx 7{,}86\,\text{h}` },
         { label: 'Zu b) DGL-Nachweis', tex: String.raw`T'(t) = -0{,}15\cdot 65 e^{-0{,}15t} = -0{,}15\cdot (T(t)-20)\;\; (\text{Abkühlrate proportional zum Temperaturunterschied zur Umgebung}).` },
-        { label: 'Zu c) Umkehrfunktion & mittlere Änderungsrate', tex: String.raw`t(T) = -\frac{1}{0{,}15}\ln\!\left(\frac{T-20}{65}\right)\; (20<T\le 85);\qquad \frac{T(10)-T(0)}{10} = \frac{34{,}50 - 85}{10} \approx -5{,}05\,^\circ\text{C}/\text{h}` }
+        { label: 'Zu c) Umkehrfunktion & mittlere Änderungsrate', tex: String.raw`t(T) = -\frac{1}{0{,}15}\ln\!\left(\frac{T-20}{65}\right)\; (20<T\le 85);\qquad \frac{T(10)-T(0)}{10} = \frac{34{,}50 - 85}{10} \approx -5{,}05\,\text{°C/h}` }
       ],
       casSolution: makeCasSol(
         [
@@ -640,7 +640,7 @@
           { expr: '(T(10)-T(0))/10', res: '-5.05' }
         ]
       ),
-      answerTex: String.raw`t(40)\approx 7{,}86\,\text{h};\;\; t(T)=-\frac{20}{3}\ln\!\left(\frac{T-20}{65}\right);\;\; \bar{m}\approx -5{,}05\,^\circ\text{C}/\text{h}`
+      answerTex: String.raw`t(40)\approx 7{,}86\,\text{h};\;\; t(T)=-\frac{20}{3}\ln\!\left(\frac{T-20}{65}\right);\;\; \bar{m}\approx -5{,}05\,\text{°C/h}`
     },
 
     {
@@ -864,7 +864,7 @@
       solutionSteps: [
         { label: 'Zu a) Matrix-Vektor-Multiplikation', tex: String.raw`\vec{v}_1 = M\vec{v}_0 = \begin{pmatrix}102\\116\\82\end{pmatrix},\qquad \vec{v}_5 = M^5\vec{v}_0 \approx \begin{pmatrix}103{,}37\\113{,}85\\82{,}79\end{pmatrix}` },
         { label: 'Zu b) Inverse Matrix M^(-1)', tex: String.raw`\vec{w}_0 = M^{-1}\cdot \begin{pmatrix}105\\106\\89\end{pmatrix} = \begin{pmatrix}110\\90\\100\end{pmatrix}` },
-        { label: 'Zu c) Stationärer Fixvektor', tex: String.raw`M\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}x\\y\\z\end{pmatrix} \text{ mit } x+y+z=1 \;\Rightarrow\; \left(\tfrac{10}{29};\, \tfrac{11}{29};\, \tfrac{8}{29}\right) \approx (34{,}5\,\% ;\, 37{,}9\,\% ;\, 27{,}6\,\%)\; \widehat{=}\; (103;\, 114;\, 83)` }
+        { label: 'Zu c) Stationärer Fixvektor', tex: String.raw`M\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}x\\y\\z\end{pmatrix} \text{ mit } x+y+z=1 \;\Rightarrow\; \left(\tfrac{10}{29};\, \tfrac{11}{29};\, \tfrac{8}{29}\right) \approx (34{,}5\,\% ;\, 37{,}9\,\% ;\, 27{,}6\,\%)\text{ bzw. }(103;\, 114;\, 83)` }
       ],
       casSolution: makeCasSol(
         [
@@ -900,7 +900,7 @@
       subtasks: [
         { label: 'a)', text: 'Berechnen Sie den kleinsten Abstand, den der Strahler $L_t(t\\mid 2t\\mid 3)$ zum Punkt $P$ einnehmen kann.', be: 4, afb: 2 },
         { label: 'b)', text: 'Bestimmen Sie alle Parameterwerte $t$, für die das Dreieck $PL_tQ$ beim Strahler $L_t$ einen rechten Winkel hat.', be: 4, afb: 2 },
-        { label: 'c)', text: 'Ermitteln Sie die Position des Strahlers $L_t$, von der aus der Öffnungswinkel $\\gamma(t) = \\sphericalangle(PL_tQ)$ möglichst groß ist, und geben Sie die maximale Winkelgröße an.', be: 5, afb: 3 }
+        { label: 'c)', text: 'Ermitteln Sie die Position des Strahlers $L_t$, von der aus der Öffnungswinkel $\\gamma(t) = \\angle(PL_tQ)$ möglichst groß ist, und geben Sie die maximale Winkelgröße an.', be: 5, afb: 3 }
       ],
       solutionSteps: [
         { label: 'Zu a) Minimalabstand Punkt-Gerade', tex: String.raw`(\overrightarrow{OL_t}-\overrightarrow{OP})\cdot\begin{pmatrix}1\\2\\0\end{pmatrix} = 0 \Leftrightarrow (t-1)+4t = 0 \Rightarrow t = 0{,}2,\quad d_{\min} = \sqrt{0{,}8^2+0{,}4^2+1^2} = \sqrt{1{,}8} \approx 1{,}34\,\text{m}` },
@@ -1160,6 +1160,569 @@
         ]
       ),
       answerTex: String.raw`K_{\text{exakt}}\approx [54{,}01\,\% ;\, 61{,}89\,\%];\;\; 0{,}62 \text{ nicht verträglich};\;\; n_{\min} = 1537`
+    },
+
+    /* =========================================================================
+       ERWEITERUNGSPAKET: 9 × TEIL A (RECHNERFREI) + 9 × TEIL B (MIT HILFSMITTELN)
+       ========================================================================= */
+    {
+      id: 'abi-ana-a7',
+      nodeIds: ['ana-exp', 'ana-regeln', 'ana-ableitung'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB I–II',
+      be: 5,
+      title: 'Produktfunktion mit e^(-2x): Tangentenbedingung & allgemeiner Zusammenhang',
+      intro: 'Betrachtet werden zwei in $\\mathbb{R}$ definierte differenzierbare Funktionen $f$ und $g$ mit $g(x) = f(x)\\cdot e^{-2x}$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Weisen Sie nach: Wenn der Graph von $g$ im Punkt $(a\\mid g(a))$ eine waagerechte Tangente besitzt, dann gilt $f\'(a) = 2\\cdot f(a)$.', be: 3, afb: 3 },
+        { label: 'b)', text: 'Es sei nun $f(x) = 3x - 1$. Bestimmen Sie die Stelle $a$, an der der Graph von $g$ eine waagerechte Tangente hat.', be: 2, afb: 1 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Produktregel & Bedingung g\'(a) = 0', tex: String.raw`g'(x) = \bigl(f'(x) - 2f(x)\bigr)\cdot e^{-2x}.\quad \text{Da } e^{-2a} > 0,\text{ folgt aus } g'(a)=0:\; f'(a) - 2f(a) = 0 \;\Longleftrightarrow\; f'(a) = 2f(a).` },
+        { label: 'Zu b) Konkretes f(x) = 3x - 1 einsetzen', tex: String.raw`f'(a) = 2f(a) \;\Longleftrightarrow\; 3 = 2(3a - 1) = 6a - 2 \;\Longleftrightarrow\; 6a = 5 \;\Rightarrow\; a = \frac{5}{6}` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`f'(a) = 2f(a);\quad a = \frac{5}{6}`
+    },
+
+    {
+      id: 'abi-ana-a8',
+      nodeIds: ['ana-umkehr', 'ana-flaechen', 'ana-hdi'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 3,
+      afbRange: 'AFB II–III',
+      be: 5,
+      title: 'Umkehrfunktion & Flächenbeziehung im Intervall [0; 4]',
+      intro: 'Gegeben sind die für $x \\ge 0$ definierte Funktion $f(x) = \\frac{1}{4}x^2$ und ihre Umkehrfunktion $g(x) = 2\\sqrt{x}$. Die Graphen $G_f$ und $G_g$ schneiden sich nur bei $x = 0$ und $x = 4$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Begründen Sie geometrisch mithilfe des Quadrats mit der Seitenlänge $4$, dass $\\int_0^4 g(x)\\,dx = 16 - \\int_0^4 f(x)\\,dx$ gilt.', be: 3, afb: 3 },
+        { label: 'b)', text: 'Berechnen Sie mithilfe von a) den exakten Inhalt der Fläche zwischen $G_g$ und $G_f$ auf $[0;\\, 4]$.', be: 2, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Spiegelung an der Winkelhalbierenden y = x', tex: String.raw`\text{Das Quadrat } [0;4]\times[0;4] \text{ hat den Inhalt } 16.\text{ Durch Spiegelung an } y=x \text{ entspricht die Fläche unter } G_g \text{ dem Komplement der Fläche unter } G_f.` },
+        { label: 'Zu b) Exaktes Integral über f', tex: String.raw`\int_0^4 \frac{1}{4}x^2\,dx = \Big[\frac{1}{12}x^3\Big]_0^4 = \frac{64}{12} = \frac{16}{3} \;\Rightarrow\; A = \int_0^4\bigl(g(x)-f(x)\bigr)\,dx = 16 - 2\cdot\frac{16}{3} = \frac{16}{3}` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`A = \frac{16}{3}\text{ FE}`
+    },
+
+    {
+      id: 'abi-ana-a9',
+      nodeIds: ['ana-steckbrief', 'ana-ganzrational', 'ana-kurven'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB I–II',
+      be: 5,
+      title: 'Symmetrisches Polynom 4. Grades rekonstruieren',
+      intro: 'Der Graph einer ganzrationalen Funktion $f$ vierten Grades ist achsensymmetrisch zur $y$-Achse, hat bei $T(2\\mid 0)$ einen Tiefpunkt auf der $x$-Achse und schneidet die $y$-Achse bei $S_y(0\\mid 4)$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Begründen Sie, dass $f$ die Form $f(x) = a x^4 + b x^2 + 4$ besitzt, und ermitteln Sie $a$ und $b$.', be: 3, afb: 2 },
+        { label: 'b)', text: 'Weisen Sie ohne weitere Ableitung begründet nach, dass $S_y(0\\mid 4)$ ein lokaler Hochpunkt von $f$ ist.', be: 2, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Achsensymmetrie & Tiefpunkt bei x = 2', tex: String.raw`\text{Nur gerade Exponenten, } f(0)=4 \Rightarrow c=4.\quad f(2)=16a+4b+4=0,\;\; f'(2)=32a+4b=0 \;\Rightarrow\; 16a-4=0 \Rightarrow a=\frac{1}{4},\; b=-2` },
+        { label: 'Zu b) Vorzeichenargument an den Nullstellen', tex: String.raw`f(x) = \frac{1}{4}(x^2-4)^2 \text{ nimmt wegen } a>0 \text{ rechts und links von } x=0 \text{ hin zu den Tiefpunkten } (\pm 2\mid 0) \text{ ab } \Rightarrow \text{lokales Maximum bei } (0\mid 4).` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`f(x) = \frac{1}{4}x^4 - 2x^2 + 4`
+    },
+
+    {
+      id: 'abi-geo-a7',
+      nodeIds: ['geo-ebenen-koord', 'geo-spuren', 'geo-grundlagen'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB I–II',
+      be: 5,
+      title: 'Quader im Koordinatensystem: Schnittfläche & Teilvolumen',
+      intro: 'Ein Quader $ABCDEFGH$ hat die Grundfläche $A(0\\mid 0\\mid 0)$, $B(6\\mid 0\\mid 0)$, $C(6\\mid 4\\mid 0)$, $D(0\\mid 4\\mid 0)$ und die Höhe $4$ ($E(0\\mid 0\\mid 4)$). Eine Ebene $K$ enthält die Punkte $A$, $B$ sowie den Mittelpunkt $M$ der Kante $\\overline{FG}$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Geben Sie die Koordinaten von $M$ an und bestimmen Sie eine Koordinatengleichung der Ebene $K$.', be: 3, afb: 2 },
+        { label: 'b)', text: 'Die Ebene $K$ schneidet vom Quader ein dreiseitiges Prisma ab. Berechnen Sie das Volumen dieses kleineren Teilkörpers.', be: 2, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Mittelpunkt M & Normalenvektor', tex: String.raw`F(6\mid 0\mid 4),\; G(6\mid 4\mid 4) \Rightarrow M(6\mid 2\mid 4).\quad \overrightarrow{AB}=\begin{pmatrix}6\\0\\0\end{pmatrix},\; \overrightarrow{AM}=\begin{pmatrix}6\\2\\4\end{pmatrix} \;\Rightarrow\; \vec{n}=\begin{pmatrix}0\\-24\\12\end{pmatrix} \;\Rightarrow\; K:\; 2x_2 - x_3 = 0` },
+        { label: 'Zu b) Dreieckiges Prisma entlang der x1-Achse', tex: String.raw`\text{Rechtwinklige Grundfläche in der } x_2x_3\text{-Ebene: } g=2,\; h=4 \;\Rightarrow\; A_{\triangle}=\frac{1}{2}\cdot 2\cdot 4=4,\quad V = 4\cdot 6 = 24\text{ VE}` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`M(6\mid 2\mid 4),\quad K:\; 2x_2 - x_3 = 0,\quad V = 24\text{ VE}`
+    },
+
+    {
+      id: 'abi-geo-a8',
+      nodeIds: ['geo-lage-ge', 'geo-abst-pe', 'geo-geraden'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB II',
+      be: 5,
+      title: 'Gerade & Ebenenschar: Parallelität und konstanter Abstand',
+      intro: 'Gegeben sind die Gerade $g: \\vec{x} = \\begin{pmatrix}1\\\\2\\\\4\\end{pmatrix} + r\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$ sowie für $k\\in\\mathbb{R}$ die Ebenenschar $E_k: x_1 + 4x_2 + x_3 = k$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Zeigen Sie, dass die Gerade $g$ zu jeder Ebene der Schar $E_k$ parallel verläuft.', be: 2, afb: 1 },
+        { label: 'b)', text: 'Bestimmen Sie alle Werte von $k$, für die die Gerade $g$ zur Ebene $E_k$ genau den Abstand $d = 3\\sqrt{2}$ hat.', be: 3, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Skalarprodukt Normalenvektor · Richtungsvektor', tex: String.raw`\vec{n}\cdot\vec{u} = \begin{pmatrix}1\\4\\1\end{pmatrix}\cdot\begin{pmatrix}2\\-1\\2\end{pmatrix} = 2 - 4 + 2 = 0 \;\Rightarrow\; g \parallel E_k \text{ für alle } k\in\mathbb{R}` },
+        { label: 'Zu b) Abstand eines Geradenpunkts per HNF', tex: String.raw`|\vec{n}| = \sqrt{1+16+1} = 3\sqrt{2};\quad d(P,E_k) = \frac{|1+8+4 - k|}{3\sqrt{2}} = 3\sqrt{2} \Leftrightarrow |13 - k| = 18 \;\Rightarrow\; k_1 = -5,\; k_2 = 31` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`\vec{n}\cdot\vec{u}=0;\;\; k_1 = -5,\; k_2 = 31`
+    },
+
+    {
+      id: 'abi-geo-a9',
+      nodeIds: ['geo-gauss', 'geo-lage-ee'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 3,
+      afbRange: 'AFB II–III',
+      be: 5,
+      title: 'Parameter-LGS mit dem Gauß-Verfahren untersuchen',
+      intro: 'Betrachtet wird für $a \\in \\mathbb{R}$ das lineare Gleichungssystem:',
+      introTex: String.raw`\begin{aligned} \text{I: }\quad x_1 + 2x_2 - x_3 &= 3 \\ \text{II: }\quad 2x_1 + 5x_2 + x_3 &= 8 \\ \text{III: }\quad x_1 + 3x_2 + (a+1)x_3 &= 6 \end{aligned}`,
+      subtasks: [
+        { label: 'a)', text: 'Bringen Sie das System mithilfe des Gauß-Algorithmus auf Stufenform.', be: 3, afb: 1 },
+        { label: 'b)', text: 'Begründen Sie, für welchen Wert von $a$ die drei zugehörigen Ebenen keinen gemeinsamen Schnittpunkt besitzen, und lösen Sie das LGS für $a = 0$.', be: 2, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Gauß-Umformung', tex: String.raw`\text{II}-2\cdot\text{I}: x_2+3x_3=2;\quad \text{III}-\text{I}: x_2+(a+2)x_3=3 \;\Rightarrow\; \text{III}^*-\text{II}^*: (a-1)x_3 = 1` },
+        { label: 'Zu b) Lösbarkeitsfall & Lösung für a = 0', tex: String.raw`a=1 \Rightarrow 0\cdot x_3=1\;(\text{keine Lösung!});\quad a=0 \Rightarrow x_3=-1,\; x_2=5,\; x_1=-8` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`a=1:\text{ keine Lösung};\quad a=0:\; (-8;\, 5;\, -1)`
+    },
+
+    {
+      id: 'abi-sto-a7',
+      nodeIds: ['sto-bernoulli', 'sto-zufall'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB II',
+      be: 5,
+      title: 'Zwei Binomialverteilungen: Parameter & Streuung vergleichen',
+      intro: 'Betrachtet werden zwei binomialverteilte Zufallsgrößen $X_1 \\sim B(n_1;\\, p_1)$ mit $E(X_1) = 12$ und $X_2 \\sim B(n_2;\\, p_2)$ mit $E(X_2) = 36$, wobei $n_1 = n_2$ gilt.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Weisen Sie rechnerisch nach, dass $p_2 = 3\\cdot p_1$ gilt, und geben Sie die maximal mögliche Trefferanzahl an, falls $p_2 = 0{,}75$ bekannt ist.', be: 3, afb: 2 },
+        { label: 'b)', text: 'Entscheiden und begründen Sie für $n_1 = n_2 = 48$ ($p_1 = 0{,}25$, $p_2 = 0{,}75$), welche der beiden Verteilungen die größere Standardabweichung besitzt.', be: 2, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Verhältnis der Erwartungswerte', tex: String.raw`n_1 p_1 = 12,\;\; n_2 p_2 = 36 \text{ mit } n_1=n_2 \;\Rightarrow\; \frac{n_2 p_2}{n_1 p_1} = \frac{p_2}{p_1} = \frac{36}{12} = 3 \Rightarrow p_2=3p_1;\quad 48\cdot 0{,}75 = 36 \Rightarrow n=48` },
+        { label: 'Zu b) Symmetrie von p(1-p)', tex: String.raw`0{,}25\cdot 0{,}75 = 0{,}75\cdot 0{,}25 \;\Rightarrow\; \sigma_1 = \sqrt{48\cdot 0{,}25\cdot 0{,}75} = 3 = \sigma_2\; (\text{beide gleich groß!})` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`p_2 = 3p_1,\; n = 48;\quad \sigma_1 = \sigma_2 = 3`
+    },
+
+    {
+      id: 'abi-sto-a8',
+      nodeIds: ['sto-laplace', 'sto-kombinatorik', 'sto-zufall'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 3,
+      afbRange: 'AFB II–III',
+      be: 5,
+      title: 'Mehrfacher Würfelwurf: Produktterme verallgemeinern',
+      intro: 'Ein regulärer sechsseitiger Spielwürfel (Zahlen $1$ bis $6$) wird mehrfach unabhängig geworfen.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Bei zwei Würfen gibt $X$ das Produkt der Augenzahlen an. Begründen Sie, dass $P(X = 6) = 2\\cdot P(X = 8)$ gilt.', be: 2, afb: 2 },
+        { label: 'b)', text: 'Der Würfel wird nun $n$-mal geworfen ($n \\ge 3$). Geben Sie einen Term für die Wahrscheinlichkeit an, dass das Produkt aller $n$ erzielten Augenzahlen genau $2$, $3$ oder $5$ ist.', be: 3, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Produktzerlegung für 6 und 8', tex: String.raw`X=6:\; \{(1;6),(6;1),(2;3),(3;2)\}\;(4\text{ Paare} \Rightarrow \tfrac{4}{36});\quad X=8:\; \{(2;4),(4;2)\}\;(2\text{ Paare} \Rightarrow \tfrac{2}{36})` },
+        { label: 'Zu b) Primzahl-Produkt aus n Faktoren', tex: String.raw`\text{Produkt ist genau eine der Primzahlen } 2, 3, 5 \;\Longleftrightarrow\; \text{genau eine von } n \text{ Stellen zeigt } 2, 3 \text{ oder } 5,\text{ die anderen } n-1 \text{ zeigen } 1.` },
+        { label: 'Zu b) Term aufstellen', tex: String.raw`P = n\cdot \frac{3}{6}\cdot \left(\frac{1}{6}\right)^{n-1} = \frac{3n}{6^n} = \frac{n}{2\cdot 6^{n-1}}` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`\text{a) } P(X=6)=\tfrac{4}{36}=2\cdot\tfrac{2}{36}=2\cdot P(X=8);\quad \text{b) } P = \frac{3n}{6^n}`
+    },
+
+    {
+      id: 'abi-sto-a9',
+      nodeIds: ['sto-konfidenz', 'sto-sigma'],
+      examPart: 'Teil A',
+      hilfsmittelfrei: true,
+      afb: 2,
+      afbRange: 'AFB II',
+      be: 5,
+      title: 'Stichprobenanteil & 95%-Konfidenzintervall ohne Taschenrechner abschätzen',
+      intro: 'Bei einer Umfrage unter $n = 400$ Personen stimmen $256$ Personen einem Vorschlag zu ($h = 0{,}64$). Zur Berechnung eines genäherten $95\\,\\%$-Konfidenzintervalls darf mit $z \\approx 2$ gerechnet werden.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Standardfehler $\\sqrt{\\frac{h(1-h)}{n}}$ exakt als Dezimalzahl und bestimmen Sie damit das genäherte $95\\,\\%$-Konfidenzintervall.', be: 3, afb: 1 },
+        { label: 'b)', text: 'Beurteilen Sie anhand des Intervalls aus a), ob eine Zustimmungsquote von $60\\,\\%$ mit der Stichprobe verträglich ist.', be: 2, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Quadratzahl unter der Wurzel erkennen!', tex: String.raw`\sqrt{\frac{0{,}64\cdot 0{,}36}{400}} = \frac{0{,}8\cdot 0{,}6}{20} = \frac{0{,}48}{20} = 0{,}024;\qquad e \approx 2\cdot 0{,}024 = 0{,}048 \;\Rightarrow\; [0{,}592;\; 0{,}688]` },
+        { label: 'Zu b) Prüfung für p = 0,60', tex: String.raw`0{,}60 \in [0{,}592;\; 0{,}688] \;\Rightarrow\; \text{Ja, ein Anteil von } 60\,\% \text{ ist verträglich!}` }
+      ],
+      casSolution: null,
+      answerTex: String.raw`\sigma_h = 0{,}024,\quad [59{,}2\,\% ;\, 68{,}8\,\%],\quad p=0{,}60 \text{ verträglich}`
+    },
+
+    /* =========================================================================
+       ERWEITERUNGSPAKET: 9 × TEIL B (MIT HILFSMITTELN / CAS)
+       ========================================================================= */
+    {
+      id: 'abi-ana-b7',
+      nodeIds: ['ana-scharen', 'ana-flaechen', 'ana-ganzrational', 'ana-kurven'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 3,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Kubische Schar & Parabelschar: Flächenvergleich in Abhängigkeit von k',
+      intro: 'Gegeben sind für $k > 0$ die Funktionen $f_k(x) = \\frac{1}{k}x^2(x - 3k)$ und $g_k(x) = x(x - 3k)$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Bestimmen Sie den Tiefpunkt von $f_k$ in Abhängigkeit von $k$ sowie die Nullstellen beider Funktionen.', be: 4, afb: 1 },
+        { label: 'b)', text: 'Berechnen Sie den Inhalt der Fläche zwischen $G_{f_k}$ und der $x$-Achse für $k = 2$.', be: 3, afb: 2 },
+        { label: 'c)', text: 'Zeigen Sie, dass $G_{f_k}$ und $G_{g_k}$ genau drei Schnittpunkte haben, und untersuchen Sie, ob der Inhalt der gesamten eingeschlossenen Fläche für alle $k > 0$ kleiner als $3k^3$ ist.', be: 6, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Nullstellen & Tiefpunkt', tex: String.raw`f_k(x)=0 \Rightarrow x_1=0\;\text{(doppelt)},\; x_2=3k;\qquad f_k'(x)=\frac{3x^2-6kx}{k}=0 \Rightarrow x_T=2k,\; T_k(2k\mid -4k^2)` },
+        { label: 'Zu b) Fläche unter x-Achse für k = 2', tex: String.raw`A = \int_0^6 |f_2(x)|\,dx = \int_0^6 \left(-\frac{1}{2}x^3 + 3x^2\right)dx = 54\text{ FE}` },
+        { label: 'Zu c) Zwei Teilflächen zwischen f_k und g_k addieren', tex: String.raw`f_k(x)=g_k(x) \Rightarrow x\in\{0,\, k,\, 3k\};\quad A(k)=\int_0^k(f_k-g_k)\,dx + \int_k^{3k}(g_k-f_k)\,dx = \frac{5}{12}k^3 + \frac{8}{3}k^3 = \frac{37}{12}k^3 > 3k^3\; (\text{Aussage falsch!})` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'f(x,k):=(1/k)*x^2*(x-3*k)', res: 'Fertig' },
+          { expr: 'g(x,k):=x*(x-3*k)', res: 'Fertig' },
+          { expr: 'solve(d/dx(f(x,k),x)=0, x)', res: 'x = 0 or x = 2*k' },
+          { expr: 'integral(abs(f(x,2)), x, 0, 6)', res: '54' },
+          { expr: 'integral(f(x,k)-g(x,k), x, 0, k) + integral(g(x,k)-f(x,k), x, k, 3*k) | k>0', res: '37*k^3/12' }
+        ],
+        'Da 37/12 ≈ 3,083 > 3 gilt, übersteigt der Flächeninhalt 3k³ für jedes k > 0.',
+        [
+          { expr: 'f(x):=0.5*x^2*(x-6)', res: 'definiert' },
+          { expr: 'g(x):=x*(x-6)', res: 'definiert' },
+          { expr: 'Integral(abs(f), 0, 6)', res: '54' },
+          { expr: 'IntegralZwischen(f, g, 0, 2) + IntegralZwischen(g, f, 2, 6)', res: '24.67' }
+        ]
+      ),
+      answerTex: String.raw`T_k(2k\mid -4k^2);\;\; A_{k=2}=54;\;\; A(k)=\frac{37}{12}k^3 > 3k^3\;\text{(Aussage falsch)}`
+    },
+
+    {
+      id: 'abi-ana-b8',
+      nodeIds: ['ana-trig', 'ana-bestand', 'ana-flaechen', 'ana-hdi'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Gezeiten-Strömung: Geschwindigkeit, maximale Beschleunigung & Gesamtweg',
+      intro: 'In einem Hafenkanal wird die Strömungsgeschwindigkeit eines Messbojes für $0 \\le t \\le 12$ ($t$ in Stunden) modelliert durch ($v(t)$ in $\\text{km/h}$):',
+      introTex: String.raw`v(t) = 2{,}4\cdot\sin\!\left(\frac{\pi}{6}t\right) + 0{,}6`,
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie die Zeitpunkte innerhalb eines $12$-Stunden-Zyklus, zu denen die Strömung vollständig zum Stillstand kommt ($v(t) = 0$).', be: 4, afb: 2 },
+        { label: 'b)', text: 'Bestimmen Sie die maximale positive Beschleunigung $v\'(t)$ im betrachteten Zeitraum.', be: 3, afb: 2 },
+        { label: 'c)', text: 'Berechnen Sie die Nettoverlagerung $\\int_0^{12} v(t)\\,dt$ sowie den insgesamt zurückgelegten Strömungsweg und erklären Sie den Unterschied.', be: 6, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Nullstellen im Intervall [0; 12]', tex: String.raw`2{,}4\sin\!\left(\tfrac{\pi}{6}t\right)=-0{,}6 \;\Rightarrow\; t_1 \approx 6{,}48\,\text{h},\quad t_2 \approx 11{,}52\,\text{h}` },
+        { label: 'Zu b) Maximale Ableitung v\'(t)', tex: String.raw`v'(t) = 2{,}4\cdot\frac{\pi}{6}\cos\!\left(\tfrac{\pi}{6}t\right) = 0{,}4\pi\cos\!\left(\tfrac{\pi}{6}t\right) \;\Rightarrow\; v'_{\max} = 0{,}4\pi \approx 1{,}26\,\text{km/h}^2\; (\text{bei } t=0, 12)` },
+        { label: 'Zu c) Nettoverlagerung vs. Betragsintegral', tex: String.raw`\int_0^{12} v(t)\,dt = 7{,}2\,\text{km}\;(\text{effektive Drift}),\qquad \int_0^{12} |v(t)|\,dt \approx 18{,}91\,\text{km}\;(\text{Hin- plus Rückweg bei Ebbe/Flut}).` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'v(t):=2.4*sin(pi/6*t)+0.6', res: 'Fertig' },
+          { expr: 'solve(v(t)=0, t) | 0<=t<=12', res: 't = 6.48258 or t = 11.5174' },
+          { expr: 'approx(0.4*pi)', res: '1.25664' },
+          { expr: 'integral(v(t), t, 0, 12)', res: '7.2' },
+          { expr: 'approx(integral(abs(v(t)), t, 0, 12))', res: '18.9106' }
+        ],
+        'Das Vorzeichen von v(t) wechselt zwischen t1 ≈ 6,48 h und t2 ≈ 11,52 h (Rückströmung); abs() summiert daher beide Wegstrecken.',
+        [
+          { expr: 'v(t):=2.4*sin(pi/6*t)+0.6', res: 'definiert' },
+          { expr: 'Löse(v(t)=0, t)', res: '{t = 6.48, t = 11.52}' },
+          { expr: 'Integral(v, 0, 12)', res: '7.2' },
+          { expr: 'Integral(abs(v), 0, 12)', res: '18.91' }
+        ]
+      ),
+      answerTex: String.raw`t_1\approx 6{,}48\,\text{h},\; t_2\approx 11{,}52\,\text{h};\;\; a_{\max}\approx 1{,}26\,\text{km/h}^2;\;\; 7{,}2\,\text{km}\text{ vs. }18{,}91\,\text{km}`
+    },
+
+    {
+      id: 'abi-ana-b9',
+      nodeIds: ['ana-ln', 'ana-volumen', 'ana-ableitung', 'ana-grenzwerte'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Schalltrichter: Logarithmus-Profil, Tangente & Rotationsvolumen',
+      intro: 'Das innere Querschnittsprofil eines Schalltrichters wird für $0 \\le x \\le 8$ ($x$ und $r(x)$ in $\\text{cm}$) beschrieben durch',
+      introTex: String.raw`r(x) = 1 + 2\cdot\ln(x + 1)`,
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Eintritts- und Austrittsradius $r(0)$ bzw. $r(8)$ sowie das Krümmungsverhalten von $r$ auf $[0;\\, 8]$.', be: 4, afb: 1 },
+        { label: 'b)', text: 'Bestimmen Sie die Gleichung der Tangente an den Graphen von $r$ an der Stelle $x_0 = 3$.', be: 4, afb: 2 },
+        { label: 'c)', text: 'Der Trichter entsteht durch Rotation von $r$ um die $x$-Achse auf $[0;\\, 8]$. Berechnen Sie das umschlossene Luftvolumen in $\\text{cm}^3$.', be: 5, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Randradien & zweite Ableitung', tex: String.raw`r(0)=1\,\text{cm},\quad r(8)=1+2\ln(9)\approx 5{,}39\,\text{cm};\quad r'(x)=\frac{2}{x+1}>0,\;\; r''(x)=-\frac{2}{(x+1)^2}<0\;(\text{streng rechtsgekrümmt})` },
+        { label: 'Zu b) Tangente bei x0 = 3', tex: String.raw`r(3)=1+2\ln(4)\approx 3{,}77,\quad r'(3)=0{,}5 \;\Rightarrow\; t(x)=0{,}5(x-3)+1+2\ln(4)\approx 0{,}5x + 2{,}27` },
+        { label: 'Zu c) Rotationsvolumen', tex: String.raw`V = \pi\int_0^8 \bigl(1+2\ln(x+1)\bigr)^2 dx \approx 423{,}17\,\text{cm}^3` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'r(x):=1+2*ln(x+1)', res: 'Fertig' },
+          { expr: 'approx(r(8))', res: '5.39445' },
+          { expr: 'approx(tangentLine(r(x), x, 3))', res: '0.5*x + 2.27259' },
+          { expr: 'approx(pi*integral((r(x))^2, x, 0, 8))', res: '423.174' }
+        ],
+        'Da x ≥ 0 gilt, ist das Argument x + 1 stets mindestens 1 > 0 – es tritt keine Polstelle auf.',
+        [
+          { expr: 'r(x):=1+2*ln(x+1)', res: 'definiert' },
+          { expr: 'Tangente(3, r)', res: 'y = 0.5x + 2.27' },
+          { expr: 'pi*Integral(r^2, 0, 8)', res: '423.17' }
+        ]
+      ),
+      answerTex: String.raw`r(8)\approx 5{,}39\,\text{cm}\;(\text{rechtsgekrümmt});\;\; t(x)\approx 0{,}5x+2{,}27;\;\; V\approx 423{,}17\,\text{cm}^3`
+    },
+
+    {
+      id: 'abi-geo-b7',
+      nodeIds: ['geo-ebenen-koord', 'geo-winkel', 'geo-abst-pe'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Abspannfläche eines Pylons: Neigungswinkel, Abstand & Lotfußpunkt',
+      intro: 'Eine Schar ebener Glasfassaden eines Bahnhofsgebäudes wird für $a \\ge 0$ beschrieben durch $E_a: a x_1 + 3x_2 + 5x_3 = 30$ ($1\\text{ LE} = 1\\,\\text{m}$, Erdboden bei $x_3 = 0$). Auf einer Lichtbrücke befindet sich der Messpunkt $P(5\\mid 5\\mid 9)$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Neigungswinkel der Fassade $E_0$ gegenüber dem horizontalen Erdboden und begründen Sie die besondere Lage von $E_0$.', be: 4, afb: 1 },
+        { label: 'b)', text: 'Bestimmen Sie den Parameter $a > 0$ so, dass die Fassade $E_a$ unter genau $45^\\circ$ zum Erdboden geneigt ist.', be: 4, afb: 2 },
+        { label: 'c)', text: 'Berechnen Sie für $a = 4$ den Abstand des Punkts $P$ zur Fassade $E_4$ sowie den Lotfußpunkt $F$ auf $E_4$.', be: 5, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Neigung von E0 (3x2 + 5x3 = 30)', tex: String.raw`x_1\text{ fehlt } \Rightarrow E_0 \parallel x_1\text{-Achse};\qquad \cos(\alpha)=\frac{5}{\sqrt{34}} \;\Rightarrow\; \alpha \approx 30{,}96^\circ` },
+        { label: 'Zu b) Neigungswinkel 45° bestimmen', tex: String.raw`\cos(45^\circ) = \frac{1}{\sqrt{2}} = \frac{5}{\sqrt{a^2+34}} \;\Longleftrightarrow\; a^2 + 34 = 50 \;\Rightarrow\; a = 4\; (a>0)` },
+        { label: 'Zu c) HNF-Abstand & Lotfußpunkt für E4', tex: String.raw`|\vec{n}_4|=\sqrt{50}=5\sqrt{2},\quad d(P,E_4)=\frac{|20+15+45-30|}{5\sqrt{2}} = 5\sqrt{2}\approx 7{,}07\,\text{m};\quad F = P - 1\cdot\vec{n}_4 = (1\mid 2\mid 4)` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'approx(arccos(5/sqrt(34))*180/pi)', res: '30.9638' },
+          { expr: 'solve(5/sqrt(a^2+34)=1/sqrt(2), a) | a>0', res: 'a = 4' },
+          { expr: 'approx(50/sqrt(50))', res: '7.07107' },
+          { expr: 'solve(dotP([4,3,5], [5,5,9]+t*[4,3,5])=30, t)', res: 't = -1' }
+        ],
+        'Mit t = -1 ergibt der Lotgeradenansatz P + t·n4 direkt den exakten Lotfußpunkt F(1 | 2 | 4).',
+        [
+          { expr: 'Winkel(3y+5z=30, z=0)', res: '30.96°' },
+          { expr: 'Löse(5/sqrt(a^2+34)=1/sqrt(2), a)', res: '{a = -4, a = 4}' },
+          { expr: 'Abstand((5,5,9), 4x+3y+5z=30)', res: '7.07' }
+        ]
+      ),
+      answerTex: String.raw`\alpha_0\approx 30{,}96^\circ;\;\; a = 4;\;\; d = 5\sqrt{2}\approx 7{,}07\,\text{m},\;\; F(1\mid 2\mid 4)`
+    },
+
+    {
+      id: 'abi-geo-b8',
+      nodeIds: ['geo-lage-gg', 'geo-abst-ww', 'geo-lage-ge'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 3,
+      afbRange: 'AFB I–III',
+      be: 14,
+      title: 'Zwei Seilbahnen: Seilabstand vs. gleichzeitige Gondel-Annäherung',
+      intro: 'Die geradlinigen Tragseile zweier Bergbahnen werden im Raum ($1\\text{ LE} = 10\\,\\text{m}$) beschrieben durch $g: \\vec{x} = \\begin{pmatrix}0\\\\2\\\\12\\end{pmatrix} + t\\begin{pmatrix}3\\\\4\\\\1\\end{pmatrix}$ und $h: \\vec{x} = \\begin{pmatrix}12\\\\2\\\\8\\end{pmatrix} + s\\begin{pmatrix}-1\\\\4\\\\2\\end{pmatrix}$. Zwei Gondeln starten bei $t = s = 0$ gleichzeitig.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Weisen Sie nach, dass die Tragseile windschief sind, und berechnen Sie den geringsten geometrischen Abstand der beiden Seile.', be: 5, afb: 2 },
+        { label: 'b)', text: 'Berechnen Sie den geringsten zeitgleichen Abstand $|\\vec{g}(t) - \\vec{h}(t)|$ der beiden fahrenden Gondeln ($s = t$) und erklären Sie, warum dieser größer ist als das Ergebnis aus a).', be: 5, afb: 3 },
+        { label: 'c)', text: 'Seilbahn $g$ durchstößt eine ebene Berghangfläche $E: 2x_1 + x_2 + 2x_3 = 48$ an der Bergstation. Bestimmen Sie deren Koordinaten.', be: 4, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Windschiefheit & minimaler Seilabstand', tex: String.raw`\vec{n}=\begin{pmatrix}3\\4\\1\end{pmatrix}\times\begin{pmatrix}-1\\4\\2\end{pmatrix}=\begin{pmatrix}4\\-7\\16\end{pmatrix},\quad d(g,h)=\frac{|(12,0,-4)^T\cdot\vec{n}|}{\sqrt{321}}=\frac{16}{\sqrt{321}}\approx 0{,}893\,\text{LE}\;(8{,}93\,\text{m})` },
+        { label: 'Zu b) Zeitgleicher Gondelabstand s = t minimieren', tex: String.raw`\vec{g}(t)-\vec{h}(t)=\begin{pmatrix}4t-12\\0\\4-t\end{pmatrix} \;\Rightarrow\; d(t)=\sqrt{17t^2-104t+160},\quad t_{\min}=\frac{52}{17}\approx 3{,}06,\; d_{\min}\approx 0{,}970\,\text{LE}\;(9{,}70\,\text{m})` },
+        { label: 'Zu c) Durchstoßpunkt durch Bergflanke E', tex: String.raw`2(3t)+(2+4t)+2(12+t)=48 \Leftrightarrow 12t=22 \Rightarrow t=\frac{11}{6} \;\Rightarrow\; B\!\left(5{,}5\,\middle|\,\tfrac{28}{3}\,\middle|\,\tfrac{83}{6}\right)` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'g(t):=[0,2,12]+t*[3,4,1]', res: 'Fertig' },
+          { expr: 'h(s):=[12,2,8]+s*[-1,4,2]', res: 'Fertig' },
+          { expr: 'n:=crossP([3,4,1],[-1,4,2])', res: '[4, -7, 16]' },
+          { expr: 'approx(abs(dotP([12,0,-4], n))/norm(n))', res: '0.893033' },
+          { expr: 't0:=fMin(norm(g(t)-h(t)), t)', res: 't = 52/17' },
+          { expr: 'approx(norm(g(52/17)-h(52/17)))', res: '0.970143' }
+        ],
+        'Bei Teil b) müssen beide Parameter gleich (s = t) gesetzt werden; die Gondeln passieren die geometrisch nächste Engstelle nicht exakt zur selben Zeit.',
+        [
+          { expr: 'g:=Gerade((0,2,12), Vektor((3,4,1)))', res: 'definiert' },
+          { expr: 'h:=Gerade((12,2,8), Vektor((-1,4,2)))', res: 'definiert' },
+          { expr: 'Abstand(g, h)', res: '0.89' }
+        ]
+      ),
+      answerTex: String.raw`d(g,h)\approx 8{,}93\,\text{m};\;\; d_{\text{Gondeln, min}}\approx 9{,}70\,\text{m};\;\; B\!\left(5{,}5\,\middle|\,\tfrac{28}{3}\,\middle|\,\tfrac{83}{6}\right)`
+    },
+
+    {
+      id: 'abi-geo-b9',
+      nodeIds: ['geo-matrizen-op', 'geo-uebergang', 'geo-grenzmatrix'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Altersstruktur-Matrix: Populationsentwicklung, Rückrechnung & Konstanz',
+      intro: 'Die jährliche Entwicklung einer in drei Altersklassen (Jungtiere, Junge Erwachsene, Alt-Tiere) unterteilten Vogelpopulation wird durch die Übergangsmatrix $L$ beschrieben:',
+      introTex: String.raw`L = \begin{pmatrix} 0 & 1{,}2 & 2 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}`,
+      subtasks: [
+        { label: 'a)', text: 'Erläutern Sie die Bedeutung der Einträge $1{,}2$, $0{,}5$ und $0{,}4$ im Sachkontext und berechnen Sie für die Startpopulation $\\vec{v}_0 = \\begin{pmatrix}100\\\\40\\\\20\\end{pmatrix}$ die Bestände nach $1$ und nach $2$ Jahren.', be: 5, afb: 1 },
+        { label: 'b)', text: 'In einem Jahr wird die Verteilung $\\vec{w}_1 = \\begin{pmatrix}72\\\\30\\\\12\\end{pmatrix}$ gezählt. Bestimmen Sie mithilfe von $L^{-1}$ die Populationsverteilung ein Jahr zuvor.', be: 4, afb: 2 },
+        { label: 'c)', text: 'Zeigen Sie, dass sich ein Bestand im Verhältnis $5 : 2{,}5 : 1$ von Jahr zu Jahr exakt reproduziert ($L\\cdot\\vec{v}^* = \\vec{v}^*$).', be: 4, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Sachdeutung & Folgejahre', tex: String.raw`1{,}2\text{ bzw. }2:\text{ Geburtenraten pro Tier};\;\; 0{,}5\text{ bzw. }0{,}4:\text{ Überlebensraten}.\quad \vec{v}_1 = L\vec{v}_0 = \begin{pmatrix}88\\50\\16\end{pmatrix},\quad \vec{v}_2 = \begin{pmatrix}92\\44\\20\end{pmatrix}` },
+        { label: 'Zu b) Vorjahr über Inverse L^(-1)', tex: String.raw`\vec{w}_0 = L^{-1}\cdot\begin{pmatrix}72\\30\\12\end{pmatrix} = \begin{pmatrix}60\\30\\18\end{pmatrix}` },
+        { label: 'Zu c) Stationärer Fixvektor (Wachstumsfaktor 1)', tex: String.raw`L\cdot\begin{pmatrix}5k\\2{,}5k\\1k\end{pmatrix} = \begin{pmatrix}3k+2k\\2{,}5k\\k\end{pmatrix} = \begin{pmatrix}5k\\2{,}5k\\k\end{pmatrix}\;\checkmark` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'L:=[0,1.2,2; 0.5,0,0; 0,0.4,0]', res: 'Fertig' },
+          { expr: 'v0:=[100; 40; 20]', res: 'Fertig' },
+          { expr: 'L*v0', res: '[88; 50; 16]' },
+          { expr: 'L^2*v0', res: '[92; 44; 20]' },
+          { expr: 'L^(-1)*[72; 30; 12]', res: '[60; 30; 18]' }
+        ],
+        'Die Population besitzt den stationären Wachstumsfaktor r = 1 und stabilisiert sich langfristig im Verhältnis 10 : 5 : 2.',
+        [
+          { expr: 'L:={{0,1.2,2},{0.5,0,0},{0,0.4,0}}', res: 'definiert' },
+          { expr: 'L*{{100},{40},{20}}', res: '{{88},{50},{16}}' },
+          { expr: 'Invertiere(L)*{{72},{30},{12}}', res: '{{60},{30},{18}}' }
+        ]
+      ),
+      answerTex: String.raw`\vec{v}_1=(88,50,16)^T,\; \vec{v}_2=(92,44,20)^T;\;\; \vec{w}_0=(60,30,18)^T`
+    },
+
+    {
+      id: 'abi-sto-b7',
+      nodeIds: ['sto-bernoulli', 'sto-test-ein', 'sto-fehler', 'sto-zufall'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Lieferdienst: Binomialverteilung, Erwartungswert & linksseitiger Test',
+      intro: 'Bei einem Paketdienst kommen erfahrungsgemäß $88\\,\\%$ aller Sendungen fristgerecht innerhalb eines Werktags an. Eine Stichprobe von $n = 120$ Sendungen wird betrachtet.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Erwartungswert der fristgerechten Sendungen sowie die Wahrscheinlichkeit, dass mindestens $110$ Sendungen pünktlich eintreffen.', be: 3, afb: 1 },
+        { label: 'b)', text: 'Ein Unternehmen vermutet durch ein neues Leitsystem eine Verschlechterung der Quote ($H_0: p \\ge 0{,}88$ gegen $H_1: p < 0{,}88$). Bestimmen Sie auf dem Signifikanzniveau $\\alpha = 5\\,\\%$ den zugehörigen Ablehnungsbereich.', be: 5, afb: 2 },
+        { label: 'c)', text: 'Berechnen Sie den Fehler 2. Art $\\beta$, falls die wahre Quote tatsächlich auf $p_1 = 0{,}78$ gesunken ist.', be: 5, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Erwartungswert & binomCdf', tex: String.raw`E(X) = 120\cdot 0{,}88 = 105{,}6;\qquad P(X \ge 110) \approx 0{,}1344 \;(13{,}44\,\%)` },
+        { label: 'Zu b) Linksseitiger Ablehnungsbereich', tex: String.raw`P_{120;0{,}88}(X\le 99) \approx 0{,}0487 \le 0{,}05,\quad P(X\le 100) \approx 0{,}0804 > 0{,}05 \;\Rightarrow\; K = \{0,\dots,99\}` },
+        { label: 'Zu c) Fehler 2. Art unter p1 = 0,78', tex: String.raw`\beta = P_{120;\,0{,}78}(X \ge 100) \approx 0{,}0939 \;(9{,}39\,\%)` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'binomCdf(120, 0.88, 110, 120)', res: '0.13441' },
+          { expr: 'binomCdf(120, 0.88, 0, 99)', res: '0.048682' },
+          { expr: 'binomCdf(120, 0.88, 0, 100)', res: '0.080379' },
+          { expr: 'binomCdf(120, 0.78, 100, 120)', res: '0.093923' }
+        ],
+        'Bei höchstens 99 pünktlichen Paketen wird die bisherige Quote von 88 % signifikant verworfen.',
+        [
+          { expr: '1 - Summe(Folge(Binomial(120, 0.88, k, false), k, 0, 109))', res: '0.1344' },
+          { expr: 'Summe(Folge(Binomial(120, 0.88, k, false), k, 0, 99))', res: '0.0487' }
+        ]
+      ),
+      answerTex: String.raw`E(X)=105{,}6,\;\; P(X\ge 110)\approx 13{,}44\,\% ;\;\; K=\{0,\dots,99\},\;\; \beta\approx 9{,}39\,\%`
+    },
+
+    {
+      id: 'abi-sto-b8',
+      nodeIds: ['sto-gauss', 'sto-moivre', 'sto-dichte', 'sto-kumuliert'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 3,
+      afbRange: 'AFB I–III',
+      be: 13,
+      title: 'Präzisionsbolzen: Normalverteilung, Binomial & Moivre-Laplace-Vergleich',
+      intro: 'Eine CNC-Maschine fertigt Bolzen mit normalverteiltem Durchmesser $X \\sim N(50;\\, 0{,}25)$ (in $\\text{mm}$). Ein Bolzen erfüllt die Toleranznorm, wenn sein Durchmesser im Intervall $[49{,}6;\\, 50{,}4]$ liegt.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Ausschussanteil $p_{\\text{def}}$ außerhalb der Toleranznorm.', be: 3, afb: 1 },
+        { label: 'b)', text: 'Aus der Tagesproduktion werden $400$ Bolzen zufällig geprüft. Berechnen Sie mit einer Wahrscheinlichkeit von $p_{\\text{def}} \\approx 0{,}1096$ die exakte Wahrscheinlichkeit für mindestens $50$ Ausschuss-Bolzen sowie die Näherung nach Moivre-Laplace.', be: 6, afb: 2 },
+        { label: 'c)', text: 'Gegeben ist folgende CAS-Rechnung: $\\operatorname{solve}\\!\\left((1 - 0{,}1096)^m \\le 0{,}01,\\; m\\right) \\Rightarrow m \\ge 39{,}68$. Erläutern Sie, welche Sachfrage damit beantwortet wird, und geben Sie das kleinste $m$ an.', be: 4, afb: 3 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Normalverteilung mit normCdf', tex: String.raw`P(49{,}6\le X\le 50{,}4) \approx 0{,}8904 \;\Rightarrow\; p_{\text{def}} = 1 - 0{,}8904 = 0{,}1096\;(10{,}96\,\%)` },
+        { label: 'Zu b) Exakter Wert vs. Stetigkeitskorrektur', tex: String.raw`P(Y \ge 50) \approx 0{,}1814;\qquad \mu = 43{,}84,\; \sigma \approx 6{,}25 > 3,\; 1 - \Phi\!\left(\frac{49{,}5 - 43{,}84}{6{,}248}\right) \approx 0{,}1825` },
+        { label: 'Zu c) Deutung der 3M-Rechnung', tex: String.raw`\text{Gesucht ist die Mindestanzahl } m=40 \text{ geprüfter Bolzen, damit mit mindestens } 99\,\% \text{ Wahrscheinlichkeit mindestens ein Ausschuss-Bolzen darunter ist.}` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'pDef:=1 - normCdf(49.6, 50.4, 50, 0.25)', res: '0.109599' },
+          { expr: 'binomCdf(400, pDef, 50, 400)', res: '0.181374' },
+          { expr: 'mu:=400*pDef', res: '43.8394' },
+          { expr: 's:=sqrt(400*pDef*(1-pDef))', res: '6.24778' },
+          { expr: '1 - normCdf(-9E99, 49.5, mu, s)', res: '0.182464' }
+        ],
+        'Bei Y ≥ 50 lautet die korrigierte untere Integrationsgrenze im Satz von Moivre-Laplace 49,5.',
+        [
+          { expr: '1 - (Normal(50, 0.25, 50.4) - Normal(50, 0.25, 49.6))', res: '0.1096' },
+          { expr: '1 - Normal(43.84, 6.248, 49.5)', res: '0.1825' }
+        ]
+      ),
+      answerTex: String.raw`p_{\text{def}}\approx 10{,}96\,\% ;\;\; P(Y\ge 50)\approx 18{,}14\,\%\;\text{(Näherung } 18{,}25\,\%);\;\; m_{\min}=40`
+    },
+
+    {
+      id: 'abi-sto-b9',
+      nodeIds: ['sto-bayes', 'sto-konfidenz', 'sto-test-zwei', 'sto-unabh'],
+      examPart: 'Teil B',
+      hilfsmittelfrei: false,
+      afb: 2,
+      afbRange: 'AFB I–III',
+      be: 14,
+      title: 'Online-Shop-Analyse: Bayes, Konfidenzintervall & zweiseitiger Test',
+      intro: 'Bei einem Online-Shop nutzen $30\\,\\%$ der Besuchenden einen Rabattcode ($K$). Mit Rabattcode lösen $60\\,\\%$ eine Bestellung aus ($B$), ohne Rabattcode sind es $20\\,\\%$.',
+      introTex: '',
+      subtasks: [
+        { label: 'a)', text: 'Berechnen Sie den Gesamtanteil der Bestellungen $P(B)$ sowie die Wahrscheinlichkeit dafür, dass eine eingegangene Bestellung mit Rabattcode erfolgt ist ($P_B(K)$). Prüfen Sie $K$ und $B$ auf Unabhängigkeit.', be: 5, afb: 2 },
+        { label: 'b)', text: 'In einer Stichprobe von $n = 800$ Besuchenden wurden $k = 240$ Bestellungen gezählt ($h = 0{,}30$). Bestimmen Sie das exakte $95\\,\\%$-Konfidenzintervall für den wahren Bestellanteil.', be: 4, afb: 2 },
+        { label: 'c)', text: 'Für das neue Shop-Design wird bei $n = 200$ Besuchenden zweiseitig auf $\\alpha = 5\\,\\%$ gegen $p_0 = 0{,}32$ getestet. Bestimmen Sie den Ablehnungsbereich.', be: 5, afb: 2 }
+      ],
+      solutionSteps: [
+        { label: 'Zu a) Totale Wahrscheinlichkeit, Bayes & Unabhängigkeit', tex: String.raw`P(B)=0{,}3\cdot 0{,}6+0{,}7\cdot 0{,}2=0{,}32,\quad P_B(K)=\frac{0{,}18}{0{,}32}=\frac{9}{16}=56{,}25\,\% ;\quad P(K)\cdot P(B)=0{,}096\neq 0{,}18\Rightarrow \text{abhängig}` },
+        { label: 'Zu b) Exaktes 95%-Konfidenzintervall', tex: String.raw`\text{solve}\!\left((p-0{,}3)^2=1{,}96^2\cdot\frac{p(1-p)}{800},\;p\right) \;\Rightarrow\; [0{,}2693;\; 0{,}3326]\;\;(26{,}93\,\% \text{ bis } 33{,}26\,\%)` },
+        { label: 'Zu c) Zweiseitiger Ablehnungsbereich (2,5 % pro Rand)', tex: String.raw`P_{200;0{,}32}(X\le 50)\approx 0{,}0188,\quad P(X\ge 78)\approx 0{,}0216 \;\Rightarrow\; K=\{0,\dots,50\}\cup\{78,\dots,200\}` }
+      ],
+      casSolution: makeCasSol(
+        [
+          { expr: 'pB:=0.3*0.6 + 0.7*0.2', res: '0.32' },
+          { expr: '0.18 / pB', res: '0.5625' },
+          { expr: 'solve((p-0.3)^2 = 1.96^2*p*(1-p)/800, p)', res: 'p = 0.269262 or p = 0.33265' },
+          { expr: 'binomCdf(200, 0.32, 0, 50)', res: '0.018753' },
+          { expr: 'binomCdf(200, 0.32, 78, 200)', res: '0.021623' }
+        ],
+        'Da p0 = 0,32 innerhalb des Intervalls [0,2693; 0,3326] liegt, ist die Quote 32 % mit dem Ergebnis aus b) verträglich.',
+        [
+          { expr: '0.18 / 0.32', res: '0.5625' },
+          { expr: 'Summe(Folge(Binomial(200, 0.32, k, false), k, 0, 50))', res: '0.0188' },
+          { expr: '1 - Summe(Folge(Binomial(200, 0.32, k, false), k, 0, 77))', res: '0.0216' }
+        ]
+      ),
+      answerTex: String.raw`P_B(K)=56{,}25\,\% ;\;\; [26{,}93\,\% ;\, 33{,}26\,\%];\;\; K=\{0,\dots,50\}\cup\{78,\dots,200\}`
     }
   ];
 })();
