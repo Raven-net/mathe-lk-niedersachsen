@@ -210,18 +210,42 @@
           "menu": "Menu → 7: Matrix & Vektor",
           "command": "norm(B - A)",
           "syntax": "Abstand zweier Punkte A und B",
-          "sampleInput": "A:=[1,2,0] | B:=[4,6,0] | norm(B-A)",
-          "sampleOutput": "5",
-          "note": "Speichere wichtige Punkte A, B, C am Anfang der Aufgabe mit \":=\"."
+          "note": "Speichere wichtige Punkte A, B, C am Anfang der Aufgabe mit \":=\".",
+          "lines": [
+            {
+              "expr": "A:=[1,2,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "B:=[4,6,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "norm(B-A)",
+              "res": "5"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "norm(B - A)",
           "syntax": "Abstand zweier Punkte A und B",
-          "sampleInput": "A:=[1,2,0] | B:=[4,6,0] | norm(B-A)",
-          "sampleOutput": "5",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "A:=[1,2,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "B:=[4,6,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "norm(B-A)",
+              "res": "5"
+            }
+          ]
         }
       },
       "examples": []
@@ -265,13 +289,13 @@
           "note": "Alternativ det([v1;v2;v3]) ≠ 0 prüfen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "rref([[a1,b1,c1],[a2,b2,c2],[a3,b3,c3]])",
           "syntax": "Einheitsmatrix = linear unabhängig; Nullzeile = abhängig!",
           "sampleInput": "rref([1,0,1; 0,1,1; 0,0,0])",
           "sampleOutput": "[1,0,1; 0,1,1; 0,0,0]",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -316,13 +340,13 @@
           "note": "Mit solve(dotP(...)=0, k) sofort unbekannte Parameter für 90° finden."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "dotP(a, b)",
           "syntax": "Skalarprodukt zweier Vektoren",
           "sampleInput": "solve(dotP([2, -1, k], [1, 4, 1]) = 0, k)",
           "sampleOutput": "k = 2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -345,10 +369,18 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "A:=[1,2,0] | B:=[3,0,2] | C:=[2,3,k]",
+                  "expr": "A:=[1,2,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "B:=[3,0,2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "C:=[2,3,k]",
                   "res": "Fertig"
                 },
                 {
@@ -359,10 +391,18 @@
               "hint": "Auf die gemeinsame Ecke A achten: Vektoren AB und AC verwenden!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "A:=(1,2,0); B:=(3,0,2); C:=(2,3,k)",
+                  "expr": "A:=(1,2,0)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "B:=(3,0,2)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "C:=(2,3,k)",
                   "res": "definiert"
                 },
                 {
@@ -417,13 +457,13 @@
           "note": "Nach crossP ggf. durch gemeinsamen Teiler kürzen, um einfache Zahlen zu erhalten."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "crossP(u, v)",
           "syntax": "Liefert direkt einen Normalenvektor zu u und v",
           "sampleInput": "crossP([1,2,-1], [0,1,3])",
           "sampleOutput": "[7, -3, 1]",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -468,13 +508,13 @@
           "note": "Gibt es ein eindeutiges r, liegt der Punkt auf g."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve([x1,x2,x3] = p + r*u, r)",
           "syntax": "Schnelle Punktprobe mit Parameterwert",
           "sampleInput": "solve([5,4,1] = [1,2,3]+r*[2,1,-1], r)",
           "sampleOutput": "r = 2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -519,13 +559,13 @@
           "note": "Für die weitere Rechnung empfiehlt sich Umwandlung in Koordinatenform."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "linSolve([x1,x2,x3] = E(r,s), {r,s})",
           "syntax": "Punktprobe auf Ebene und ggf. im Dreieck (r≥0, s≥0, r+s≤1)",
           "sampleInput": "linSolve([3,2,1]=[1,0,0]+r*[2,1,0]+s*[0,1,1], {r,s})",
           "sampleOutput": "{r=1, s=1}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -563,20 +603,36 @@
         "tiNspire": {
           "label": "TI-Nspire CX II-T CAS",
           "menu": "crossP + dotP",
-          "command": "n:=crossP(u,v) | dotP(n, [x1,x2,x3]-p)=0",
+          "command": "crossP & dotP",
           "syntax": "Parameterform in 2 Befehlen in Koordinatenform umwandeln",
-          "sampleInput": "n:=crossP([1,0,2],[0,1,-1]) | dotP(n,[x1,x2,x3]-[1,2,0])=0",
-          "sampleOutput": "-2*x1 + x2 + x3 = 0",
-          "note": "Erzeugt sofort die fertige Koordinatengleichung!"
+          "note": "Erzeugt sofort die fertige Koordinatengleichung!",
+          "lines": [
+            {
+              "expr": "n:=crossP([1,0,2],[0,1,-1])",
+              "res": "[-2, 1, 1]"
+            },
+            {
+              "expr": "dotP(n,[x1,x2,x3]-[1,2,0])=0",
+              "res": "-2*x1 + x2 + x3 = 0"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
-          "command": "n:=crossP(u,v) | dotP(n, [x1,x2,x3]-p)=0",
+          "command": "crossP & dotP",
           "syntax": "Parameterform in 2 Befehlen in Koordinatenform umwandeln",
-          "sampleInput": "n:=crossP([1,0,2],[0,1,-1]) | dotP(n,[x1,x2,x3]-[1,2,0])=0",
-          "sampleOutput": "-2*x1 + x2 + x3 = 0",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "n:=crossP([1,0,2],[0,1,-1])",
+              "res": "[-2, 1, 1]"
+            },
+            {
+              "expr": "dotP(n,[x1,x2,x3]-[1,2,0])=0",
+              "res": "-2*x1 + x2 + x3 = 0"
+            }
+          ]
         }
       },
       "examples": [
@@ -621,10 +677,18 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "A:=[2,0,1] | u:=[2,1,0] | v:=[0,2,1]",
+                  "expr": "A:=[2,0,1]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "u:=[2,1,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "v:=[0,2,1]",
                   "res": "Fertig"
                 },
                 {
@@ -639,10 +703,18 @@
               "hint": "Genial einfach: dotP(n, [x1,x2,x3]) = dotP(n, A) liefert sofort die saubere Gleichung."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "A:=(2,0,1); B:=(4,1,1); C:=(2,2,2)",
+                  "expr": "A:=(2,0,1)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "B:=(4,1,1)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "C:=(2,2,2)",
                   "res": "definiert"
                 },
                 {
@@ -696,13 +768,13 @@
           "note": "Für Spurgerade in der x1-x2-Ebene einfach x3=0 in E einsetzen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(2*x1+3*x2+6*x3=12 and x2=0 and x3=0, x1)",
           "syntax": "Jeweils zwei Koordinaten Null setzen",
           "sampleInput": "solve({2*x1+3*x2+6*x3=12, x2=0, x3=0}, {x1,x2,x3})",
           "sampleOutput": "{x1=6, x2=0, x3=0}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -746,13 +818,13 @@
           "note": "Danach r=2 in g(r) einsetzen, um den Schnittpunkt S zu erhalten."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "linSolve(p1+r*u = p2+s*v, {r,s})",
           "syntax": "Achtung: Zwei unterschiedliche Parameternamen (r und s) nutzen!",
           "sampleInput": "linSolve([1,0,2]+r*[1,2,-1] = [4,3,0]+s*[1,-1,0], {r,s})",
           "sampleOutput": "{r=2, s=-1}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -779,10 +851,14 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "g(r):=[1,0,2]+r*[2,1,0] | h(s):=[0,1,1]+s*[1,0,1]",
+                  "expr": "g(r):=[1,0,2]+r*[2,1,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "h(s):=[0,1,1]+s*[1,0,1]",
                   "res": "Fertig"
                 },
                 {
@@ -797,10 +873,14 @@
               "hint": "Keine Lösung + Richtungsvektoren nicht kollinear (false) ⇒ sicher windschief."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "g: X=(1,0,2)+r*(2,1,0); h: X=(0,1,1)+s*(1,0,1)",
+                  "expr": "g: X=(1,0,2)+r*(2,1,0)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "h: X=(0,1,1)+s*(1,0,1)",
                   "res": "definiert"
                 },
                 {
@@ -850,18 +930,34 @@
           "menu": "solve(E(g(r)), r)",
           "command": "solve(dotP(n, p+r*u)=d, r)",
           "syntax": "Durchstoßparameter r sofort ermitteln und in g(r) einsetzen",
-          "sampleInput": "g(r):=[1,2,4]+r*[0,1,-2] | solve(dotP([1,1,1],g(r))=5, r)",
-          "sampleOutput": "r = 2",
-          "note": "Danach g(2) liefert den Durchstoßpunkt (1|4|0)."
+          "note": "Danach g(2) liefert den Durchstoßpunkt (1|4|0).",
+          "lines": [
+            {
+              "expr": "g(r):=[1,2,4]+r*[0,1,-2]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(dotP([1,1,1],g(r))=5, r)",
+              "res": "r = 2"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(dotP(n, p+r*u)=d, r)",
           "syntax": "Durchstoßparameter r sofort ermitteln und in g(r) einsetzen",
-          "sampleInput": "g(r):=[1,2,4]+r*[0,1,-2] | solve(dotP([1,1,1],g(r))=5, r)",
-          "sampleOutput": "r = 2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "g(r):=[1,2,4]+r*[0,1,-2]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(dotP([1,1,1],g(r))=5, r)",
+              "res": "r = 2"
+            }
+          ]
         }
       },
       "examples": []
@@ -905,13 +1001,13 @@
           "note": "Die Konstante c1 kann in der Niederschrift einfach r oder t genannt werden."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "linSolve({2*x1+x2-x3=4, x1-x2+2*x3=5}, {x1,x2,x3})",
           "syntax": "CAS gibt direkt Parameterdarstellung mit c1 aus!",
           "sampleInput": "linSolve({2*x1+x2-x3=4, x1-x2+2*x3=5}, {x1,x2,x3})",
           "sampleOutput": "{x1=(3-c1)/3, x2=(c1+6)/3, x3=c1}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -961,13 +1057,13 @@
           "note": "Ergebnis für spitze Schnittwinkel muss zwischen 0° und 90° liegen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "sin^-1(abs(dotP(u,n))/(norm(u)*norm(n)))",
           "syntax": "Achtung: Winkelmodus muss auf DEG stehen",
           "sampleInput": "sin^-1(abs(dotP([1,2,2],[0,0,1]))/(norm([1,2,2])*norm([0,0,1])))",
           "sampleOutput": "41.81°",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1012,13 +1108,13 @@
           "note": "Liefert denselben Wert wie das Lotfußpunktverfahren, benötigt aber keinen Fußpunkt."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "abs(dotP(n, P) - d) / norm(n)",
           "syntax": "Direkte HNF-Auswertung in einer Zeile",
           "sampleInput": "abs(dotP([2,-1,2], [5,3,4]) - 7) / norm([2,-1,2])",
           "sampleOutput": "8/3",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -1059,10 +1155,18 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "n:=[2,-1,2] | d:=4 | S:=[5,1,6]",
+                  "expr": "n:=[2,-1,2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "d:=4",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "S:=[5,1,6]",
                   "res": "Fertig"
                 },
                 {
@@ -1073,10 +1177,14 @@
               "hint": "Ergebnis als exakter Bruch 17/3 ≈ 5,67 LE."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "E: 2x - y + 2z = 4; S := (5,1,6)",
+                  "expr": "E: 2x - y + 2z = 4",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "S := (5,1,6)",
                   "res": "definiert"
                 },
                 {
@@ -1111,7 +1219,11 @@
               "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "q(r):=[1,0,1]+r*[2,1,2] | n:=[2,-1,2]",
+                  "expr": "q(r):=[1,0,1]+r*[2,1,2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "n:=[2,-1,2]",
                   "res": "Fertig"
                 },
                 {
@@ -1126,7 +1238,7 @@
               "hint": "Betragsgleichung liefert zwei symmetrische Punkte auf beiden Seiten der Ebene!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Eingabefenster (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "Löse(Abstand((1+2r, r, 1+2r), E) = 6, r)",
@@ -1172,20 +1284,44 @@
         "tiNspire": {
           "label": "TI-Nspire CX II-T CAS",
           "menu": "solve(dotP(...)=0, r)",
-          "command": "rF:=solve(dotP(g(r)-P, u)=0, r) | norm(g(rF)-P)",
+          "command": "dotP & solve & norm",
           "syntax": "Alternative über Analysis: fMin(norm(g(r)-P), r)",
-          "sampleInput": "g(r):=[1,0,2]+r*[2,1,-2] | P:=[4,3,0] | solve(dotP(g(r)-P,[2,1,-2])=0,r)",
-          "sampleOutput": "r = 13/9",
-          "note": "Einfach den laufenden Punkt g(r) minus P mit dem Richtungsvektor skalar multiplizieren."
+          "note": "Einfach den laufenden Punkt g(r) minus P mit dem Richtungsvektor skalar multiplizieren.",
+          "lines": [
+            {
+              "expr": "g(r):=[1,0,2]+r*[2,1,-2]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "P:=[4,3,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(dotP(g(r)-P,[2,1,-2])=0, r)",
+              "res": "r = 13/9"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
-          "command": "rF:=solve(dotP(g(r)-P, u)=0, r) | norm(g(rF)-P)",
+          "command": "dotP & solve & norm",
           "syntax": "Alternative über Analysis: fMin(norm(g(r)-P), r)",
-          "sampleInput": "g(r):=[1,0,2]+r*[2,1,-2] | P:=[4,3,0] | solve(dotP(g(r)-P,[2,1,-2])=0,r)",
-          "sampleOutput": "r = 13/9",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "g(r):=[1,0,2]+r*[2,1,-2]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "P:=[4,3,0]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(dotP(g(r)-P,[2,1,-2])=0, r)",
+              "res": "r = 13/9"
+            }
+          ]
         }
       },
       "examples": []
@@ -1222,20 +1358,36 @@
         "tiNspire": {
           "label": "TI-Nspire CX II-T CAS",
           "menu": "crossP + dotP + norm",
-          "command": "n:=crossP(u,v) | abs(dotP(p2-p1, n))/norm(n)",
+          "command": "crossP, dotP & norm",
           "syntax": "Berechnet in 2 Zeilen den exakten Minimalabstand!",
-          "sampleInput": "n:=crossP([2,1,0],[1,0,1]) | abs(dotP([0,1,1]-[1,0,2], n))/norm(n)",
-          "sampleOutput": "2/sqrt(6)",
-          "note": "Falls die Lotfußpunkte F_g und F_h selbst gefragt sind: linSolve(g(r)+t*n = h(s), {r,s,t})."
+          "note": "Falls die Lotfußpunkte F_g und F_h selbst gefragt sind: linSolve(g(r)+t*n = h(s), {r,s,t}).",
+          "lines": [
+            {
+              "expr": "n:=crossP([2,1,0],[1,0,1])",
+              "res": "[1, -2, -1]"
+            },
+            {
+              "expr": "abs(dotP([0,1,1]-[1,0,2], n))/norm(n)",
+              "res": "2/sqrt(6)"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
-          "command": "n:=crossP(u,v) | abs(dotP(p2-p1, n))/norm(n)",
+          "command": "crossP, dotP & norm",
           "syntax": "Berechnet in 2 Zeilen den exakten Minimalabstand!",
-          "sampleInput": "n:=crossP([2,1,0],[1,0,1]) | abs(dotP([0,1,1]-[1,0,2], n))/norm(n)",
-          "sampleOutput": "2/sqrt(6)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "n:=crossP([2,1,0],[1,0,1])",
+              "res": "[1, -2, -1]"
+            },
+            {
+              "expr": "abs(dotP([0,1,1]-[1,0,2], n))/norm(n)",
+              "res": "2/sqrt(6)"
+            }
+          ]
         }
       },
       "examples": [
@@ -1262,10 +1414,22 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "p1:=[1,0,2] | u:=[2,1,0] | p2:=[0,1,1] | v:=[1,0,1]",
+                  "expr": "p1:=[1,0,2]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "u:=[2,1,0]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "p2:=[0,1,1]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "v:=[1,0,1]",
                   "res": "Fertig"
                 },
                 {
@@ -1280,10 +1444,14 @@
               "hint": "sqrt(6)/3 ist mathematisch exakt gleich 2/sqrt(6) ≈ 0,8165."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "g: X=(1,0,2)+r*(2,1,0); h: X=(0,1,1)+s*(1,0,1)",
+                  "expr": "g: X=(1,0,2)+r*(2,1,0)",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "h: X=(0,1,1)+s*(1,0,1)",
                   "res": "definiert"
                 },
                 {
@@ -1337,13 +1505,13 @@
           "note": "Lösung direkt ablesen: (1; 2; 3)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "rref(A) / linSolve(...)",
           "syntax": "rref führt Gauß-Jordan komplett aus",
           "sampleInput": "rref([1,1,1,6; 2,-1,1,3; 1,2,-1,2])",
           "sampleOutput": "[1,0,0,1; 0,1,0,2; 0,0,1,3]",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -1370,7 +1538,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "rref([1,1,1,3; 2,3,1,5; 1,2,a,2])",
@@ -1384,7 +1552,7 @@
               "hint": "Bei Parametern im LGS lohnt es sich, den Sonderfall (hier a=0) einzeln einzusetzen!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "Treppennormalform({{1,1,1,3},{2,3,1,5},{1,2,a,2}})",
@@ -1433,18 +1601,34 @@
           "menu": "Matrix-Vorlage + ^(-1)",
           "command": "M^(-1) * v1",
           "syntax": "Achtung: Normales \"*\" verwenden, niemals dotP für Matrizen!",
-          "sampleInput": "M:=[0.8,0.3; 0.2,0.7] | M^(-1)*[55;45]",
-          "sampleOutput": "[50; 50]",
-          "note": "Für n-te Matrixpotenz einfach M^5 eingeben."
+          "note": "Für n-te Matrixpotenz einfach M^5 eingeben.",
+          "lines": [
+            {
+              "expr": "M:=[0.8,0.3; 0.2,0.7]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "M^(-1)*[55;45]",
+              "res": "[50; 50]"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "M^(-1) * v1",
           "syntax": "Achtung: Normales \"*\" verwenden, niemals dotP für Matrizen!",
-          "sampleInput": "M:=[0.8,0.3; 0.2,0.7] | M^(-1)*[55;45]",
-          "sampleOutput": "[50; 50]",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "M:=[0.8,0.3; 0.2,0.7]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "M^(-1)*[55;45]",
+              "res": "[50; 50]"
+            }
+          ]
         }
       },
       "examples": []
@@ -1484,18 +1668,42 @@
           "menu": "Menu → 7: Matrix & Vektor",
           "command": "M^n * v0",
           "syntax": "Verteilung nach n Schritten in einem Befehl",
-          "sampleInput": "M:=[0.7,0.2; 0.3,0.8] | v0:=[100;200] | approx(M^4 * v0)",
-          "sampleOutput": "[120.25; 179.75]",
-          "note": "approx(...) liefert Dezimalwerte statt riesiger Brüche."
+          "note": "approx(...) liefert Dezimalwerte statt riesiger Brüche.",
+          "lines": [
+            {
+              "expr": "M:=[0.7,0.2; 0.3,0.8]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "v0:=[100;200]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "approx(M^4 * v0)",
+              "res": "[120.25; 179.75]"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "M^n * v0",
           "syntax": "Verteilung nach n Schritten in einem Befehl",
-          "sampleInput": "M:=[0.7,0.2; 0.3,0.8] | v0:=[100;200] | approx(M^4 * v0)",
-          "sampleOutput": "[120.25; 179.75]",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "M:=[0.7,0.2; 0.3,0.8]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "v0:=[100;200]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "approx(M^4 * v0)",
+              "res": "[120.25; 179.75]"
+            }
+          ]
         }
       },
       "examples": [
@@ -1518,10 +1726,14 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "M:=[0.8,0.3; 0.2,0.7] | v0:=[600;400]",
+                  "expr": "M:=[0.8,0.3; 0.2,0.7]",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "v0:=[600;400]",
                   "res": "Fertig"
                 },
                 {
@@ -1532,10 +1744,14 @@
               "hint": "Hier stimmt v0 bereits exakt mit der Grenzverteilung (3:2) überein!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "M := {{0.8,0.3},{0.2,0.7}}; v0 := {{600},{400}}",
+                  "expr": "M := {{0.8,0.3},{0.2,0.7}}",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "v0 := {{600},{400}}",
                   "res": "definiert"
                 },
                 {
@@ -1585,18 +1801,34 @@
           "menu": "linSolve(M*v=v and sum, vars)",
           "command": "linSolve(M*[x;y;z]=[x;y;z] and x+y+z=1, {x,y,z})",
           "syntax": "Summenbedingung direkt mit \"and\" hinzufügen!",
-          "sampleInput": "M:=[0.8,0.3;0.2,0.7] | linSolve(M*[x;y]=[x;y] and x+y=1, {x,y})",
-          "sampleOutput": "{x=0.6, y=0.4}",
-          "note": "Schnelle Plausibilitätskontrolle: M^50 * [1;0] auswerten."
+          "note": "Schnelle Plausibilitätskontrolle: M^50 * [1;0] auswerten.",
+          "lines": [
+            {
+              "expr": "M:=[0.8,0.3;0.2,0.7]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "linSolve(M*[x;y]=[x;y] and x+y=1, {x,y})",
+              "res": "{x=0.6, y=0.4}"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "linSolve(M*[x;y;z]=[x;y;z] and x+y+z=1, {x,y,z})",
           "syntax": "Summenbedingung direkt mit \"and\" hinzufügen!",
-          "sampleInput": "M:=[0.8,0.3;0.2,0.7] | linSolve(M*[x;y]=[x;y] and x+y=1, {x,y})",
-          "sampleOutput": "{x=0.6, y=0.4}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "M:=[0.8,0.3;0.2,0.7]",
+              "res": "Fertig"
+            },
+            {
+              "expr": "linSolve(M*[x;y]=[x;y] and x+y=1, {x,y})",
+              "res": "{x=0.6, y=0.4}"
+            }
+          ]
         }
       },
       "examples": []

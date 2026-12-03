@@ -72,7 +72,7 @@
     });
     store.savePersistedState();
     if (MG.modal.getActiveNodeId()) MG.modal.renderModalBody();
-    showToast('Rechner-Ansicht: ' + (MG.state.casTool === 'geogebra' ? 'GeoGebra CAS (vorbereitet)' : 'TI-Nspire CX CAS'));
+    showToast('Rechner-Ansicht: ' + (MG.state.casTool === 'geogebra' ? 'GeoGebra CAS' : 'TI-Nspire CAS'));
   }
 
   function init() {
@@ -114,7 +114,7 @@
           n.title,
           n.subtitle,
           n.summary,
-          (n.cas && n.cas.tiNspire ? n.cas.tiNspire.command + ' ' + n.cas.tiNspire.sampleInput : ''),
+          (n.cas && n.cas.tiNspire ? n.cas.tiNspire.command + ' ' + (Array.isArray(n.cas.tiNspire.lines) ? n.cas.tiNspire.lines.map(l => l.expr).join(' ') : (n.cas.tiNspire.sampleInput || '')) : ''),
           (n.formulas || []).map(f => f.title + ' ' + f.tex).join(' ')
         ].join(' ').toLowerCase();
         return hay.includes(q);
@@ -249,177 +249,6 @@
       store.savePersistedState();
     });
 
-    /* ---------- + Knoten Editor Modal ---------- */
-    function populateEditorSelects() {
-      const pSel = document.getElementById('ed-parent');
-      const cSel = document.getElementById('ed-cross-target');
-      pSel.innerHTML = '';
-      cSel.innerHTML = '<option value="">— keine Querverbindung —</option>';
-      for (const n of MG.state.nodes) {
-        if (n.level <= 3) {
-          const opt = document.createElement('option');
-          opt.value = n.id;
-          opt.textContent = ('  '.repeat(n.level)) + n.title;
-          pSel.appendChild(opt);
-        }
-        if (n.id !== 'root') {
-          const opt2 = document.createElement('option');
-          opt2.value = n.id;
-          opt2.textContent = n.title + ' (' + (MG.CAT_META[n.category]?.label || '') + ')';
-          cSel.appendChild(opt2);
-        }
-      }
-      if (store.getNode('ana-int')) pSel.value = 'ana-int';
-    }
-
-    document.getElementById('btn-add-node').addEventListener('click', function () {
-      populateEditorSelects();
-      document.getElementById('editor-modal').classList.add('open');
-    });
-    document.getElementById('editor-close').addEventListener('click', function () {
-      document.getElementById('editor-modal').classList.remove('open');
-    });
-    document.getElementById('editor-modal').addEventListener('click', function (e) {
-      if (e.target.id === 'editor-modal') e.target.classList.remove('open');
-    });
-
-    document.getElementById('editor-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const parentId = document.getElementById('ed-parent').value;
-      const parent = store.getNode(parentId) || store.getNode('root');
-      const title = document.getElementById('ed-title').value.trim();
-      const summary = document.getElementById('ed-summary').value.trim();
-      if (!title || !summary) return;
-
-      const newId = 'custom-' + Date.now();
-      const defTerm = document.getElementById('ed-def-term').value.trim();
-      const defText = document.getElementById('ed-def-text').value.trim();
-      const fTitle = document.getElementById('ed-formula-title').value.trim();
-      const fTex = document.getElementById('ed-formula-tex').value.trim();
-      const casCmd = document.getElementById('ed-cas-cmd').value.trim();
-      const casEx = document.getElementById('ed-cas-example').value.trim();
-      const exTitle = document.getElementById('ed-ex-title').value.trim();
-      const exAfb = Number(document.getElementById('ed-ex-afb').value) || 2;
-      const exTask = document.getElementById('ed-ex-task').value.trim();
-      const exSol = document.getElementById('ed-ex-solution').value.trim();
-      const crossTarget = document.getElementById('ed-cross-target').value;
-      const crossLabel = document.getElementById('ed-cross-label').value.trim();
-
-      const newNode = {
-        id: newId,
-        parent: parent.id,
-        level: Math.min(4, (parent.level || 2) + 1),
-        category: parent.category === 'root' ? 'analysis' : parent.category,
-        title,
-        subtitle: document.getElementById('ed-subtitle').value.trim() || 'Eigenes Thema',
-        eaOnly: document.getElementById('ed-ea').checked,
-        hilfsmittelfrei: document.getElementById('ed-hmf').checked,
-        summary,
-        competencies: ['Eigene Ergänzung im Unterricht'],
-        definitions: defText ? [{ term: defTerm || 'Definition', text: defText }] : [],
-        formulas: fTex ? [{ title: fTitle || 'Formel', tex: fTex, note: '' }] : [],
-        cas: (casCmd || casEx) ? MG.makeCas('TI-Nspire CAS (Benutzer)', casCmd || 'CAS', '', casEx || casCmd, '✓') : undefined,
-        examples: exTask ? [{ title: exTitle || 'Beispielaufgabe', afb: exAfb, task: exTask, steps: exSol ? [{ label: 'Lösung', tex: exSol }] : [] }] : []
-      };
-
-      MG.state.nodes.push(newNode);
-      if (crossTarget && store.getNode(crossTarget)) {
-        MG.state.crossLinks.push({ id: 'cl-' + Date.now(), from: newId, to: crossTarget, label: crossLabel || 'Querverbindung' });
-      }
-
-      store.rebuildIndices();
-      MG.layout.computeLayout(MG.state.nodes);
-      updateProgressUI();
-      store.savePersistedState();
-      document.getElementById('editor-form').reset();
-      document.getElementById('editor-modal').classList.remove('open');
-      navigateToNode(newId, true, true);
-      showToast('Knoten „' + title + '“ hinzugefügt');
-    });
-
-    /* ---------- JSON Export / Import / Reset ---------- */
-    document.getElementById('btn-json-modal').addEventListener('click', function () {
-      document.getElementById('json-status-msg').textContent =
-        MG.state.nodes.length + ' Knoten · ' + MG.state.crossLinks.length + ' Querverbindungen · ' + MG.state.abiTasks.length + ' Abi-Aufgaben';
-      document.getElementById('json-modal').classList.add('open');
-    });
-    document.getElementById('json-close').addEventListener('click', function () {
-      document.getElementById('json-modal').classList.remove('open');
-    });
-    document.getElementById('json-modal').addEventListener('click', function (e) {
-      if (e.target.id === 'json-modal') e.target.classList.remove('open');
-    });
-
-    document.getElementById('json-export').addEventListener('click', function () {
-      const data = {
-        exportedAt: new Date().toISOString(),
-        curriculum: 'Niedersachsen Mathematik eA (LK)',
-        casTool: MG.state.casTool,
-        nodes: MG.state.nodes,
-        crossLinks: MG.state.crossLinks,
-        abiTasks: MG.state.abiTasks,
-        progress: MG.state.progress
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'mathe-lk-niedersachsen-graph.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('JSON heruntergeladen');
-    });
-
-    function applyImportedJson(rawText) {
-      try {
-        const obj = JSON.parse(rawText);
-        if (Array.isArray(obj.nodes) && obj.nodes.length > 0) {
-          MG.state.nodes = obj.nodes.map(n => { delete n.afb; return n; });
-        }
-        if (Array.isArray(obj.crossLinks)) MG.state.crossLinks = obj.crossLinks;
-        if (Array.isArray(obj.abiTasks)) MG.state.abiTasks = obj.abiTasks;
-        if (obj.progress && typeof obj.progress === 'object') MG.state.progress = obj.progress;
-        store.rebuildIndices();
-        MG.layout.computeLayout(MG.state.nodes);
-        updateProgressUI();
-        localStorage.setItem(MG.STORAGE_KEY, JSON.stringify({
-          replaceAll: true,
-          nodes: MG.state.nodes,
-          customCrossLinks: [],
-          customAbiTasks: [],
-          progress: MG.state.progress,
-          casTool: MG.state.casTool
-        }));
-        document.getElementById('json-modal').classList.remove('open');
-        MG.canvas.fitGraph(true);
-        showToast('Graph aus JSON geladen!');
-      } catch (err) {
-        document.getElementById('json-status-msg').textContent = 'Fehler: Ungültiges JSON (' + err.message + ')';
-      }
-    }
-
-    document.getElementById('json-import-file').addEventListener('change', function (e) {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = function () { applyImportedJson(String(r.result)); };
-      r.readAsText(f);
-    });
-
-    document.getElementById('json-import-apply').addEventListener('click', function () {
-      const txt = document.getElementById('json-import-text').value.trim();
-      if (txt) applyImportedJson(txt);
-    });
-
-    document.getElementById('json-reset').addEventListener('click', function () {
-      store.resetToDefaults();
-      MG.layout.computeLayout(MG.state.nodes);
-      updateProgressUI();
-      document.getElementById('json-modal').classList.remove('open');
-      MG.canvas.fitGraph(true);
-      showToast('Auf Niedersachsen-Standard zurückgesetzt');
-    });
-
     /* ---------- Tastaturkuerzel ---------- */
     window.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -428,8 +257,6 @@
         searchInput.select();
       } else if (e.key === 'Escape') {
         MG.modal.closeNodeModal();
-        document.getElementById('editor-modal').classList.remove('open');
-        document.getElementById('json-modal').classList.remove('open');
         searchDropdown.classList.remove('open');
       }
     });
@@ -437,16 +264,6 @@
     window.MatheGraphAPI = {
       getNodes: function () { return MG.state.nodes; },
       getAbiTasks: function () { return MG.state.abiTasks; },
-      registerAbiTasks: function (list) {
-        if (!Array.isArray(list)) return;
-        const ids = new Set(MG.state.abiTasks.map(x => x.id));
-        for (const item of list) {
-          if (item && item.nodeId && !ids.has(item.id)) {
-            MG.state.abiTasks.push(Object.assign({ id: 'abi-' + Math.random().toString(36).slice(2) }, item));
-          }
-        }
-        store.savePersistedState();
-      },
       setCasTool
     };
   }

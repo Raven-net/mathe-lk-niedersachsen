@@ -207,6 +207,19 @@
   color: #fecdd3;
 }
 
+.badge-cas {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #bae6fd;
+}
+
+.badge-be {
+  background: rgba(167, 139, 250, 0.14);
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #ddd6fe;
+  font-family: var(--font-mono);
+}
+
 .modal-title {
   font-size: 21px;
   font-weight: 700;
@@ -705,17 +718,73 @@
   color: var(--text-muted);
 }
 
-/* Aufgaben & AFB-Filter im Aufgaben-Tab */
-.task-afb-bar {
+/* Aufgaben, Prüfungsteil- & AFB-Filter */
+.task-afb-bar,
+.task-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.filter-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 9px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.abi-task-card {
+  border-left: 3px solid rgba(56, 189, 248, 0.45);
+}
+
+.subtask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+.subtask-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.subtask-text {
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.subtask-be {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .example-card {
@@ -786,38 +855,6 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-}
-
-/* Abiturklausuren-Liste */
-.abi-links-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.abi-pdf-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  color: #bae6fd;
-}
-
-.abi-pdf-link.ewh {
-  background: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.34);
-  color: #a7f3d0;
-}
-
-.abi-pdf-link:hover {
-  filter: brightness(1.15);
 }
 
 /* Simulation Container */

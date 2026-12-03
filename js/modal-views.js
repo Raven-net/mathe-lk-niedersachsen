@@ -28,11 +28,11 @@
     head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;';
     const titleSpan = document.createElement('span');
     titleSpan.style.cssText = 'font-size:12px;font-weight:700;color:' + (isGgb ? '#ddd6fe' : '#bae6fd') + ';';
-    titleSpan.textContent = data.label || data.title || (isGgb ? 'GeoGebra CAS (vorbereitet)' : 'TI-Nspire CX II-T CAS · Eingabefenster');
+    titleSpan.textContent = data.label || data.title || (isGgb ? 'GeoGebra CAS · Eingabefenster' : 'TI-Nspire CX II-T CAS · Eingabefenster');
 
     const metaBadge = document.createElement('span');
     metaBadge.style.cssText = 'font-family:var(--font-mono);font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;';
-    metaBadge.textContent = data.menu || 'Lösungsattribut: ' + (casObj.attribute || 'casTool');
+    metaBadge.textContent = data.menu || (isGgb ? 'CAS-Ansicht' : 'Calculator');
     head.appendChild(titleSpan);
     head.appendChild(metaBadge);
     card.appendChild(head);
@@ -42,7 +42,10 @@
 
     const winBar = document.createElement('div');
     winBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748b;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:4px;margin-bottom:2px;';
-    winBar.innerHTML = '<span>' + (isGgb ? 'GeoGebra CAS · Zeile 1' : '1.1 · Calculator · RAD · CAS') + '</span><span>' + escapeHtml(data.command || 'CAS-Eingabe') + '</span>';
+    const ggbHeader = Array.isArray(data.lines) && data.lines.length > 1
+      ? ('GeoGebra CAS · Zeilen 1–' + data.lines.length)
+      : 'GeoGebra CAS · Zeile 1';
+    winBar.innerHTML = '<span>' + (isGgb ? ggbHeader : '1.1 · Calculator · RAD · CAS') + '</span><span>' + escapeHtml(data.command || 'CAS-Eingabe') + '</span>';
     screen.appendChild(winBar);
 
     if (Array.isArray(data.lines) && data.lines.length) {
@@ -75,30 +78,24 @@
 
     card.appendChild(screen);
 
-    const foot = document.createElement('div');
-    foot.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;';
-    const noteEl = document.createElement('span');
-    noteEl.className = 'cas-meta';
-    noteEl.style.marginTop = '0';
-    noteEl.textContent = data.hint || data.note || (data.syntax ? 'Syntax: ' + data.syntax : '');
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'copy-tex-btn';
-    copyBtn.textContent = 'Befehl kopieren';
-    copyBtn.addEventListener('click', function () {
-      const toCopy = Array.isArray(data.lines) ? data.lines.map(l => l.expr).join('\n') : (data.sampleInput || data.command || '');
-      copyText(toCopy, isGgb ? 'GeoGebra-Befehl' : 'TI-Nspire-Eingabe');
-    });
-    foot.appendChild(noteEl);
-    foot.appendChild(copyBtn);
-    card.appendChild(foot);
+    const noteText = data.hint || data.note || (data.syntax ? 'Syntax: ' + data.syntax : '');
+    if (noteText) {
+      const foot = document.createElement('div');
+      foot.style.cssText = 'margin-top:8px;';
+      const noteEl = document.createElement('span');
+      noteEl.className = 'cas-meta';
+      noteEl.style.marginTop = '0';
+      noteEl.textContent = noteText;
+      foot.appendChild(noteEl);
+      card.appendChild(foot);
+    }
     return card;
   }
 
   function appendFormulaCards(body, formulas, titleText) {
     if (!formulas || !formulas.length) return;
     const sec = document.createElement('section');
-    sec.innerHTML = '<div class="section-heading"><span>' + escapeHtml(titleText || 'Zentrale Merkformeln (LaTeX)') + '</span></div>';
+    sec.innerHTML = '<div class="section-heading"><span>' + escapeHtml(titleText || 'Zentrale Merkformeln') + '</span></div>';
     const grid = document.createElement('div');
     grid.className = 'grid-cards formulas-grid';
 
@@ -112,13 +109,7 @@
       const ft = document.createElement('span');
       ft.className = 'formula-title';
       ft.textContent = f.title;
-      const cp = document.createElement('button');
-      cp.type = 'button';
-      cp.className = 'copy-tex-btn';
-      cp.textContent = 'LaTeX kopieren';
-      cp.addEventListener('click', function () { copyText(f.tex, 'LaTeX-Formel'); });
       head.appendChild(ft);
-      head.appendChild(cp);
 
       const block = document.createElement('div');
       block.className = 'latex-block';
@@ -347,7 +338,7 @@
         '<div class="mini-tags">' +
           (hasSim ? '<span class="mini-tag sim">● Simulation</span>' : '') +
           (exCount > 0 ? '<span class="mini-tag tasks">◆ ' + exCount + ' Übung' + (exCount > 1 ? 'en' : '') + '</span>' : '') +
-          (abiCount > 0 ? '<span class="mini-tag abi">' + abiCount + ' Abitur</span>' : '') +
+          (abiCount > 0 ? '<span class="mini-tag abi">' + abiCount + ' Abitur-Training</span>' : '') +
           (t.eaOnly ? '<span class="mini-tag" style="color:#fde68a;">eA</span>' : '') +
           (t.hilfsmittelfrei ? '<span class="mini-tag" style="color:#a7f3d0;">Teil A</span>' : '') +
         '</div>';
@@ -374,7 +365,7 @@
 
     if (tab === 'defs') {
       appendDefinitions(body, node.definitions, 'Definitionen & Zentrale Sätze');
-      appendFormulaCards(body, node.formulas, 'Zentrale Merkformeln (LaTeX)');
+      appendFormulaCards(body, node.formulas, 'Zentrale Merkformeln');
 
       if (node.competencies && node.competencies.length) {
         const sec = document.createElement('section');
@@ -397,44 +388,202 @@
 
     if (tab === 'examples') {
       const allExamples = node.examples || [];
+      const allLinkedAbi = store.getAbiTasksForNode(node.id);
+      const countPartA = allLinkedAbi.filter(t => t.hilfsmittelfrei || t.examPart === 'Teil A').length
+        + allExamples.filter(ex => ex.hilfsmittelfrei).length;
+      const countPartB = allLinkedAbi.filter(t => !t.hilfsmittelfrei && t.examPart !== 'Teil A').length
+        + allExamples.filter(ex => !ex.hilfsmittelfrei).length;
+      const totalAll = allLinkedAbi.length + allExamples.length;
 
-      // Aufgabenbezogener AFB-Filter (AFB I / II / III nur fuer Aufgaben, nicht fuers Thema)
-      if (allExamples.length > 0) {
-        const afbBar = document.createElement('div');
-        afbBar.className = 'task-afb-bar';
-        const counts = { all: allExamples.length, 1: 0, 2: 0, 3: 0 };
-        allExamples.forEach(function (ex) {
-          const lvl = ex.afb || 2;
-          if (counts[lvl] !== undefined) counts[lvl]++;
-        });
-
-        afbBar.innerHTML =
-          '<span style="font-size:12px;font-weight:600;color:var(--text-muted);">Anforderungsbereich (pro Aufgabe):</span>' +
-          '<div class="pill-group">' +
-            '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === 'all' ? ' active' : '') + '" data-task-afb="all">Alle (' + counts.all + ')</button>' +
-            '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '1' ? ' active' : '') + '" data-task-afb="1">AFB I (' + counts[1] + ')</button>' +
-            '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '2' ? ' active' : '') + '" data-task-afb="2">AFB II (' + counts[2] + ')</button>' +
-            '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '3' ? ' active' : '') + '" data-task-afb="3">AFB III (' + counts[3] + ')</button>' +
+      // Einheitliche Filterleiste: Prüfungsteil (Teil A rechnerfrei vs. Teil B CAS) + AFB
+      if (totalAll > 0) {
+        const filterBar = document.createElement('div');
+        filterBar.className = 'task-filter-bar';
+        filterBar.innerHTML =
+          '<div class="filter-row">' +
+            '<span class="filter-label">Prüfungsteil:</span>' +
+            '<div class="pill-group">' +
+              '<button type="button" class="pill-btn' + (MG.state.abiPartFilter === 'all' ? ' active' : '') + '" data-part-filter="all">Alle (' + totalAll + ')</button>' +
+              '<button type="button" class="pill-btn' + (MG.state.abiPartFilter === 'Teil A' ? ' active' : '') + '" data-part-filter="Teil A">Teil A · Rechnerfrei (' + countPartA + ')</button>' +
+              '<button type="button" class="pill-btn' + (MG.state.abiPartFilter === 'Teil B' ? ' active' : '') + '" data-part-filter="Teil B">Teil B · Mit Hilfsmitteln (' + countPartB + ')</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="filter-row">' +
+            '<span class="filter-label">Anforderungsbereich:</span>' +
+            '<div class="pill-group">' +
+              '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === 'all' ? ' active' : '') + '" data-task-afb="all">Alle</button>' +
+              '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '1' ? ' active' : '') + '" data-task-afb="1">AFB I</button>' +
+              '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '2' ? ' active' : '') + '" data-task-afb="2">AFB II</button>' +
+              '<button type="button" class="pill-btn' + (MG.state.taskAfbFilter === '3' ? ' active' : '') + '" data-task-afb="3">AFB III</button>' +
+            '</div>' +
           '</div>';
 
-        afbBar.addEventListener('click', function (e) {
-          const btn = e.target.closest('[data-task-afb]');
-          if (!btn) return;
-          MG.state.taskAfbFilter = btn.getAttribute('data-task-afb');
-          renderModalBody();
+        filterBar.addEventListener('click', function (e) {
+          const partBtn = e.target.closest('[data-part-filter]');
+          if (partBtn) {
+            MG.state.abiPartFilter = partBtn.getAttribute('data-part-filter');
+            renderModalBody();
+            return;
+          }
+          const afbBtn = e.target.closest('[data-task-afb]');
+          if (afbBtn) {
+            MG.state.taskAfbFilter = afbBtn.getAttribute('data-task-afb');
+            renderModalBody();
+          }
         });
-        body.appendChild(afbBar);
+        body.appendChild(filterBar);
       }
 
-      const filteredExamples = allExamples.filter(function (ex) {
-        if (MG.state.taskAfbFilter === 'all') return true;
-        return String(ex.afb || 2) === MG.state.taskAfbFilter;
+      const filteredAbi = allLinkedAbi.filter(function (task) {
+        if (MG.state.abiPartFilter !== 'all') {
+          const isPartA = Boolean(task.hilfsmittelfrei || task.examPart === 'Teil A');
+          if (MG.state.abiPartFilter === 'Teil A' && !isPartA) return false;
+          if (MG.state.abiPartFilter === 'Teil B' && isPartA) return false;
+        }
+        if (MG.state.taskAfbFilter !== 'all') {
+          const target = MG.state.taskAfbFilter;
+          const matchPrimary = String(task.afb || 2) === target;
+          const matchSub = Array.isArray(task.subtasks) && task.subtasks.some(s => String(s.afb) === target);
+          if (!matchPrimary && !matchSub) return false;
+        }
+        return true;
       });
 
+      const filteredExamples = allExamples.filter(function (ex) {
+        if (MG.state.abiPartFilter === 'Teil A' && !ex.hilfsmittelfrei) return false;
+        if (MG.state.abiPartFilter === 'Teil B' && ex.hilfsmittelfrei) return false;
+        if (MG.state.taskAfbFilter !== 'all' && String(ex.afb || 2) !== MG.state.taskAfbFilter) return false;
+        return true;
+      });
+
+      const casName = MG.state.casTool === 'geogebra' ? 'GeoGebra' : 'TI-Nspire';
+
+      // Sektion 1: Eigenständige abiturähnliche Aufgaben (Teil A rechnerfrei / Teil B CAS)
+      if (filteredAbi.length) {
+        const abiHead = document.createElement('div');
+        abiHead.className = 'section-heading';
+        abiHead.innerHTML = '<span>Abiturähnliche Aufgaben (Niedersachsen-Stil)</span><span>' + filteredAbi.length + ' Aufgabe' + (filteredAbi.length > 1 ? 'n' : '') + '</span>';
+        body.appendChild(abiHead);
+
+        for (const task of filteredAbi) {
+          const isHmf = Boolean(task.hilfsmittelfrei || task.examPart === 'Teil A');
+          const card = document.createElement('div');
+          card.className = 'example-card abi-task-card';
+
+          const head = document.createElement('div');
+          head.className = 'example-head';
+          head.innerHTML =
+            '<div class="example-title">' + escapeHtml(task.title) + '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              (isHmf
+                ? '<span class="badge badge-hmf">Teil A · Rechnerfrei</span>'
+                : '<span class="badge badge-cas">Teil B · Mit Hilfsmitteln (CAS)</span>') +
+              (task.be ? '<span class="badge badge-be">' + escapeHtml(String(task.be)) + ' BE</span>' : '') +
+              (task.afbRange ? '<span class="badge badge-afb">' + escapeHtml(task.afbRange) + '</span>' : '') +
+            '</div>';
+          card.appendChild(head);
+
+          if (task.intro) {
+            const introEl = document.createElement('div');
+            introEl.className = 'example-task';
+            renderTextWithInlineMath(introEl, task.intro);
+            card.appendChild(introEl);
+          }
+
+          if (task.introTex) {
+            const iTex = document.createElement('div');
+            iTex.className = 'latex-block';
+            renderLatex(iTex, task.introTex, true);
+            card.appendChild(iTex);
+          }
+
+          if (Array.isArray(task.subtasks) && task.subtasks.length) {
+            const subList = document.createElement('div');
+            subList.className = 'subtask-list';
+            for (const st of task.subtasks) {
+              const row = document.createElement('div');
+              row.className = 'subtask-item';
+              const lbl = document.createElement('span');
+              lbl.className = 'subtask-label';
+              lbl.textContent = st.label || '';
+              const txt = document.createElement('div');
+              txt.className = 'subtask-text';
+              renderTextWithInlineMath(txt, st.text || '');
+              row.appendChild(lbl);
+              row.appendChild(txt);
+              if (st.be) {
+                const beSpan = document.createElement('span');
+                beSpan.className = 'subtask-be';
+                beSpan.textContent = '[' + st.be + ' BE]';
+                row.appendChild(beSpan);
+              }
+              subList.appendChild(row);
+            }
+            card.appendChild(subList);
+          }
+
+          const solToggle = document.createElement('button');
+          solToggle.type = 'button';
+          solToggle.className = 'solution-toggle';
+          const closedLabel = (!isHmf && task.casSolution)
+            ? ('Erwartungshorizont & ' + casName + '-Lösung anzeigen')
+            : 'Erwartungshorizont / Musterlösung anzeigen';
+          solToggle.textContent = closedLabel;
+
+          const solPanel = document.createElement('div');
+          solPanel.className = 'solution-panel';
+
+          for (const step of (task.solutionSteps || [])) {
+            const sr = document.createElement('div');
+            sr.className = 'step-row';
+            const sl = document.createElement('div');
+            sl.className = 'step-label';
+            sl.textContent = step.label;
+            const stex = document.createElement('div');
+            stex.className = 'latex-block';
+            renderLatex(stex, step.tex, true);
+            sr.appendChild(sl);
+            sr.appendChild(stex);
+            solPanel.appendChild(sr);
+          }
+
+          if (!isHmf && task.casSolution) {
+            const casWin = renderCalculatorWindow(task.casSolution, MG.state.casTool);
+            if (casWin) solPanel.appendChild(casWin);
+          }
+
+          if (task.answerTex) {
+            const ans = document.createElement('div');
+            ans.className = 'latex-block';
+            ans.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+            renderLatex(ans, String.raw`\text{Ergebnis: }\quad ` + task.answerTex, true);
+            solPanel.appendChild(ans);
+          }
+
+          solToggle.addEventListener('click', function () {
+            const open = solPanel.classList.toggle('open');
+            solToggle.textContent = open ? 'Erwartungshorizont verbergen' : closedLabel;
+            if (open && MG.latex.refreshOverflowHints) MG.latex.refreshOverflowHints(solPanel);
+          });
+
+          card.appendChild(solToggle);
+          card.appendChild(solPanel);
+          body.appendChild(card);
+        }
+      }
+
+      // Sektion 2: Kompakte Übungsaufgaben direkt zum Thema
       if (filteredExamples.length) {
+        const exHead = document.createElement('div');
+        exHead.className = 'section-heading';
+        exHead.style.marginTop = filteredAbi.length ? '8px' : '0';
+        exHead.innerHTML = '<span>Kompakte Übungsaufgaben zum Thema</span><span>' + filteredExamples.length + ' Übung' + (filteredExamples.length > 1 ? 'en' : '') + '</span>';
+        body.appendChild(exHead);
+
         for (const ex of filteredExamples) {
           const afbNum = Number(ex.afb) || 2;
           const afbLabel = afbNum === 1 ? 'AFB I' : (afbNum === 3 ? 'AFB III' : 'AFB II');
+          const isHmf = Boolean(ex.hilfsmittelfrei);
           const card = document.createElement('div');
           card.className = 'example-card';
 
@@ -443,10 +592,10 @@
           head.innerHTML =
             '<div class="example-title">' + escapeHtml(ex.title) + '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              (isHmf
+                ? '<span class="badge badge-hmf">Teil A · Rechnerfrei</span>'
+                : '<span class="badge badge-cas">Teil B · Mit Hilfsmitteln (CAS)</span>') +
               '<span class="badge badge-afb-' + afbNum + '">' + afbLabel + '</span>' +
-              (ex.hilfsmittelfrei
-                ? '<span class="badge badge-hmf">Hilfsmittelfrei</span>'
-                : '<span class="badge" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);color:#bae6fd;">CAS / Hilfsmittel</span>') +
             '</div>';
           card.appendChild(head);
 
@@ -465,8 +614,9 @@
           const solToggle = document.createElement('button');
           solToggle.type = 'button';
           solToggle.className = 'solution-toggle';
-          const casName = MG.state.casTool === 'geogebra' ? 'GeoGebra' : 'TI-Nspire';
-          const closedLabel = ex.casSolution ? ('Musterlösung & ' + casName + '-Eingabefenster anzeigen') : 'Musterlösung anzeigen';
+          const closedLabel = (!isHmf && ex.casSolution)
+            ? ('Musterlösung & ' + casName + '-Eingabefenster anzeigen')
+            : 'Musterlösung anzeigen';
           solToggle.textContent = closedLabel;
 
           const solPanel = document.createElement('div');
@@ -486,7 +636,7 @@
             solPanel.appendChild(sr);
           }
 
-          if (ex.casSolution) {
+          if (!isHmf && ex.casSolution) {
             const casWin = renderCalculatorWindow(ex.casSolution, MG.state.casTool);
             if (casWin) solPanel.appendChild(casWin);
           }
@@ -509,130 +659,26 @@
           card.appendChild(solPanel);
           body.appendChild(card);
         }
-      } else if (allExamples.length > 0) {
-        const emptyFilter = document.createElement('div');
-        emptyFilter.className = 'def-card';
-        emptyFilter.innerHTML = '<div class="def-term">Keine Aufgabe für diesen AFB-Filter</div><div class="def-text">Wähle oben „Alle“, um alle vorhandenen Beispielaufgaben dieses Themas anzuzeigen.</div>';
-        body.appendChild(emptyFilter);
-      } else {
-        const empty = document.createElement('div');
-        empty.className = 'def-card';
-        empty.innerHTML = '<div class="def-term">Noch keine eigene Übungsaufgabe hinterlegt</div><div class="def-text">Unten findest du passende echte Abiturklausuren aus Niedersachsen oder kannst direkt weitere Aufgaben ergänzen.</div>';
-        body.appendChild(empty);
       }
 
-      // Optional eingeklappte CAS-Befehlsreferenz (nur auf Abruf im Aufgabenkontext)
-      if (node.cas) {
+      if (filteredAbi.length === 0 && filteredExamples.length === 0) {
+        const emptyFilter = document.createElement('div');
+        emptyFilter.className = 'def-card';
+        emptyFilter.innerHTML = '<div class="def-term">Keine Aufgaben für diese Filterauswahl</div><div class="def-text">Wähle oben „Alle“, um wieder alle Teil-A- und Teil-B-Aufgaben dieses Themas anzuzeigen.</div>';
+        body.appendChild(emptyFilter);
+      }
+
+      // Optionale CAS-Befehlsreferenz (nur im Hilfsmittel-Kontext Teil B oder Alle)
+      if (node.cas && MG.state.abiPartFilter !== 'Teil A') {
         const acc = document.createElement('details');
         acc.className = 'cas-accordion';
         const sum = document.createElement('summary');
-        sum.textContent = (MG.state.casTool === 'geogebra' ? 'GeoGebra CAS' : 'TI-Nspire CAS') + '-Befehlsreferenz für Aufgaben dieses Themas';
+        sum.textContent = (MG.state.casTool === 'geogebra' ? 'GeoGebra CAS' : 'TI-Nspire CAS') + '-Befehlsreferenz für Teil B (mit Hilfsmitteln)';
         acc.appendChild(sum);
         const win = renderCalculatorWindow(node.cas, MG.state.casTool);
         if (win) acc.appendChild(win);
         body.appendChild(acc);
       }
-
-      // Reale Niedersachsen-Abituraufgaben (2014–2025) aus Abiturklausuren/
-      const abiSec = document.createElement('section');
-      const allLinkedAbi = store.getAbiTasksForNode(node.id);
-      const headAbi = document.createElement('div');
-      headAbi.className = 'section-heading';
-      headAbi.innerHTML = '<span>Niedersachsen Abiturklausuren (' + allLinkedAbi.length + ' verknüpft)</span>';
-
-      const partGroup = document.createElement('div');
-      partGroup.className = 'pill-group';
-      [
-        { k: 'all', label: 'Alle' },
-        { k: 'Teil A', label: 'Teil A (hilfsmittelfrei)' },
-        { k: 'Teil B', label: 'Teil B (CAS)' }
-      ].forEach(function (opt) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pill-btn' + (MG.state.abiPartFilter === opt.k ? ' active' : '');
-        b.textContent = opt.label;
-        b.addEventListener('click', function () {
-          MG.state.abiPartFilter = opt.k;
-          renderModalBody();
-        });
-        partGroup.appendChild(b);
-      });
-      headAbi.appendChild(partGroup);
-      abiSec.appendChild(headAbi);
-
-      const filteredAbi = allLinkedAbi.filter(function (t) {
-        if (MG.state.abiPartFilter === 'all') return true;
-        return (t.examPart || '').includes(MG.state.abiPartFilter);
-      });
-
-      if (filteredAbi.length) {
-        const listWrap = document.createElement('div');
-        listWrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding-right:4px;';
-        for (const abi of filteredAbi) {
-          const ac = document.createElement('div');
-          ac.className = 'def-card';
-          const hasUrl = abi.url && abi.url.trim().length > 0;
-          const hasEwh = abi.ewhUrl && abi.ewhUrl.trim().length > 0;
-          ac.innerHTML =
-            '<div class="example-head" style="margin-bottom:5px;">' +
-              '<div class="def-term" style="margin:0;">' + escapeHtml(abi.title) + '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                '<span class="badge badge-ea">' + escapeHtml(abi.examPart || 'Abitur') + '</span>' +
-                (abi.afbRange ? '<span class="badge badge-afb">' + escapeHtml(abi.afbRange) + '</span>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div class="def-text">' + escapeHtml(abi.focus || '') + '</div>' +
-            ((hasUrl || hasEwh)
-              ? '<div class="abi-links-row">' +
-                  (hasUrl ? '<a class="abi-pdf-link" href="' + escapeHtml(encodeURI(abi.url)) + '" target="_blank" rel="noopener">↗ Aufgaben-PDF öffnen</a>' : '') +
-                  (hasEwh ? '<a class="abi-pdf-link ewh" href="' + escapeHtml(encodeURI(abi.ewhUrl)) + '" target="_blank" rel="noopener">✓ Erwartungshorizont (EWH)</a>' : '') +
-                '</div>'
-              : '');
-          listWrap.appendChild(ac);
-        }
-        abiSec.appendChild(listWrap);
-      } else {
-        const noAbi = document.createElement('div');
-        noAbi.className = 'def-card';
-        noAbi.innerHTML = '<div class="def-text">Für diese Auswahl liegen noch keine verknüpften Klausuren vor.</div>';
-        abiSec.appendChild(noAbi);
-      }
-
-      // Schnell-Formular für eigene weitere Verknüpfungen
-      const linkCard = document.createElement('div');
-      linkCard.className = 'def-card';
-      linkCard.style.borderStyle = 'dashed';
-      linkCard.style.marginTop = '10px';
-      linkCard.innerHTML =
-        '<div class="def-term">+ Weitere Klausur oder PDF direkt verknüpfen</div>' +
-        '<div class="form-grid" style="margin-top:8px;">' +
-          '<div class="field"><label>Jahrgang &amp; Teil</label><input type="text" id="abi-q-year" placeholder="z. B. 2025 · Teil B (CAS)"></div>' +
-          '<div class="field"><label>Aufgabentitel</label><input type="text" id="abi-q-title" placeholder="z. B. Aufgabe 1A · Deichprofil"></div>' +
-          '<div class="field"><label>Dateipfad oder Link (PDF)</label><input type="text" id="abi-q-url" placeholder="z. B. Abiturklausuren/eA/2025/2025_Mathe_eA_CAS.pdf"></div>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:flex-end;margin-top:10px;"><button type="button" id="abi-q-save" class="icon-btn active">Verknüpfung speichern</button></div>';
-      abiSec.appendChild(linkCard);
-      body.appendChild(abiSec);
-
-      linkCard.querySelector('#abi-q-save').addEventListener('click', function () {
-        const yr = linkCard.querySelector('#abi-q-year').value.trim() || 'Abitur';
-        const tt = linkCard.querySelector('#abi-q-title').value.trim();
-        const url = linkCard.querySelector('#abi-q-url').value.trim();
-        if (!tt) { showToast('Bitte einen Aufgabentitel eingeben.'); return; }
-        MG.state.abiTasks.push({
-          id: 'abi-' + Date.now(),
-          nodeId: node.id,
-          nodeIds: [node.id],
-          year: yr,
-          examPart: yr.includes('Teil A') ? 'Teil A (hilfsmittelfrei)' : 'Teil B (CAS)',
-          title: tt,
-          focus: 'Verknüpfte Klausuraufgabe für ' + node.title,
-          url: url
-        });
-        store.savePersistedState();
-        openNodeModal(node.id);
-        showToast('Abituraufgabe verknüpft!');
-      });
       return;
     }
 
@@ -744,9 +790,11 @@
         btn.classList.toggle('active', btn.getAttribute('data-tab') === MG.state.activeTab);
       });
 
-      // CAS-Switch nur im Aufgaben-Tab anzeigen!
+      // CAS-Switch nur im Aufgaben-Tab anzeigen, wenn nicht ausschließlich Teil A gewählt ist
       const casSwitch = document.getElementById('modal-cas-switch');
-      if (casSwitch) casSwitch.style.display = MG.state.activeTab === 'examples' ? 'flex' : 'none';
+      if (casSwitch) {
+        casSwitch.style.display = (MG.state.activeTab === 'examples' && MG.state.abiPartFilter !== 'Teil A') ? 'flex' : 'none';
+      }
       document.querySelectorAll('#modal-cas-switch .cas-switch-btn').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-cas') === MG.state.casTool);
       });
@@ -766,7 +814,7 @@
 
     const casSwitch = document.getElementById('modal-cas-switch');
     if (casSwitch) {
-      casSwitch.style.display = (node.level >= 3 && MG.state.activeTab === 'examples') ? 'flex' : 'none';
+      casSwitch.style.display = (node.level >= 3 && MG.state.activeTab === 'examples' && MG.state.abiPartFilter !== 'Teil A') ? 'flex' : 'none';
     }
 
     if (node.level === 0) renderRootDashboard(node, body);

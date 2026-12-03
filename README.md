@@ -8,9 +8,11 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 - **Kontextabhängige dynamische Masken**:
   - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt je Sachgebiet.
   - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Strukturierte Kapitel- und Themen-Kataloge mit Status-, Simulations- und Aufgaben-Markern.
-  - **Ebene 3 (Einzelthemen)**: Dynamische Tabs (*Überblick & Formeln*, *Aufgaben & CAS*, sowie *Interaktive Simulation*, sofern für das Thema vorhanden).
-- **Flexible Anforderungsbereiche (AFB I–III)**: AFB-Niveaus sind direkt den einzelnen Übungsaufgaben zugeordnet (nicht starr ganzen Kapiteln) und im Aufgaben-Tab filterbar.
-- **Sauberes LaTeX & TI-Nspire CAS / GeoGebra**: Formeln über KaTeX (mit Offline-Fallback) mehrzeilig und ohne störende Scrollbalken dargestellt; Aufgabenlösungen zeigen ein visuelles **TI-Nspire CX II-T CAS Eingabefenster** (auf vorbereitetes **GeoGebra CAS** umschaltbar).
+  - **Ebene 3 (Einzelthemen)**: Dynamische Tabs (*Überblick & Formeln*, *Aufgaben*, sowie *Interaktive Simulation*, sofern für das Thema vorhanden).
+- **Abiturähnliche Aufgaben (Teil A & Teil B) & Übungsaufgaben**:
+  - **36 eigenständige, am Niedersachsen-Abitur orientierte Aufgaben** (18 × **Teil A · Rechnerfrei** ohne CAS-Hilfsmittel und 18 × **Teil B · Mit Hilfsmitteln** inklusive strukturiertem Erwartungshorizont sowie **TI-Nspire CX II-T CAS** / **GeoGebra CAS**-Eingabefenstern) plus kompakte Übungsaufgaben pro Thema.
+  - Filterbar nach Prüfungsteil (*Alle*, *Teil A · Rechnerfrei*, *Teil B · Mit Hilfsmitteln*) sowie nach Anforderungsbereichen (*AFB I*, *AFB II*, *AFB III*).
+- **Saubere Formeldarstellung**: Formeln über KaTeX (mit Offline-Fallback) mehrzeilig und ohne störende Scrollbalken dargestellt; mehrschrittige CAS-Lösungen stehen übersichtlich Zeile für Zeile.
 - **9 Interaktive JavaScript-/Canvas-Simulationen**:
   1. Funktionsklassen, Transformationen & Umkehrfunktion (`functions`)
   2. Hauptsatz (HDI) & Integralfunktion (`hdi`)
@@ -22,7 +24,6 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
   8. Binomialverteilung & Moivre-Laplace (`binomial`)
   9. Gauß’sche Normalverteilung & $\sigma$-Regeln (`normal`)
 - **iPad- & Multi-Touch-Optimierung**: Echtes 2-Finger-Pinch-Zoom & Pan direkt im Graphen ohne Browser-Seitenzoom sowie per Finger drehbare 3D-Simulationen.
-- **Erweiterbar**: Integrierter `+ Knoten`-Editor (`localStorage`), Lernfortschrittsbalken sowie JSON-Export/-Import.
 
 ## Projektstruktur
 
@@ -37,7 +38,7 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 │   ├── analysis.js              # Root + Analysis-Knoten
 │   ├── geometrie.js             # Geometrie & Lineare Algebra
 │   ├── stochastik.js            # Stochastik
-│   └── abitur-index.js          # Schnittstelle für Abituraufgaben-Verknüpfungen
+│   └── abitur-tasks.js          # 36 eigenständige abiturähnliche Aufgaben (Teil A / B)
 ├── js/
 │   ├── latex.js                 # KaTeX-Renderer + Offline-Fallback
 │   ├── state.js                 # Zustand, Filter & localStorage-Persistenz
@@ -45,7 +46,7 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 │   ├── graph-canvas.js          # HiDPI Canvas-Engine & Arc-Kameraflug
 │   ├── gestures.js              # iPad Multi-Touch 2-Finger-Pinch & Pan
 │   ├── modal-views.js           # 4 kontextabhängige Modal-Ansichten
-│   └── app.js                   # HUD, Suche (Strg+K), Editor & JSON-Manager
+│   └── app.js                   # HUD, Suche & Interaktion
 └── simulations/
     ├── sim-helpers.js           # HiDPI & mathematische Hilfsfunktionen
     ├── sim-analysis.js          # functions, hdi, rotation, tangent, growth
@@ -59,7 +60,3 @@ Das Projekt benötigt keinen Build-Schritt:
 1. Auf GitHub unter **Settings → Pages** als Quelle **Deploy from a branch** wählen.
 2. Branch **`main`** und Ordner **`/ (root)`** auswählen und speichern.
 3. Nach wenigen Sekunden ist die Seite über die GitHub-Pages-URL für alle Schülerinnen und Schüler (auch direkt auf dem iPad) erreichbar.
-
-## Hinweis zu `Abiturklausuren/`
-
-Aus Urheberrechtsgründen ist der Ordner `Abiturklausuren/` (offizielle Prüfungsaufgaben und Erwartungshorizonte) über `.gitignore` vom öffentlichen Repository ausgeschlossen. Lokal oder auf einem geschützten Schulserver können die PDFs im Verzeichnis `Abiturklausuren/` abgelegt werden, um die verknüpften PDF-Links in `data/abitur-index.js` direkt zu öffnen.

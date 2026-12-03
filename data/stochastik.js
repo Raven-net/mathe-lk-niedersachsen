@@ -183,13 +183,13 @@
           "note": "Brüche bleiben im Exact-Modus exakt."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "1 - p_gegen^n",
           "syntax": "Exakt rechnen oder CTRL+ENTER für Dezimalwert",
           "sampleInput": "1 - (5/6)^4",
           "sampleOutput": "671/1296",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -233,13 +233,13 @@
           "note": "Reihenfolge wichtig? → nPr(n,k); egal? → nCr(n,k)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "nCr(n, k)",
           "syntax": "Binomialkoeffizient im TI-Nspire",
           "sampleInput": "nCr(10,3)*nCr(5,2)/nCr(15,5)",
           "sampleOutput": "400/1001",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -283,13 +283,13 @@
           "note": "Vorab sauber definieren, welches Merkmal die Bedingung ist."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "P_AB / P_A",
           "syntax": "Vierfeldertafel als 2×2-Prozentrechnung lösen",
           "sampleInput": "0.036 / 0.05",
           "sampleOutput": "0.72",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -316,10 +316,18 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "pI:=0.02 | pIT:=pI*0.95 | pnIT:=(1-pI)*0.05",
+                  "expr": "pI:=0.02",
+                  "res": "0.02"
+                },
+                {
+                  "expr": "pIT:=pI*0.95",
+                  "res": "0.019"
+                },
+                {
+                  "expr": "pnIT:=(1-pI)*0.05",
                   "res": "0.049"
                 },
                 {
@@ -334,7 +342,7 @@
               "hint": "Bei geringer Grundhäufigkeit (2%) sind trotz 95%-Test nur ca. 28% der positiv Getesteten wirklich infiziert!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "0.02*0.95 / (0.02*0.95 + 0.98*0.05)",
@@ -387,13 +395,13 @@
           "note": "In der Praxis am sichersten zuerst die Vierfeldertafel füllen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "(pA*pAB)/(pA*pAB + (1-pA)*pnAB)",
           "syntax": "Übersichtlich über benannte Variablen berechnen",
           "sampleInput": "(0.02*0.95)/(0.02*0.95+0.98*0.05)",
           "sampleOutput": "19/68",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -437,13 +445,13 @@
           "note": "Bei Rundungswerten aus empirischen Daten Toleranz im Kontext beachten."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "pAB = pA * pB",
           "syntax": "Linke und rechte Seite getrennt vergleichen",
           "sampleInput": "0.12 = 0.3 * 0.4",
           "sampleOutput": "true",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -482,18 +490,42 @@
           "menu": "Menu → 6: Statistik → 1: Ein-Variablen-Statistik",
           "command": "sum(xi * pi)",
           "syntax": "Listen X und P über Listen-Operationen multiplizieren",
-          "sampleInput": "x:={-2, 1, 5} | p:={0.5, 0.3, 0.2} | sum(x*p)",
-          "sampleOutput": "0.3",
-          "note": "Elementweise Listenmultiplikation funktioniert direkt!"
+          "note": "Elementweise Listenmultiplikation funktioniert direkt!",
+          "lines": [
+            {
+              "expr": "x:={-2, 1, 5}",
+              "res": "Fertig"
+            },
+            {
+              "expr": "p:={0.5, 0.3, 0.2}",
+              "res": "Fertig"
+            },
+            {
+              "expr": "sum(x*p)",
+              "res": "0.3"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "sum(xi * pi)",
           "syntax": "Listen X und P über Listen-Operationen multiplizieren",
-          "sampleInput": "x:={-2, 1, 5} | p:={0.5, 0.3, 0.2} | sum(x*p)",
-          "sampleOutput": "0.3",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "x:={-2, 1, 5}",
+              "res": "Fertig"
+            },
+            {
+              "expr": "p:={0.5, 0.3, 0.2}",
+              "res": "Fertig"
+            },
+            {
+              "expr": "sum(x*p)",
+              "res": "0.3"
+            }
+          ]
         }
       },
       "examples": []
@@ -538,13 +570,13 @@
           "note": "Achtung bei \"< 10\": obere Grenze ist 9!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "binomPdf(n,p,k) / binomCdf(n,p,u,o)",
           "syntax": "Untere und obere Grenze inklusiv!",
           "sampleInput": "binomCdf(40, 0.25, 12, 40)",
           "sampleOutput": "0.2849",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -589,7 +621,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "binomPdf(50, 0.15, 8)",
@@ -603,7 +635,7 @@
               "hint": "Beim TI-Nspire kannst du bei binomCdf direkt die Grenzen 10 bis 50 eingeben."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "Binomial(50, 0.15, 8, false)",
@@ -652,7 +684,7 @@
               "hint": "Weil die Stichprobe 25% der Grundmenge ausmacht (Faustregel > 5%), weicht die Binomial-Näherung um knapp 7%-Punkte ab."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Eingabefenster (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "nCr(3,1)*nCr(17,4)/nCr(20,5)",
@@ -710,13 +742,13 @@
           "note": "Immer auf die nächste ganze Zahl AUF- bzw. korrekt runden!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "nSolve(1-(1-p)^n = 0.99, n)",
           "syntax": "Für allgemeine k≥2: Funktion f(n):=binomCdf(n,p,k,n) tabellieren",
           "sampleInput": "solve(1-0.8^n>=0.99, n)",
           "sampleOutput": "n >= 20.6377  ⇒  n ≥ 21",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -761,13 +793,13 @@
           "note": "Verknüpfung zu Analysis: Erwartungswert ist ∫ x·f(x) dx."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "integral(f(x), x, a, b)",
           "syntax": "Bei abschnittsweisen Dichten über Intervallgrenzen integrieren",
           "sampleInput": "integral(0.5*x, x, 1, 2)",
           "sampleOutput": "0.75",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -812,13 +844,13 @@
           "note": "Um σ so zu bestimmen, dass P(X<a)=p: nSolve(normCdf(-9E99, a, mu, s)=p, s)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "normCdf(a, b, mu, sigma) / invNorm(p, mu, sigma)",
           "syntax": "Gesuchte Größe kann auch μ oder σ sein (über nSolve)!",
           "sampleInput": "normCdf(490, 515, 500, 10)",
           "sampleOutput": "0.7745",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -863,7 +895,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "normCdf(-9E99, 1000, 1005, 8)",
@@ -877,7 +909,7 @@
               "hint": "Wichtig: invNorm(flaeche, μ, σ) erwartet stets die Fläche LINKS vom gesuchten Wert!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "Normal(1005, 8, 1000)",
@@ -926,7 +958,7 @@
               "hint": "Beide Wege (nSolve direkt auf normCdf oder z-Standardisierung) führen exakt zum gleichen Ergebnis!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Eingabefenster (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "(490 - 500) / InversNormal(0, 1, 0.02)",
@@ -980,13 +1012,13 @@
           "note": "Exakt wäre binomCdf(100,0.5,45,55) = 0.7287 — praktisch identisch!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "normCdf(a-0.5, b+0.5, n*p, sqrt(n*p*(1-p)))",
           "syntax": "Vergleich mit exaktem binomCdf",
           "sampleInput": "normCdf(45-0.5, 55+0.5, 50, sqrt(25))",
           "sampleOutput": "0.7287",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1031,13 +1063,13 @@
           "note": "Merke für 90%: ±1.64σ; für 95%: ±1.96σ; für 99%: ±2.58σ."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "normCdf(mu-k*sigma, mu+k*sigma, mu, sigma)",
           "syntax": "Über Standardnormalverteilung (0,1)",
           "sampleInput": "normCdf(-2, 2, 0, 1)",
           "sampleOutput": "0.9545",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1082,13 +1114,13 @@
           "note": "Bei k=39 ist P ≤ 0.05 (0.0439), bei k=40 wäre 0.0623 > 0.05 → Verwerfungsbereich [0; 39]."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "f(k):=binomCdf(n, p0, 0, k)  (linksseitig)",
           "syntax": "Im Calculator Werte testen oder im Tabellenfenster suchen",
           "sampleInput": "binomCdf(200, 0.25, 0, 39)",
           "sampleOutput": "0.0439",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -1115,7 +1147,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "binomCdf(100, 0.3, 0, 21)",
@@ -1129,7 +1161,7 @@
               "hint": "Da 0,0506 knapp über 0,05 liegt, gehört 22 bereits zum Annahmebereich!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "Binomial(100, 0.3, 21, true)",
@@ -1187,13 +1219,13 @@
           "note": "Bei symmetrischem p0=0.5 gilt k2 = n - k1 (hier 115)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "binomCdf(n, p0, 0, k1) <= alpha/2",
           "syntax": "Startschätzung: round(n*p0 - 1.96*sqrt(n*p0*(1-p0)))",
           "sampleInput": "binomCdf(200, 0.5, 0, 85)",
           "sampleOutput": "0.0200",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1237,13 +1269,13 @@
           "note": "Bei p1=0.20 und Annahmebereich [22;100] beträgt der β-Fehler 34,6%."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "binomCdf(n, p1, a_links, a_rechts)",
           "syntax": "Annahmebereich A mit der neuen Wahrscheinlichkeit p1 auswerten",
           "sampleInput": "binomCdf(100, 0.2, 22, 100)",
           "sampleOutput": "0.3460",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1288,18 +1320,42 @@
           "menu": "Menu → 7: Statistik → 7: Konfidenzintervalle → 5: 1-Anteil-z-Intervall",
           "command": "propZInt x, n, CLevel",
           "syntax": "Sowohl Näherung (propZInt) als auch exaktes solve() möglich!",
-          "sampleInput": "h:=0.62 | n:=400 | solve((p-h)^2 = 1.96^2*p*(1-p)/n, p)",
-          "sampleOutput": "p=0.5716 or p=0.6661",
-          "note": "solve((p-h)^2 = z^2*p*(1-p)/n, p) liefert die exakten quadratischen Grenzen!"
+          "note": "solve((p-h)^2 = z^2*p*(1-p)/n, p) liefert die exakten quadratischen Grenzen!",
+          "lines": [
+            {
+              "expr": "h:=0.62",
+              "res": "Fertig"
+            },
+            {
+              "expr": "n:=400",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve((p-h)^2 = 1.96^2*p*(1-p)/n, p)",
+              "res": "p=0.5716 or p=0.6661"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "propZInt x, n, CLevel",
           "syntax": "Sowohl Näherung (propZInt) als auch exaktes solve() möglich!",
-          "sampleInput": "h:=0.62 | n:=400 | solve((p-h)^2 = 1.96^2*p*(1-p)/n, p)",
-          "sampleOutput": "p=0.5716 or p=0.6661",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "h:=0.62",
+              "res": "Fertig"
+            },
+            {
+              "expr": "n:=400",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve((p-h)^2 = 1.96^2*p*(1-p)/n, p)",
+              "res": "p=0.5716 or p=0.6661"
+            }
+          ]
         }
       },
       "examples": [
@@ -1326,10 +1382,18 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "h:=0.34 | n:=1000 | e:=1.96*sqrt(h*(1-h)/n)",
+                  "expr": "h:=0.34",
+                  "res": "0.34"
+                },
+                {
+                  "expr": "n:=1000",
+                  "res": "1000"
+                },
+                {
+                  "expr": "e:=1.96*sqrt(h*(1-h)/n)",
                   "res": "0.029359"
                 },
                 {
@@ -1344,10 +1408,18 @@
               "hint": "Alternativ exakte quadratische Gleichung: solve((p-0.34)^2 = 1.96^2*p*(1-p)/1000, p) → {0.3113; 0.3699}."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "h := 0.34; n := 1000; e := 1.96*sqrt(h*(1-h)/n)",
+                  "expr": "h := 0.34",
+                  "res": "0.34"
+                },
+                {
+                  "expr": "n := 1000",
+                  "res": "1000"
+                },
+                {
+                  "expr": "e := 1.96*sqrt(h*(1-h)/n)",
                   "res": "0.0294"
                 },
                 {

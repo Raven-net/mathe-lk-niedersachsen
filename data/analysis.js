@@ -221,13 +221,13 @@
           "note": "factor() zerlegt sofort in Linearfaktoren."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "polyRoots / factor / expand",
           "syntax": "Nullstellen und Faktorisierung von Polynomen",
           "sampleInput": "factor(x^3-4*x)",
           "sampleOutput": "x*(x-2)*(x+2)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -277,13 +277,13 @@
           "note": "WICHTIG: Immer die dedizierte e^x-Taste nutzen, niemals Buchstabe e!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(expr = 0, x)",
           "syntax": "Exakte Lösungen mit ln()",
           "sampleInput": "solve(2*exp(0.5*x)-6=0, x)",
           "sampleOutput": "x=2*ln(3)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -333,13 +333,13 @@
           "note": "Bei Gleichungen mit ln() immer auf x>0 prüfen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(..., x) / d/dx(ln(x))",
           "syntax": "Definitionsbereich wird vom CAS ggf. per Zusatzbedingung eingeschränkt",
           "sampleInput": "d/dx(ln(x^2+1), x)",
           "sampleOutput": "2*x/(x^2+1)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -389,13 +389,13 @@
           "note": "Immer im Dokumentstatus oben rechts \"RAD\" prüfen!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(sin(x)=0.5, x) | 0<=x<=2*pi",
           "syntax": "Intervallbeschränkung mit \"|\" verhindert n1-Ausdrücke",
           "sampleInput": "solve(2*sin(pi/6*t)=1, t) | 0<=t<=12",
           "sampleOutput": "t=1 or t=5",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -445,13 +445,13 @@
           "note": "Bei Parabeln Scheitelpunkt als Intervallgrenze mit \"|\" mitgeben."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(y = f(x), x)",
           "syntax": "Nach x auflösen und Intervall angeben",
           "sampleInput": "solve(y = (x-2)^2 + 1, x) | x>=2",
           "sampleOutput": "x = sqrt(y-1)+2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -495,13 +495,13 @@
           "note": "Einseitige Grenzwerte mit limit(f(x),x,0,1) für x→0+."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "limit(f(x), x, ∞)",
           "syntax": "Unendlich über Symbolpalette (CTRL+Katalog)",
           "sampleInput": "limit(x^2*exp(-x), x, ∞)",
           "sampleOutput": "0",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -550,18 +550,34 @@
           "menu": "Menu → 4: Analysis → 9: Tangente",
           "command": "tangentLine(f(x), x, x0)",
           "syntax": "Direkte Tangentengleichung an der Stelle x0",
-          "sampleInput": "f(x):=0.25*x^3-1.5*x | tangentLine(f(x),x,2)",
-          "sampleOutput": "1.5*x - 4",
-          "note": "Alternativ manuell: f'(2)*(x-2)+f(2)."
+          "note": "Alternativ manuell: f'(2)*(x-2)+f(2).",
+          "lines": [
+            {
+              "expr": "f(x):=0.25*x^3-1.5*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "tangentLine(f(x), x, 2)",
+              "res": "1.5*x - 4"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "tangentLine(f(x), x, x0)",
           "syntax": "Direkte Tangentengleichung an der Stelle x0",
-          "sampleInput": "f(x):=0.25*x^3-1.5*x | tangentLine(f(x),x,2)",
-          "sampleOutput": "1.5*x - 4",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x):=0.25*x^3-1.5*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "tangentLine(f(x), x, 2)",
+              "res": "1.5*x - 4"
+            }
+          ]
         }
       },
       "examples": [
@@ -588,7 +604,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x):=0.25*x^3-1.5*x",
@@ -606,7 +622,7 @@
               "hint": "tangentLine liefert direkt den Funktionsterm der Tangente."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := 0.25*x^3 - 1.5*x",
@@ -677,13 +693,13 @@
           "note": "Mit factor() fasst der TI-Nspire den Term genau wie per Hand zusammen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "d/dx(u*v) / factor(...)",
           "syntax": "Ableiten und anschließend sauber ausklammern",
           "sampleInput": "factor(d/dx((2*x+1)*exp(-0.5*x), x))",
           "sampleOutput": "-(2x-3)*e^(-0.5x)/2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -710,7 +726,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x):=(4*x-2)*exp(-0.5*x)",
@@ -724,7 +740,7 @@
               "hint": "In Teil A per Hand vorrechnen; in Teil B mit factor() kontrollieren."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := (4x-2)*e^(-0.5x)",
@@ -782,18 +798,34 @@
           "menu": "Menu → 3: Algebra → 1: Löse",
           "command": "solve(d/dx(f(x),x)=0, x)",
           "syntax": "Extrema über f'(x)=0, danach f''(x) und f(x) auswerten",
-          "sampleInput": "f(x):=x^3-3*x | solve(d/dx(f(x),x)=0,x)",
-          "sampleOutput": "x=-1 or x=1",
-          "note": "Im Graph-Fenster auch via Menu → 6: Graph analysieren → Maximum/Minimum."
+          "note": "Im Graph-Fenster auch via Menu → 6: Graph analysieren → Maximum/Minimum.",
+          "lines": [
+            {
+              "expr": "f(x):=x^3-3*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(d/dx(f(x),x)=0, x)",
+              "res": "x=-1 or x=1"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(d/dx(f(x),x)=0, x)",
           "syntax": "Extrema über f'(x)=0, danach f''(x) und f(x) auswerten",
-          "sampleInput": "f(x):=x^3-3*x | solve(d/dx(f(x),x)=0,x)",
-          "sampleOutput": "x=-1 or x=1",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x):=x^3-3*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(d/dx(f(x),x)=0, x)",
+              "res": "x=-1 or x=1"
+            }
+          ]
         }
       },
       "examples": [
@@ -820,7 +852,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x):=x*exp(-0.5*x)",
@@ -842,7 +874,7 @@
               "hint": "Mit {f(2), f(4)} mehrere Funktionswerte in einer Liste abrufen."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := x*e^(-0.5*x)",
@@ -903,13 +935,13 @@
           "note": "Sehr hilfreich zur schnellen Verifikation in Teil B."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "fMax(Z(u), u) | a<=u<=b",
           "syntax": "Findet direkt die Maximalstelle im zulässigen Intervall",
           "sampleInput": "fMax(u*(9-u^2), u) | 0<=u<=3",
           "sampleOutput": "u = sqrt(3)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -948,18 +980,34 @@
           "menu": "Menu → 3: Algebra → 7: Gleichungssystem lösen",
           "command": "linSolve({gl1, gl2, gl3, gl4}, {a,b,c,d})",
           "syntax": "Löst das komplette LGS in einem Schritt",
-          "sampleInput": "f(x):=a*x^3+b*x^2+c*x+d | linSolve({f(0)=0,f(2)=4,f'(2)=0,f''(1)=0},{a,b,c,d})",
-          "sampleOutput": "{a=-1,b=3,c=0,d=0}",
-          "note": "Vorher f(x) allgemein definieren, dann f'(x) als d/dx(f(x),x) nutzen."
+          "note": "Vorher f(x) allgemein definieren, dann f'(x) als d/dx(f(x),x) nutzen.",
+          "lines": [
+            {
+              "expr": "f(x):=a*x^3+b*x^2+c*x+d",
+              "res": "Fertig"
+            },
+            {
+              "expr": "linSolve({f(0)=0,f(2)=4,f'(2)=0,f''(1)=0},{a,b,c,d})",
+              "res": "{a=-1,b=3,c=0,d=0}"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "linSolve({gl1, gl2, gl3, gl4}, {a,b,c,d})",
           "syntax": "Löst das komplette LGS in einem Schritt",
-          "sampleInput": "f(x):=a*x^3+b*x^2+c*x+d | linSolve({f(0)=0,f(2)=4,f'(2)=0,f''(1)=0},{a,b,c,d})",
-          "sampleOutput": "{a=-1,b=3,c=0,d=0}",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x):=a*x^3+b*x^2+c*x+d",
+              "res": "Fertig"
+            },
+            {
+              "expr": "linSolve({f(0)=0,f(2)=4,f'(2)=0,f''(1)=0},{a,b,c,d})",
+              "res": "{a=-1,b=3,c=0,d=0}"
+            }
+          ]
         }
       },
       "examples": []
@@ -1003,18 +1051,34 @@
           "menu": "Menu → 3: Algebra → 1: Löse",
           "command": "solve(d/dx(f(x,t),x)=0, x) | t>0",
           "syntax": "Parameter t als 2. Variable in f(x,t) aufnehmen!",
-          "sampleInput": "f(x,t):=x^2-t*x | solve(d/dx(f(x,t),x)=0, x)",
-          "sampleOutput": "x = t/2",
-          "note": "Mit \"|\" (z. B. t>0) verhinderst du unübersichtliche Fallunterscheidungen."
+          "note": "Mit \"|\" (z. B. t>0) verhinderst du unübersichtliche Fallunterscheidungen.",
+          "lines": [
+            {
+              "expr": "f(x,t):=x^2-t*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(d/dx(f(x,t),x)=0, x)",
+              "res": "x = t/2"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(d/dx(f(x,t),x)=0, x) | t>0",
           "syntax": "Parameter t als 2. Variable in f(x,t) aufnehmen!",
-          "sampleInput": "f(x,t):=x^2-t*x | solve(d/dx(f(x,t),x)=0, x)",
-          "sampleOutput": "x = t/2",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x,t):=x^2-t*x",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(d/dx(f(x,t),x)=0, x)",
+              "res": "x = t/2"
+            }
+          ]
         }
       },
       "examples": [
@@ -1081,7 +1145,7 @@
               "hint": "Für festen Parameter t einfach t als zweites Argument von f(x,t) mitführen."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Eingabefenster (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := (x - t)*e^x",
@@ -1120,7 +1184,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x,t):=(x-t)*exp(x)",
@@ -1142,7 +1206,7 @@
               "hint": "Der Einsetzungsoperator \"|\" überführt y(t) sofort in die Ortskurve y(x)."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := (x-t)*e^x",
@@ -1204,13 +1268,13 @@
           "note": "Einheitenkontrolle: Einheit(f) · Einheit(x) = Einheit(Bestand)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "B0 + integral(rate(t), t, a, b)",
           "syntax": "Anfangsbestand direkt vor das Integral setzen",
           "sampleInput": "120 + integral(15*sin(0.2*t), t, 0, 10)",
           "sampleOutput": "226.21",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1259,13 +1323,13 @@
           "note": "Konstante +C bei Nebenbedingungen (z. B. F(0)=5) ergänzen!"
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "integral(f(x), x)",
           "syntax": "Unbestimmtes Integral liefert F(x) ohne +C",
           "sampleInput": "integral(exp(-2*x+1), x)",
           "sampleOutput": "-0.5*e^(-2x+1)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1314,18 +1378,34 @@
           "menu": "Menu → 4: Analysis → 3: Integral",
           "command": "integral(f(x), x, a, b)",
           "syntax": "Exakte symbolische Auswertung über Stammfunktion",
-          "sampleInput": "f(x):=x^2-1 | integral(f(x), x, 0, 3)",
-          "sampleOutput": "6",
-          "note": "Mit CTRL+ENTER erhältst du den Dezimalwert, ENTER liefert den exakten Bruch."
+          "note": "Mit CTRL+ENTER erhältst du den Dezimalwert, ENTER liefert den exakten Bruch.",
+          "lines": [
+            {
+              "expr": "f(x):=x^2-1",
+              "res": "Fertig"
+            },
+            {
+              "expr": "integral(f(x), x, 0, 3)",
+              "res": "6"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "integral(f(x), x, a, b)",
           "syntax": "Exakte symbolische Auswertung über Stammfunktion",
-          "sampleInput": "f(x):=x^2-1 | integral(f(x), x, 0, 3)",
-          "sampleOutput": "6",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x):=x^2-1",
+              "res": "Fertig"
+            },
+            {
+              "expr": "integral(f(x), x, 0, 3)",
+              "res": "6"
+            }
+          ]
         }
       },
       "examples": [
@@ -1370,7 +1450,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x):=3*x^2-6*x",
@@ -1388,7 +1468,7 @@
               "hint": "Unbekannte Integralgrenzen löst der TI-Nspire direkt über solve(integral(...)=..., k)."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := 3x^2 - 6x",
@@ -1441,7 +1521,7 @@
               "hint": "Bei x = 2·√3 heben sich die Flächen unterhalb und oberhalb der x-Achse exakt auf."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Eingabefenster (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "I0(x) := Integral(t^2 - 4, 0, x)",
@@ -1494,18 +1574,42 @@
           "menu": "Menu → 4: Analysis → 3: Integral",
           "command": "Ia(x):=integral(f(t), t, a, x)",
           "syntax": "Integrationsvariable t statt x verwenden!",
-          "sampleInput": "f(x):=x^2-1 | Ia(x):=integral(f(t), t, -1, x) | Ia(2)",
-          "sampleOutput": "0",
-          "note": "Tipp: Bei Integralfunktionen eine andere Laufvariable (t) im Integranden wählen!"
+          "note": "Tipp: Bei Integralfunktionen eine andere Laufvariable (t) im Integranden wählen!",
+          "lines": [
+            {
+              "expr": "f(x):=x^2-1",
+              "res": "Fertig"
+            },
+            {
+              "expr": "Ia(x):=integral(f(t), t, -1, x)",
+              "res": "Fertig"
+            },
+            {
+              "expr": "Ia(2)",
+              "res": "0"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "Ia(x):=integral(f(t), t, a, x)",
           "syntax": "Integrationsvariable t statt x verwenden!",
-          "sampleInput": "f(x):=x^2-1 | Ia(x):=integral(f(t), t, -1, x) | Ia(2)",
-          "sampleOutput": "0",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(x):=x^2-1",
+              "res": "Fertig"
+            },
+            {
+              "expr": "Ia(x):=integral(f(t), t, -1, x)",
+              "res": "Fertig"
+            },
+            {
+              "expr": "Ia(2)",
+              "res": "0"
+            }
+          ]
         }
       },
       "examples": []
@@ -1550,18 +1654,34 @@
           "menu": "Menu → 4: Analysis → 3: Integral",
           "command": "integral(abs(f(x)-g(x)), x, a, b)",
           "syntax": "Schnittpunkte mit solve(f(x)=g(x),x) bestimmen",
-          "sampleInput": "solve(x^2=x+2,x) | integral(abs(x^2-(x+2)), x, -1, 2)",
-          "sampleOutput": "4.5",
-          "note": "Für den Mittelwert einfach Ergebnis durch (b-a) teilen."
+          "note": "Für den Mittelwert einfach Ergebnis durch (b-a) teilen.",
+          "lines": [
+            {
+              "expr": "solve(x^2=x+2, x)",
+              "res": "x=-1 or x=2"
+            },
+            {
+              "expr": "integral(abs(x^2-(x+2)), x, -1, 2)",
+              "res": "4.5"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "integral(abs(f(x)-g(x)), x, a, b)",
           "syntax": "Schnittpunkte mit solve(f(x)=g(x),x) bestimmen",
-          "sampleInput": "solve(x^2=x+2,x) | integral(abs(x^2-(x+2)), x, -1, 2)",
-          "sampleOutput": "4.5",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "solve(x^2=x+2, x)",
+              "res": "x=-1 or x=2"
+            },
+            {
+              "expr": "integral(abs(x^2-(x+2)), x, -1, 2)",
+              "res": "4.5"
+            }
+          ]
         }
       },
       "examples": [
@@ -1588,10 +1708,14 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "f(x):=-x^2+4*x | g(x):=x",
+                  "expr": "f(x):=-x^2+4*x",
+                  "res": "Fertig"
+                },
+                {
+                  "expr": "g(x):=x",
                   "res": "Fertig"
                 },
                 {
@@ -1606,10 +1730,14 @@
               "hint": "Mit abs(...) vermeidet man Vorzeichenfehler bei vertauschtem f und g."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
-                  "expr": "f(x):=-x^2+4x; g(x):=x",
+                  "expr": "f(x):=-x^2+4x",
+                  "res": "definiert"
+                },
+                {
+                  "expr": "g(x):=x",
                   "res": "definiert"
                 },
                 {
@@ -1668,13 +1796,13 @@
           "note": "Für Hohlkörper oder Wandstärke äußeres minus inneres Volumen rechnen."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "pi * integral((f(x))^2, x, a, b)",
           "syntax": "Klammerung von (f(x))^2 unbedingt beachten!",
           "sampleInput": "pi*integral((sqrt(x))^2, x, 0, 4)",
           "sampleOutput": "8*pi",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": [
@@ -1697,7 +1825,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x):=sqrt(x)",
@@ -1711,7 +1839,7 @@
               "hint": "Mit CTRL+ENTER erhältst du den Dezimalwert 25.1327 VE."
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(x) := sqrt(x)",
@@ -1769,13 +1897,13 @@
           "note": "Verdopplungszeit unabhängig von f(0): T = ln(2)/k."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "solve(f(0)*exp(k*t) = ziel, t)",
           "syntax": "Wachstumsfaktor k und Zeitpunkte exakt bestimmen",
           "sampleInput": "solve(100*exp(k*5)=250, k)",
           "sampleOutput": "k = 0.183258",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1820,13 +1948,13 @@
           "note": "Für k > 0 konvergiert f(t) gegen S."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "f(t):=S-(S-f0)*exp(-k*t)",
           "syntax": "Konstante k aus einem Messpunkt bestimmen",
           "sampleInput": "solve(80-(80-20)*exp(-k*10)=50, k)",
           "sampleOutput": "k = 0.069315",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []
@@ -1871,18 +1999,34 @@
           "menu": "deSolve oder f(t):=...",
           "command": "f(t):=S/(1+c*exp(-a*t))",
           "syntax": "Maximale Wachstumsrate mit fMax finden",
-          "sampleInput": "f(t):=100/(1+9*exp(-0.4*t)) | solve(f(t)=50, t)",
-          "sampleOutput": "t = 5.493",
-          "note": "Bei f(t)=S/2 liegt immer das Maximum der Ableitung f'(t)!"
+          "note": "Bei f(t)=S/2 liegt immer das Maximum der Ableitung f'(t)!",
+          "lines": [
+            {
+              "expr": "f(t):=100/(1+9*exp(-0.4*t))",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(f(t)=50, t)",
+              "res": "t = 5.493"
+            }
+          ]
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "f(t):=S/(1+c*exp(-a*t))",
           "syntax": "Maximale Wachstumsrate mit fMax finden",
-          "sampleInput": "f(t):=100/(1+9*exp(-0.4*t)) | solve(f(t)=50, t)",
-          "sampleOutput": "t = 5.493",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS.",
+          "lines": [
+            {
+              "expr": "f(t):=100/(1+9*exp(-0.4*t))",
+              "res": "Fertig"
+            },
+            {
+              "expr": "solve(f(t)=50, t)",
+              "res": "t = 5.493"
+            }
+          ]
         }
       },
       "examples": [
@@ -1909,7 +2053,7 @@
           "casSolution": {
             "attribute": "casSolution",
             "tiNspire": {
-              "title": "TI-Nspire CAS · Beispielrechnung (Lösungsattribut)",
+              "title": "TI-Nspire CX II-T CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(t):=500/(1+9*exp(-0.25*t))",
@@ -1927,7 +2071,7 @@
               "hint": "Differenz linke minus rechte Seite = 0 beweist die DGL im CAS elegant!"
             },
             "geogebra": {
-              "title": "GeoGebra CAS · Beispielrechnung (Vorbereitung)",
+              "title": "GeoGebra CAS · Eingabefenster",
               "lines": [
                 {
                   "expr": "f(t) := 500/(1+9*e^(-0.25*t))",
@@ -1989,13 +2133,13 @@
           "note": "Lösungsprobe alternativ mit simplify(d/dx(f(t),t) - rechteSeite)."
         },
         "geogebra": {
-          "label": "GeoGebra CAS (vorbereitet)",
+          "label": "GeoGebra CAS",
           "menu": "CAS-Ansicht / Eingabezeile",
           "command": "deSolve(y'=..., t, y)",
           "syntax": "Anfangswertbedingung mit \"and y(0)=...\" anhängen",
           "sampleInput": "deSolve(y'=0.5*(20-y) and y(0)=2, t, y)",
           "sampleOutput": "y = 20 - 18*e^(-0.5t)",
-          "note": "Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra."
+          "note": "Alternativer Eingabeweg für GeoGebra CAS."
         }
       },
       "examples": []

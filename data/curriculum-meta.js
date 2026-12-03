@@ -35,13 +35,13 @@
         note: tiNote || 'Tipp: Funktionen mit ":=" speichern, um Folgezeilen kurz zu halten.'
       },
       geogebra: {
-        label: 'GeoGebra CAS (vorbereitet)',
+        label: 'GeoGebra CAS',
         menu: 'CAS-Ansicht / Eingabezeile',
         command: ggbCmd || tiCmd,
         syntax: ggbCmd || tiSyntax,
         sampleInput: ggbIn || tiIn,
         sampleOutput: ggbOut || tiOut,
-        note: ggbNote || 'Vorbereitetes Lösungsattribut für den späteren Wechsel auf GeoGebra.'
+        note: ggbNote || 'Alternativer Eingabeweg für GeoGebra CAS.'
       }
     };
   };
@@ -55,9 +55,9 @@
         hint: tiHint || ''
       },
       geogebra: {
-        title: 'GeoGebra CAS · Eingabefenster (Vorbereitung)',
+        title: 'GeoGebra CAS · Eingabefenster',
         lines: ggbLines,
-        hint: ggbHint || 'Gleiche Modellierung — syntaxangepasst für GeoGebra.'
+        hint: ggbHint || 'Alternativer Lösungsweg für GeoGebra CAS.'
       }
     };
   };

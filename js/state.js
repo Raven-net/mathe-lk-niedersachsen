@@ -146,31 +146,6 @@
       const raw = localStorage.getItem(MG.STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.customNodes)) {
-        const existingIds = new Set(state.nodes.map(n => n.id));
-        for (const cn of parsed.customNodes) {
-          if (cn && cn.id && !existingIds.has(cn.id)) {
-            delete cn.afb;
-            state.nodes.push(cn);
-            existingIds.add(cn.id);
-          }
-        }
-      }
-      if (Array.isArray(parsed.nodes) && parsed.replaceAll) {
-        state.nodes = parsed.nodes.map(n => { delete n.afb; return n; });
-      }
-      if (Array.isArray(parsed.customCrossLinks)) {
-        const clIds = new Set(state.crossLinks.map(c => c.id));
-        for (const cl of parsed.customCrossLinks) {
-          if (cl && cl.id && !clIds.has(cl.id)) state.crossLinks.push(cl);
-        }
-      }
-      if (Array.isArray(parsed.customAbiTasks)) {
-        const abIds = new Set(state.abiTasks.map(a => a.id));
-        for (const ab of parsed.customAbiTasks) {
-          if (ab && ab.id && !abIds.has(ab.id)) state.abiTasks.push(ab);
-        }
-      }
       if (parsed.progress && typeof parsed.progress === 'object') {
         state.progress = parsed.progress;
       }
@@ -187,19 +162,10 @@
 
   function savePersistedState() {
     try {
-      const defaultIds = new Set(DEFAULT_NODES.map(n => n.id));
-      const defaultClIds = new Set(DEFAULT_CROSS_LINKS.map(c => c.id));
-      const defaultAbiIds = new Set(DEFAULT_ABI_TASKS.map(a => a.id));
-      const customNodes = state.nodes.filter(n => !defaultIds.has(n.id));
-      const customCrossLinks = state.crossLinks.filter(c => !defaultClIds.has(c.id));
-      const customAbiTasks = state.abiTasks.filter(a => !defaultAbiIds.has(a.id));
       const payload = {
-        version: 2,
+        version: 3,
         casTool: state.casTool,
         progress: state.progress,
-        customNodes,
-        customCrossLinks,
-        customAbiTasks,
         pinnedPositions: state.pinnedPositions
       };
       localStorage.setItem(MG.STORAGE_KEY, JSON.stringify(payload));
