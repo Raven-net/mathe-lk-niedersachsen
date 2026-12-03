@@ -7,9 +7,14 @@ Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anfo
 - **74 Themenknoten & 14 Querverbindungen**: Radial-Graph vom Zentrum *Mathematik LK* in die drei Sachgebiete **Analysis**, **Analytische Geometrie & Lineare Algebra** und **Stochastik**, inklusive kontextbezogener Querverbindungen (*Fokus / Alle / Aus*).
 - **Dunkel- & Hell-Modus**: Umschalter direkt oben rechts im HUD (`☀ Hell` / `☾ Dunkel`) für Graph, Formeln, CAS-Fenster und alle Simulationen.
 - **Kontextabhängige dynamische Masken**:
-  - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt, Prüfungsaufbau und Arbeitsweisen.
-  - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Vertiefte Fachüberblicke mit Leitideen, Entscheidungsregeln, Formeln, Kompetenzen und Themen-Katalog.
-  - **Ebene 3 (Einzelthemen)**: Dynamische Tabs (*Überblick & Formeln*, *Aufgaben*, sowie *Interaktive Simulation*, sofern für das Thema vorhanden).
+  - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt, **Klausur-Fokus-Paketen** (inkl. teilbarem `?fokus=...`-Link für Kurse), Schnellstart zum **Klausur-Mix** und Übersicht offener Unterrichtsfragen.
+  - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Vertiefte Fachüberblicke mit Leitideen, Entscheidungsregeln, Formeln, Kompetenzen und Themen-Katalog (inkl. erledigter Aufgaben und Notiz-/Frage-Markern).
+  - **Ebene 3 (Einzelthemen)**: Dynamische Tabs (*Überblick & Formeln*, *Aufgaben*, sowie *Interaktive Simulation*, sofern für das Thema vorhanden) mit Vor-/Zurück-Navigation zwischen Themen im Modal-Footer.
+- **Klausurvorbereitung, schrittweises Üben & iPad-Workflow**:
+  - **Klausur-Mix ohne Themen-Spoiler** (`js/exam-trainer.js`): Zufallsauswahl gemischter oder gezielt gefilterter Aufgaben mit optionalem Timer und aufdeckbarem Themen-Tipp.
+  - **Schrittweise Musterlösungen & Einzelabhaken**: Alle Aufgaben lassen sich Schritt für Schritt aufdecken (`💡 Nächster Schritt`) und einzeln abhaken (`✓ Erledigt`).
+  - **Apple-Pencil-Karo-Rechenfeld** (`js/scratchpad.js`): Ausklappbares Karopapier direkt unter jeder Aufgabe mit Farben, Strich-Radierer, Handballenerkennung (*Nur Apple Pencil*) und Höhenumschaltung.
+  - **Lernstand-Filter & Eigene Notizen**: Im Graph direkt nach *Offen*, *In Arbeit*, *Verstanden* sowie *★ Klausur-Fokus* filtern und je Thema persönliche Notizen oder offene Fragen (`?`) festhalten.
 - **Abiturähnliche Aufgaben (Teil A & Teil B) & kompakte Übungsaufgaben**:
   - **54 eigenständige, am Niedersachsen-Abitur orientierte Aufgaben** (27 × **Teil A · Rechnerfrei** ohne CAS-Hilfsmittel und 27 × **Teil B · Mit Hilfsmitteln** inklusive strukturiertem Erwartungshorizont sowie **TI-Nspire CX II-T CAS** / **GeoGebra CAS**-Eingabefenstern).
   - **82 kompakte Übungsaufgaben** direkt zu allen **57 Einzelthemen**, gemeinsam mit den Abiturtrainings filterbar nach Prüfungsteil (*Alle*, *Teil A · Rechnerfrei*, *Teil B · Mit Hilfsmitteln*) sowie *AFB I–III*.
@@ -52,8 +57,10 @@ Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anfo
 │   ├── layout.js                # Radial-Sektor-Layout & Kollisionsauflösung
 │   ├── graph-canvas.js          # HiDPI Canvas-Engine & Arc-Kameraflug
 │   ├── gestures.js              # iPad Multi-Touch 2-Finger-Pinch & Pan
-│   ├── modal-views.js           # 4 kontextabhängige Modal-Ansichten
-│   └── app.js                   # HUD, Suche & Interaktion
+│   ├── scratchpad.js            # Apple-Pencil-Karo-Rechenfeld (Palm Rejection)
+│   ├── modal-views.js           # 4 kontextabhängige Masken, Aufgabenkarten & Notizen
+│   ├── exam-trainer.js          # Klausur-Mix ohne Themen-Spoiler & Timer
+│   └── app.js                   # HUD, Suche, Fokus-Links & Interaktion
 └── simulations/
     ├── sim-helpers.js           # HiDPI, Theme-Palette & feste Koordinatengitter
     ├── sim-analysis.js          # functions, hdi, rotation, tangent, growth, scharen, extremwert

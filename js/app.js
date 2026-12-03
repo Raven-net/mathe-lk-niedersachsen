@@ -6,11 +6,28 @@
   const store = MG.store;
 
   function updateProgressUI() {
-    const prog = store.getSubtreeProgress('root');
+    const prog = store.getActiveProgress();
     const fill = document.getElementById('progress-fill');
     const txt = document.getElementById('progress-text');
     if (fill) fill.style.width = prog.pct + '%';
-    if (txt) txt.textContent = prog.done + ' / ' + prog.total + ' (' + prog.pct + '%)';
+    if (txt) {
+      txt.textContent = (prog.isFocus ? '★ ' : '') + prog.done + ' / ' + prog.total + ' (' + prog.pct + '%)';
+    }
+  }
+
+  function updateFocusUI() {
+    const focusBtn = document.getElementById('toggle-focus');
+    const badge = document.getElementById('focus-count-badge');
+    const pinBtn = document.getElementById('modal-focus-pin');
+    const cnt = MG.state.focusIds.size;
+    if (badge) badge.textContent = cnt > 0 ? ('(' + cnt + ')') : '';
+    if (focusBtn) focusBtn.classList.toggle('active', MG.state.focusOnlyFilter && cnt > 0);
+    const activeId = MG.modal && MG.modal.getActiveNodeId ? MG.modal.getActiveNodeId() : null;
+    if (pinBtn && activeId) {
+      const pinned = store.isNodeFocused(activeId);
+      pinBtn.classList.toggle('active', pinned);
+      pinBtn.textContent = pinned ? '★ Im Klausur-Fokus' : '☆ Klausur-Fokus';
+    }
   }
 
   function updateBreadcrumbBar() {
@@ -97,8 +114,28 @@
   function init() {
     store.loadPersistedState();
     store.rebuildIndices();
+
+    // URL-Fokus-Parameter (?fokus=ana-int,ana-wachstum) auslesen
+    try {
+      if (typeof window !== 'undefined' && window.location && typeof window.location.search === 'string') {
+        const params = new URLSearchParams(window.location.search);
+        const rawFocus = params.get('fokus');
+        if (rawFocus) {
+          const ids = rawFocus.split(',').map(s => s.trim()).filter(Boolean);
+          const count = store.setFocusFromIds(ids);
+          if (count > 0) {
+            MG.state.focusOnlyFilter = true;
+            showToast('Klausur-Fokus aus Link aktiv (' + count + ' Themen)');
+          }
+        }
+      }
+    } catch (err) {
+      /* ignore URL parsing errors */
+    }
+
     MG.layout.computeLayout(MG.state.nodes);
     applyTheme(MG.state.theme, true);
+    updateFocusUI();
     updateProgressUI();
 
     const canvasWrap = document.getElementById('canvas-wrap');
@@ -192,6 +229,16 @@
       e.currentTarget.classList.toggle('active', MG.state.eaOnlyFilter);
     });
 
+    document.getElementById('toggle-focus').addEventListener('click', function () {
+      if (MG.state.focusIds.size === 0) {
+        showToast('Noch keine Themen im Klausur-Fokus – öffne ein Kapitel oder Thema und tippe auf „☆ Klausur-Fokus“');
+        return;
+      }
+      MG.state.focusOnlyFilter = !MG.state.focusOnlyFilter;
+      updateFocusUI();
+      updateProgressUI();
+    });
+
     document.getElementById('status-filters').addEventListener('click', function (e) {
       const btn = e.target.closest('[data-status-filter]');
       if (!btn) return;
@@ -248,6 +295,14 @@
     document.getElementById('node-modal').addEventListener('click', function (e) {
       if (e.target.id === 'node-modal') MG.modal.closeNodeModal();
     });
+    document.getElementById('modal-prev-topic').addEventListener('click', function (e) {
+      const targetId = e.currentTarget.getAttribute('data-target-id');
+      if (targetId) navigateToNode(targetId, true, true);
+    });
+    document.getElementById('modal-next-topic').addEventListener('click', function (e) {
+      const targetId = e.currentTarget.getAttribute('data-target-id');
+      if (targetId) navigateToNode(targetId, true, true);
+    });
 
     document.getElementById('modal-tabs').addEventListener('click', function (e) {
       const btn = e.target.closest('[data-tab]');
@@ -272,6 +327,31 @@
       store.savePersistedState();
     });
 
+    document.getElementById('modal-focus-pin').addEventListener('click', function () {
+      const activeId = MG.modal.getActiveNodeId();
+      if (!activeId) return;
+      const pinned = store.toggleNodeFocus(activeId);
+      updateFocusUI();
+      updateProgressUI();
+      showToast(pinned ? 'Zum Klausur-Fokus hinzugefügt' : 'Aus Klausur-Fokus entfernt');
+    });
+
+    document.getElementById('btn-exam-mix').addEventListener('click', function () {
+      if (MG.examTrainer) MG.examTrainer.openExamModal();
+    });
+
+    document.getElementById('exam-modal-close').addEventListener('click', function () {
+      if (MG.examTrainer) MG.examTrainer.closeExamModal();
+    });
+
+    document.getElementById('exam-modal').addEventListener('click', function (e) {
+      if (e.target.id === 'exam-modal' && MG.examTrainer) MG.examTrainer.closeExamModal();
+    });
+
+    document.getElementById('exam-timer-toggle').addEventListener('click', function () {
+      if (MG.examTrainer) MG.examTrainer.toggleTimerPause();
+    });
+
     /* ---------- Tastaturkuerzel ---------- */
     window.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -280,6 +360,7 @@
         searchInput.select();
       } else if (e.key === 'Escape') {
         MG.modal.closeNodeModal();
+        if (MG.examTrainer) MG.examTrainer.closeExamModal();
         searchDropdown.classList.remove('open');
       }
     });
@@ -301,6 +382,7 @@
     navigateToNode,
     handleNodeClick,
     updateProgressUI,
+    updateFocusUI,
     updateBreadcrumbBar,
     setCasTool,
     setTheme: applyTheme

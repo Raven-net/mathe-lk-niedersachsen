@@ -211,16 +211,146 @@
     body.appendChild(sec);
   }
 
+  function appendNotesSection(body, node) {
+    const note = store.getNodeNote(node.id);
+    const sec = document.createElement('section');
+    sec.innerHTML = '<div class="section-heading"><span>Meine Notizen &amp; Fragen für den Unterricht</span><span>Lokal im Browser gespeichert</span></div>';
+
+    const card = document.createElement('div');
+    card.className = 'topic-note-card';
+
+    const ta = document.createElement('textarea');
+    ta.className = 'topic-note-input';
+    ta.placeholder = 'Eigene Merkhilfe, typischer Fehler oder Frage für die nächste Stunde notieren...';
+    ta.value = note.text;
+
+    let hasQuestion = note.hasQuestion;
+    let saveTimer = null;
+    const persist = function () {
+      store.setNodeNote(node.id, ta.value, hasQuestion);
+    };
+
+    ta.addEventListener('input', function () {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persist, 250);
+    });
+    ta.addEventListener('blur', function () {
+      clearTimeout(saveTimer);
+      persist();
+    });
+
+    const qBtn = document.createElement('button');
+    qBtn.type = 'button';
+    qBtn.className = 'note-question-btn' + (hasQuestion ? ' active' : '');
+    qBtn.textContent = hasQuestion ? '❓ Offene Frage für den Unterricht (aktiv)' : '❓ Als offene Frage für den Unterricht markieren';
+    qBtn.addEventListener('click', function () {
+      hasQuestion = !hasQuestion;
+      qBtn.classList.toggle('active', hasQuestion);
+      qBtn.textContent = hasQuestion ? '❓ Offene Frage für den Unterricht (aktiv)' : '❓ Als offene Frage für den Unterricht markieren';
+      persist();
+    });
+
+    card.appendChild(ta);
+    card.appendChild(qBtn);
+    sec.appendChild(card);
+    body.appendChild(sec);
+  }
+
   /* =========================================================================
      MASKE 1: LEVEL 0 (ROOT — CURRICULUM DASHBOARD)
      ========================================================================= */
   function renderRootDashboard(node, body) {
     const pillars = store.getChildren(node.id);
-    const overall = store.getSubtreeProgress('root');
+    const overall = store.getActiveProgress();
+
+    // Klausurvorbereitung & Fokus-Pakete
+    const prepSec = document.createElement('section');
+    const prepCard = document.createElement('div');
+    prepCard.className = 'focus-dashboard-card';
+    const focusCount = MG.state.focusIds.size;
+    prepCard.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<div>' +
+          '<div style="font-size:14px;font-weight:700;color:var(--text-main);">Klausurvorbereitung &amp; Fokus-Pakete</div>' +
+          '<div style="font-size:12px;color:var(--text-muted);">Pinne Themen für die nächste Klausur, teile einen Fokus-Link oder starte den Klausur-Mix ohne Themen-Spoiler.</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="exam-primary-btn" data-dash="mix" style="padding:7px 13px;font-size:12px;">🎯 Klausur-Mix starten</button>' +
+          '<button type="button" class="step-reveal-all-btn" data-dash="share"' + (focusCount === 0 ? ' disabled' : '') + '>🔗 Fokus-Link kopieren (' + focusCount + ')</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pill-group">' +
+        '<span class="hud-label">Schnell-Fokus:</span>' +
+        '<button type="button" class="pill-btn" data-preset="ana-funktionen,ana-diff">Q1 Analysis I</button>' +
+        '<button type="button" class="pill-btn" data-preset="ana-int,ana-wachstum">Q2 Analysis II</button>' +
+        '<button type="button" class="pill-btn" data-preset="geometrie">Q3 Geometrie</button>' +
+        '<button type="button" class="pill-btn" data-preset="stochastik">Q4 Stochastik</button>' +
+        (focusCount > 0 ? '<button type="button" class="pill-btn" data-preset="clear">Fokus zurücksetzen</button>' : '') +
+      '</div>';
+
+    prepCard.querySelector('[data-dash="mix"]').addEventListener('click', function () {
+      if (MG.examTrainer) {
+        closeNodeModal();
+        MG.examTrainer.openExamModal();
+      }
+    });
+    prepCard.querySelector('[data-dash="share"]').addEventListener('click', function () {
+      const url = store.getFocusShareUrl();
+      if (typeof copyText === 'function') {
+        copyText(url, 'Fokus-Link kopiert (' + MG.state.focusIds.size + ' Themen)');
+      }
+    });
+    prepCard.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const val = btn.getAttribute('data-preset');
+        if (val === 'clear') {
+          store.setFocusFromIds([]);
+          MG.state.focusOnlyFilter = false;
+          showToast('Klausur-Fokus geleert');
+        } else {
+          const cnt = store.setFocusFromIds(val.split(','));
+          MG.state.focusOnlyFilter = cnt > 0;
+          showToast('Klausur-Fokus aktiv: ' + cnt + ' Themen ausgewählt');
+        }
+        if (MG.app && MG.app.updateFocusUI) MG.app.updateFocusUI();
+        if (MG.app && MG.app.updateProgressUI) MG.app.updateProgressUI();
+        renderModalBody();
+      });
+    });
+    prepSec.appendChild(prepCard);
+    body.appendChild(prepSec);
+
+    const openQuestions = store.getNodesWithQuestions();
+    if (openQuestions.length > 0) {
+      const qSec = document.createElement('section');
+      qSec.innerHTML = '<div class="section-heading"><span>Offene Fragen für den Unterricht (' + openQuestions.length + ')</span></div>';
+      const qRow = document.createElement('div');
+      qRow.className = 'link-chip-row';
+      for (const qn of openQuestions) {
+        const cMeta = MG.CAT_META[qn.category] || MG.CAT_META.analysis;
+        const nEntry = store.getNodeNote(qn.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'jump-chip';
+        btn.style.borderColor = 'rgba(244, 63, 94, 0.4)';
+        btn.innerHTML =
+          '<span style="color:#fb7185;">?</span>' +
+          '<span class="dot" style="background:' + cMeta.color + '"></span>' +
+          '<div><div>' + escapeHtml(qn.title) + '</div>' +
+          (nEntry.text ? '<div class="jump-chip-reason">' + escapeHtml(nEntry.text.slice(0, 64)) + (nEntry.text.length > 64 ? '…' : '') + '</div>' : '') +
+          '</div>';
+        btn.addEventListener('click', function () {
+          MG.app.navigateToNode(qn.id, true, true);
+        });
+        qRow.appendChild(btn);
+      }
+      qSec.appendChild(qRow);
+      body.appendChild(qSec);
+    }
 
     const secTop = document.createElement('section');
     secTop.innerHTML =
-      '<div class="section-heading"><span>Die drei Sachgebiete im Überblick · Gesamtfortschritt: ' + overall.done + ' / ' + overall.total + ' Themen (' + overall.pct + '%)</span></div>';
+      '<div class="section-heading"><span>Die drei Sachgebiete im Überblick · ' + (overall.isFocus ? '★ Fokus-Fortschritt: ' : 'Gesamtfortschritt: ') + overall.done + ' / ' + overall.total + ' Themen (' + overall.pct + '%)</span></div>';
 
     const grid = document.createElement('div');
     grid.className = 'dashboard-pillars';
@@ -360,6 +490,8 @@
       const hasSim = Boolean(t.simulationId && MG.simulations[t.simulationId]);
       const exCount = (t.examples || []).length;
       const abiCount = store.getAbiTasksForNode(t.id).length;
+      const taskStats = store.getTopicTaskStats(t.id);
+      const tNote = store.getNodeNote(t.id);
 
       const card = document.createElement('div');
       card.className = 'topic-card';
@@ -373,6 +505,8 @@
           (hasSim ? '<span class="mini-tag sim">● Simulation</span>' : '') +
           (exCount > 0 ? '<span class="mini-tag tasks">◆ ' + exCount + ' Übung' + (exCount > 1 ? 'en' : '') + '</span>' : '') +
           (abiCount > 0 ? '<span class="mini-tag abi">' + abiCount + ' Abitur-Training</span>' : '') +
+          (taskStats.solved > 0 ? '<span class="mini-tag sim">✓ ' + taskStats.solved + '/' + taskStats.total + ' erledigt</span>' : '') +
+          (tNote.hasQuestion ? '<span class="mini-tag question">❓ Frage</span>' : (tNote.text.trim() ? '<span class="mini-tag note">📝 Notiz</span>' : '')) +
           (t.eaOnly ? '<span class="mini-tag" style="color:#fde68a;">eA</span>' : '') +
           (t.hilfsmittelfrei ? '<span class="mini-tag" style="color:#a7f3d0;">Teil A</span>' : '') +
         '</div>';
@@ -392,6 +526,253 @@
     appendCrossLinksSection(body, node.id);
   }
 
+  function refreshExamplesTabCount(nodeId) {
+    const el = document.getElementById('tab-examples-count');
+    if (!el || !nodeId) return;
+    const stats = store.getTopicTaskStats(nodeId);
+    if (stats.total <= 0) {
+      el.textContent = '';
+    } else if (stats.solved > 0) {
+      el.textContent = '(' + stats.solved + '/' + stats.total + ')';
+    } else {
+      el.textContent = '(' + stats.total + ')';
+    }
+  }
+
+  /* =========================================================================
+     WIEDERVERWENDBARE AUFGABENKARTE (ABITUR & KOMPAKTE UEBUNG + SCHRITTWEISE)
+     ========================================================================= */
+  function buildTaskCard(opts) {
+    const kind = opts.kind === 'abi' ? 'abi' : 'example';
+    const item = kind === 'abi' ? opts.task : opts.example;
+    const nodeId = opts.nodeId || (opts.topicNode && opts.topicNode.id) || item.nodeId || '';
+    const taskKey = opts.taskKey || (kind === 'abi'
+      ? store.getTaskKeyForAbi(item)
+      : store.getTaskKeyForExample(nodeId, opts.index || 0));
+    const isHmf = kind === 'abi'
+      ? Boolean(item.hilfsmittelfrei || item.examPart === 'Teil A')
+      : Boolean(item.hilfsmittelfrei);
+    const casName = MG.state.casTool === 'geogebra' ? 'GeoGebra' : 'TI-Nspire';
+    let solved = store.isTaskSolved(taskKey);
+
+    const card = document.createElement('div');
+    card.className = 'example-card' + (kind === 'abi' ? ' abi-task-card' : '') + (solved ? ' is-solved' : '');
+
+    // Header
+    const head = document.createElement('div');
+    head.className = 'example-head';
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'example-title';
+    titleDiv.textContent = opts.titleOverride || item.title || 'Aufgabe';
+
+    const metaWrap = document.createElement('div');
+    metaWrap.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;';
+    metaWrap.innerHTML =
+      (isHmf
+        ? '<span class="badge badge-hmf">Teil A · Rechnerfrei</span>'
+        : '<span class="badge badge-cas">Teil B · Mit Hilfsmitteln (CAS)</span>') +
+      (kind === 'abi' && item.be ? '<span class="badge badge-be">' + escapeHtml(String(item.be)) + ' BE</span>' : '') +
+      (kind === 'abi' && item.afbRange ? '<span class="badge badge-afb">' + escapeHtml(item.afbRange) + '</span>' : '') +
+      (kind === 'example'
+        ? '<span class="badge badge-afb-' + (Number(item.afb) || 2) + '">AFB ' + ((Number(item.afb) || 2) === 1 ? 'I' : ((Number(item.afb) || 2) === 3 ? 'III' : 'II')) + '</span>'
+        : '');
+
+    const solvedBtn = document.createElement('button');
+    solvedBtn.type = 'button';
+    solvedBtn.className = 'task-solved-btn' + (solved ? ' active' : '');
+    solvedBtn.textContent = solved ? '✓ Erledigt' : '○ Abhaken';
+    solvedBtn.addEventListener('click', function () {
+      solved = store.toggleTaskSolved(taskKey);
+      card.classList.toggle('is-solved', solved);
+      solvedBtn.classList.toggle('active', solved);
+      solvedBtn.textContent = solved ? '✓ Erledigt' : '○ Abhaken';
+      if (nodeId === activeModalNodeId) refreshExamplesTabCount(nodeId);
+      if (typeof opts.onSolvedChange === 'function') opts.onSolvedChange(solved, taskKey);
+    });
+    metaWrap.appendChild(solvedBtn);
+
+    head.appendChild(titleDiv);
+    head.appendChild(metaWrap);
+    card.appendChild(head);
+
+    // Aufgabenstellung
+    if (kind === 'abi') {
+      if (item.intro) {
+        const introEl = document.createElement('div');
+        introEl.className = 'example-task';
+        renderTextWithInlineMath(introEl, item.intro);
+        card.appendChild(introEl);
+      }
+      if (item.introTex) {
+        const iTex = document.createElement('div');
+        iTex.className = 'latex-block';
+        renderLatex(iTex, item.introTex, true);
+        card.appendChild(iTex);
+      }
+      if (Array.isArray(item.subtasks) && item.subtasks.length) {
+        const subList = document.createElement('div');
+        subList.className = 'subtask-list';
+        for (const st of item.subtasks) {
+          const row = document.createElement('div');
+          row.className = 'subtask-item';
+          const lbl = document.createElement('span');
+          lbl.className = 'subtask-label';
+          lbl.textContent = st.label || '';
+          const txt = document.createElement('div');
+          txt.className = 'subtask-text';
+          renderTextWithInlineMath(txt, st.text || '');
+          row.appendChild(lbl);
+          row.appendChild(txt);
+          if (st.be) {
+            const beSpan = document.createElement('span');
+            beSpan.className = 'subtask-be';
+            beSpan.textContent = '[' + st.be + ' BE]';
+            row.appendChild(beSpan);
+          }
+          subList.appendChild(row);
+        }
+        card.appendChild(subList);
+      }
+    } else {
+      const taskEl = document.createElement('div');
+      taskEl.className = 'example-task';
+      renderTextWithInlineMath(taskEl, item.task);
+      card.appendChild(taskEl);
+      if (item.taskTex) {
+        const tTex = document.createElement('div');
+        tTex.className = 'latex-block';
+        renderLatex(tTex, item.taskTex, true);
+        card.appendChild(tTex);
+      }
+    }
+
+    // Aktionsleiste: Schrittweises Aufdecken + Alles anzeigen (+ optionales Rechenfeld)
+    const actionBar = document.createElement('div');
+    actionBar.className = 'task-action-bar';
+
+    const solPanel = document.createElement('div');
+    solPanel.className = 'solution-panel';
+
+    const rawSteps = kind === 'abi' ? (item.solutionSteps || []) : (item.steps || []);
+    const stages = [];
+
+    for (const step of rawSteps) {
+      const sr = document.createElement('div');
+      sr.className = 'step-row step-stage hidden-stage';
+      const sl = document.createElement('div');
+      sl.className = 'step-label';
+      sl.textContent = step.label || '';
+      const stex = document.createElement('div');
+      stex.className = 'latex-block';
+      renderLatex(stex, step.tex || '', true);
+      sr.appendChild(sl);
+      sr.appendChild(stex);
+      solPanel.appendChild(sr);
+      stages.push(sr);
+    }
+
+    if (!isHmf && item.casSolution) {
+      const casWin = renderCalculatorWindow(item.casSolution, MG.state.casTool);
+      if (casWin) {
+        casWin.classList.add('step-stage', 'hidden-stage');
+        solPanel.appendChild(casWin);
+        stages.push(casWin);
+      }
+    }
+
+    if (item.answerTex) {
+      const ans = document.createElement('div');
+      ans.className = 'latex-block step-stage hidden-stage';
+      ans.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+      renderLatex(ans, String.raw`\text{Ergebnis: }\quad ` + item.answerTex, true);
+      solPanel.appendChild(ans);
+      stages.push(ans);
+    }
+
+    let revealedCount = 0;
+    const totalStages = stages.length;
+
+    const nextStepBtn = document.createElement('button');
+    nextStepBtn.type = 'button';
+    nextStepBtn.className = 'step-reveal-btn';
+
+    const toggleAllBtn = document.createElement('button');
+    toggleAllBtn.type = 'button';
+    toggleAllBtn.className = 'step-reveal-all-btn';
+
+    function syncRevealUI() {
+      for (let i = 0; i < totalStages; i++) {
+        stages[i].classList.toggle('hidden-stage', i >= revealedCount);
+      }
+      const anyOpen = revealedCount > 0;
+      solPanel.classList.toggle('open', anyOpen);
+
+      if (totalStages === 0) {
+        nextStepBtn.style.display = 'none';
+        toggleAllBtn.style.display = 'none';
+      } else if (revealedCount >= totalStages) {
+        nextStepBtn.disabled = true;
+        nextStepBtn.textContent = '✓ Alle ' + totalStages + ' Schritte sichtbar';
+        toggleAllBtn.textContent = kind === 'abi' ? 'Erwartungshorizont verbergen' : 'Lösungsweg verbergen';
+      } else {
+        nextStepBtn.disabled = false;
+        nextStepBtn.textContent = '💡 Nächster Schritt (' + revealedCount + '/' + totalStages + ')';
+        toggleAllBtn.textContent = (!isHmf && item.casSolution)
+          ? ('Alle + ' + casName + ' anzeigen')
+          : 'Alles anzeigen';
+      }
+      if (anyOpen && MG.latex.refreshOverflowHints) {
+        MG.latex.refreshOverflowHints(solPanel);
+      }
+    }
+
+    nextStepBtn.addEventListener('click', function () {
+      if (revealedCount < totalStages) {
+        revealedCount++;
+        syncRevealUI();
+      }
+    });
+
+    toggleAllBtn.addEventListener('click', function () {
+      revealedCount = revealedCount >= totalStages ? 0 : totalStages;
+      syncRevealUI();
+    });
+
+    actionBar.appendChild(nextStepBtn);
+    actionBar.appendChild(toggleAllBtn);
+
+    // Optionales Apple-Pencil-Karo-Rechenfeld (wird in Phase 3 aktiv)
+    let padSlot = null;
+    if (MG.scratchpad && typeof MG.scratchpad.createScratchpad === 'function') {
+      const padBtn = document.createElement('button');
+      padBtn.type = 'button';
+      padBtn.className = 'step-reveal-all-btn scratchpad-toggle-btn';
+      const hasStrokes = MG.scratchpad.getStrokeCount && MG.scratchpad.getStrokeCount(taskKey) > 0;
+      padBtn.textContent = hasStrokes ? '✏ Rechenfeld ●' : '✏ Rechenfeld';
+      padBtn.addEventListener('click', function () {
+        if (!padSlot) {
+          padSlot = MG.scratchpad.createScratchpad(taskKey, {
+            onStrokeChange: function (count) {
+              padBtn.textContent = count > 0 ? '✏ Rechenfeld ●' : '✏ Rechenfeld';
+            }
+          });
+          card.insertBefore(padSlot, solPanel);
+          padBtn.classList.add('active');
+        } else {
+          const visible = padSlot.style.display !== 'none';
+          padSlot.style.display = visible ? 'none' : 'flex';
+          padBtn.classList.toggle('active', !visible);
+        }
+      });
+      actionBar.appendChild(padBtn);
+    }
+
+    syncRevealUI();
+    card.appendChild(actionBar);
+    card.appendChild(solPanel);
+    return card;
+  }
+
   /* =========================================================================
      MASKE 4: LEVEL 3+ (KONKRETES THEMA — DYNAMISCHE TABS)
      ========================================================================= */
@@ -403,6 +784,7 @@
       appendFormulaCards(body, node.formulas, 'Zentrale Merkformeln');
       appendCompetencies(body, node.competencies, 'Kompetenzen im Niedersachsen-Abitur');
       appendCrossLinksSection(body, node.id);
+      appendNotesSection(body, node);
       return;
     }
 
@@ -476,8 +858,6 @@
         return true;
       });
 
-      const casName = MG.state.casTool === 'geogebra' ? 'GeoGebra' : 'TI-Nspire';
-
       // Sektion 1: Eigenständige abiturähnliche Aufgaben (Teil A rechnerfrei / Teil B CAS)
       if (filteredAbi.length) {
         const abiHead = document.createElement('div');
@@ -486,109 +866,7 @@
         body.appendChild(abiHead);
 
         for (const task of filteredAbi) {
-          const isHmf = Boolean(task.hilfsmittelfrei || task.examPart === 'Teil A');
-          const card = document.createElement('div');
-          card.className = 'example-card abi-task-card';
-
-          const head = document.createElement('div');
-          head.className = 'example-head';
-          head.innerHTML =
-            '<div class="example-title">' + escapeHtml(task.title) + '</div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              (isHmf
-                ? '<span class="badge badge-hmf">Teil A · Rechnerfrei</span>'
-                : '<span class="badge badge-cas">Teil B · Mit Hilfsmitteln (CAS)</span>') +
-              (task.be ? '<span class="badge badge-be">' + escapeHtml(String(task.be)) + ' BE</span>' : '') +
-              (task.afbRange ? '<span class="badge badge-afb">' + escapeHtml(task.afbRange) + '</span>' : '') +
-            '</div>';
-          card.appendChild(head);
-
-          if (task.intro) {
-            const introEl = document.createElement('div');
-            introEl.className = 'example-task';
-            renderTextWithInlineMath(introEl, task.intro);
-            card.appendChild(introEl);
-          }
-
-          if (task.introTex) {
-            const iTex = document.createElement('div');
-            iTex.className = 'latex-block';
-            renderLatex(iTex, task.introTex, true);
-            card.appendChild(iTex);
-          }
-
-          if (Array.isArray(task.subtasks) && task.subtasks.length) {
-            const subList = document.createElement('div');
-            subList.className = 'subtask-list';
-            for (const st of task.subtasks) {
-              const row = document.createElement('div');
-              row.className = 'subtask-item';
-              const lbl = document.createElement('span');
-              lbl.className = 'subtask-label';
-              lbl.textContent = st.label || '';
-              const txt = document.createElement('div');
-              txt.className = 'subtask-text';
-              renderTextWithInlineMath(txt, st.text || '');
-              row.appendChild(lbl);
-              row.appendChild(txt);
-              if (st.be) {
-                const beSpan = document.createElement('span');
-                beSpan.className = 'subtask-be';
-                beSpan.textContent = '[' + st.be + ' BE]';
-                row.appendChild(beSpan);
-              }
-              subList.appendChild(row);
-            }
-            card.appendChild(subList);
-          }
-
-          const solToggle = document.createElement('button');
-          solToggle.type = 'button';
-          solToggle.className = 'solution-toggle';
-          const closedLabel = (!isHmf && task.casSolution)
-            ? ('Erwartungshorizont & ' + casName + '-Lösung anzeigen')
-            : 'Erwartungshorizont / Musterlösung anzeigen';
-          solToggle.textContent = closedLabel;
-
-          const solPanel = document.createElement('div');
-          solPanel.className = 'solution-panel';
-
-          for (const step of (task.solutionSteps || [])) {
-            const sr = document.createElement('div');
-            sr.className = 'step-row';
-            const sl = document.createElement('div');
-            sl.className = 'step-label';
-            sl.textContent = step.label;
-            const stex = document.createElement('div');
-            stex.className = 'latex-block';
-            renderLatex(stex, step.tex, true);
-            sr.appendChild(sl);
-            sr.appendChild(stex);
-            solPanel.appendChild(sr);
-          }
-
-          if (!isHmf && task.casSolution) {
-            const casWin = renderCalculatorWindow(task.casSolution, MG.state.casTool);
-            if (casWin) solPanel.appendChild(casWin);
-          }
-
-          if (task.answerTex) {
-            const ans = document.createElement('div');
-            ans.className = 'latex-block';
-            ans.style.borderColor = 'rgba(52, 211, 153, 0.45)';
-            renderLatex(ans, String.raw`\text{Ergebnis: }\quad ` + task.answerTex, true);
-            solPanel.appendChild(ans);
-          }
-
-          solToggle.addEventListener('click', function () {
-            const open = solPanel.classList.toggle('open');
-            solToggle.textContent = open ? 'Erwartungshorizont verbergen' : closedLabel;
-            if (open && MG.latex.refreshOverflowHints) MG.latex.refreshOverflowHints(solPanel);
-          });
-
-          card.appendChild(solToggle);
-          card.appendChild(solPanel);
-          body.appendChild(card);
+          body.appendChild(buildTaskCard({ kind: 'abi', task, nodeId: node.id }));
         }
       }
 
@@ -600,85 +878,10 @@
         exHead.innerHTML = '<span>Kompakte Übungsaufgaben zum Thema</span><span>' + filteredExamples.length + ' Übung' + (filteredExamples.length > 1 ? 'en' : '') + '</span>';
         body.appendChild(exHead);
 
-        for (const ex of filteredExamples) {
-          const afbNum = Number(ex.afb) || 2;
-          const afbLabel = afbNum === 1 ? 'AFB I' : (afbNum === 3 ? 'AFB III' : 'AFB II');
-          const isHmf = Boolean(ex.hilfsmittelfrei);
-          const card = document.createElement('div');
-          card.className = 'example-card';
-
-          const head = document.createElement('div');
-          head.className = 'example-head';
-          head.innerHTML =
-            '<div class="example-title">' + escapeHtml(ex.title) + '</div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              (isHmf
-                ? '<span class="badge badge-hmf">Teil A · Rechnerfrei</span>'
-                : '<span class="badge badge-cas">Teil B · Mit Hilfsmitteln (CAS)</span>') +
-              '<span class="badge badge-afb-' + afbNum + '">' + afbLabel + '</span>' +
-            '</div>';
-          card.appendChild(head);
-
-          const taskEl = document.createElement('div');
-          taskEl.className = 'example-task';
-          renderTextWithInlineMath(taskEl, ex.task);
-          card.appendChild(taskEl);
-
-          if (ex.taskTex) {
-            const tTex = document.createElement('div');
-            tTex.className = 'latex-block';
-            renderLatex(tTex, ex.taskTex, true);
-            card.appendChild(tTex);
-          }
-
-          const solToggle = document.createElement('button');
-          solToggle.type = 'button';
-          solToggle.className = 'solution-toggle';
-          const closedLabel = (!isHmf && ex.casSolution)
-            ? ('Musterlösung & ' + casName + '-Eingabefenster anzeigen')
-            : 'Musterlösung anzeigen';
-          solToggle.textContent = closedLabel;
-
-          const solPanel = document.createElement('div');
-          solPanel.className = 'solution-panel';
-
-          for (const step of (ex.steps || [])) {
-            const sr = document.createElement('div');
-            sr.className = 'step-row';
-            const sl = document.createElement('div');
-            sl.className = 'step-label';
-            sl.textContent = step.label;
-            const stex = document.createElement('div');
-            stex.className = 'latex-block';
-            renderLatex(stex, step.tex, true);
-            sr.appendChild(sl);
-            sr.appendChild(stex);
-            solPanel.appendChild(sr);
-          }
-
-          if (!isHmf && ex.casSolution) {
-            const casWin = renderCalculatorWindow(ex.casSolution, MG.state.casTool);
-            if (casWin) solPanel.appendChild(casWin);
-          }
-
-          if (ex.answerTex) {
-            const ans = document.createElement('div');
-            ans.className = 'latex-block';
-            ans.style.borderColor = 'rgba(52, 211, 153, 0.45)';
-            renderLatex(ans, String.raw`\text{Ergebnis: }\quad ` + ex.answerTex, true);
-            solPanel.appendChild(ans);
-          }
-
-          solToggle.addEventListener('click', function () {
-            const open = solPanel.classList.toggle('open');
-            solToggle.textContent = open ? 'Lösungsweg verbergen' : closedLabel;
-            if (open && MG.latex.refreshOverflowHints) MG.latex.refreshOverflowHints(solPanel);
-          });
-
-          card.appendChild(solToggle);
-          card.appendChild(solPanel);
-          body.appendChild(card);
-        }
+        allExamples.forEach(function (ex, originalIdx) {
+          if (!filteredExamples.includes(ex)) return;
+          body.appendChild(buildTaskCard({ kind: 'example', example: ex, nodeId: node.id, index: originalIdx }));
+        });
       }
 
       if (filteredAbi.length === 0 && filteredExamples.length === 0) {
@@ -781,10 +984,19 @@
 
     const statusGroup = document.getElementById('modal-status-group');
     const tabsBar = document.getElementById('modal-tabs-bar');
+    const modalFooter = document.getElementById('modal-footer');
+    const focusPinBtn = document.getElementById('modal-focus-pin');
     const isTopic = node.level >= 3;
 
     statusGroup.style.display = isTopic ? 'inline-flex' : 'none';
     tabsBar.style.display = isTopic ? 'flex' : 'none';
+    if (modalFooter) modalFooter.style.display = isTopic ? 'flex' : 'none';
+    if (focusPinBtn) {
+      focusPinBtn.style.display = node.level >= 2 ? 'inline-flex' : 'none';
+      const pinned = store.isNodeFocused(nodeId);
+      focusPinBtn.classList.toggle('active', pinned);
+      focusPinBtn.textContent = pinned ? '★ Im Klausur-Fokus' : '☆ Klausur-Fokus';
+    }
 
     if (isTopic) {
       const st = MG.state.progress[nodeId] || 'offen';
@@ -792,9 +1004,25 @@
         btn.classList.toggle('active', btn.getAttribute('data-status') === st);
       });
 
-      const exCount = (node.examples || []).length;
-      const linkedAbiCount = store.getAbiTasksForNode(nodeId).length;
-      document.getElementById('tab-examples-count').textContent = (exCount + linkedAbiCount) > 0 ? '(' + (exCount + linkedAbiCount) + ')' : '';
+      refreshExamplesTabCount(nodeId);
+
+      const nav = store.getSiblingTopicNav(nodeId);
+      const prevBtn = document.getElementById('modal-prev-topic');
+      const nextBtn = document.getElementById('modal-next-topic');
+      const navInfo = document.getElementById('modal-nav-info');
+      if (prevBtn) {
+        prevBtn.disabled = !nav.prev;
+        prevBtn.textContent = nav.prev ? ('‹ ' + nav.prev.title) : '‹ Anfang';
+        prevBtn.setAttribute('data-target-id', nav.prev ? nav.prev.id : '');
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !nav.next;
+        nextBtn.textContent = nav.next ? (nav.next.title + ' ›') : 'Ende ›';
+        nextBtn.setAttribute('data-target-id', nav.next ? nav.next.id : '');
+      }
+      if (navInfo) {
+        navInfo.textContent = (nav.chapterTitle ? (nav.chapterTitle + ' · ') : '') + 'Thema ' + nav.chapterIndex + '/' + nav.chapterTotal;
+      }
 
       const hasSim = Boolean(node.simulationId && MG.simulations[node.simulationId]);
       const simBtn = document.getElementById('tab-sim-btn');
@@ -858,6 +1086,7 @@
     renderModalBody,
     closeNodeModal,
     renderCalculatorWindow,
+    buildTaskCard,
     getActiveNodeId
   };
 })();

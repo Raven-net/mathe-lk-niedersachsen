@@ -389,6 +389,18 @@
         ctx.stroke();
       }
 
+      // Klausur-Fokus Gold-Ring (Themenebene)
+      if (n.level >= 3 && st.focusIds && st.focusIds.has(n.id)) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 7.5, -Math.PI * 0.35, Math.PI * 1.35);
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = isLight ? '#d97706' : '#fbbf24';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       const indBorder = isLight ? '#ffffff' : '#020307';
 
       // 1. Gruener Simulations-Indikator (oben rechts)
@@ -424,6 +436,30 @@
         ctx.beginPath();
         ctx.arc(n.x - r * 0.82, n.y - r * 0.82, 3.4, 0, Math.PI * 2);
         ctx.fillStyle = isLight ? '#d97706' : '#fbbf24';
+        ctx.fill();
+      }
+
+      // 4. Notiz- / Offene-Frage-Indikator (unten links, Themenebene)
+      const noteEntry = n.level >= 3 && st.notes ? st.notes[n.id] : null;
+      if (noteEntry && noteEntry.hasQuestion) {
+        const qx = n.x - r * 0.84;
+        const qy = n.y + r * 0.78;
+        ctx.beginPath();
+        ctx.arc(qx, qy, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? '#e11d48' : '#fb7185';
+        ctx.fill();
+        ctx.strokeStyle = indBorder;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('?', qx, qy + 0.5);
+      } else if (noteEntry && noteEntry.text && noteEntry.text.trim()) {
+        ctx.beginPath();
+        ctx.arc(n.x - r * 0.84, n.y + r * 0.78, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? '#0284c7' : '#38bdf8';
         ctx.fill();
       }
 
