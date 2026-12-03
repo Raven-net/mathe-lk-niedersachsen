@@ -1071,3 +1071,255 @@
     padding: 13px 14px;
   }
 }
+
+
+/* ---------- Hell-Modus (Light Mode) für Modals, Aufgaben, CAS & Simulationen ---------- */
+[data-theme="light"] .modal-backdrop {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+[data-theme="light"] .modal-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .modal-header,
+[data-theme="light"] .modal-tabs-bar {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .modal-title,
+[data-theme="light"] .def-term,
+[data-theme="light"] .example-title,
+[data-theme="light"] .topic-card-title,
+[data-theme="light"] .formula-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .def-text,
+[data-theme="light"] .example-task,
+[data-theme="light"] .subtask-text {
+  color: #334155;
+}
+
+[data-theme="light"] .modal-crumb button:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="light"] .status-group,
+[data-theme="light"] .cas-switch-wrap {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .status-btn[data-status="offen"].active {
+  background: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+[data-theme="light"] .status-btn[data-status="arbeit"].active {
+  background: rgba(245, 158, 11, 0.2);
+  color: #92400e;
+}
+
+[data-theme="light"] .status-btn[data-status="sicher"].active {
+  background: rgba(16, 185, 129, 0.2);
+  color: #065f46;
+}
+
+[data-theme="light"] .modal-close {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+}
+
+[data-theme="light"] .tab-btn:hover,
+[data-theme="light"] .tab-btn.active {
+  color: #0f172a;
+}
+
+[data-theme="light"] .cas-switch-btn.active {
+  background: rgba(2, 132, 199, 0.15);
+  color: #0369a1;
+}
+
+[data-theme="light"] .cas-switch-btn[data-cas="geogebra"].active {
+  background: rgba(124, 58, 237, 0.15);
+  color: #6d28d9;
+}
+
+[data-theme="light"] .def-card,
+[data-theme="light"] .example-card,
+[data-theme="light"] .pillar-card,
+[data-theme="light"] .chapter-card,
+[data-theme="light"] .topic-card,
+[data-theme="light"] .task-filter-bar,
+[data-theme="light"] .sim-controls,
+[data-theme="light"] .sim-readout,
+[data-theme="light"] .cas-accordion,
+[data-theme="light"] .jump-chip,
+[data-theme="light"] .comp-chip {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-theme="light"] .pillar-card:hover,
+[data-theme="light"] .chapter-card:hover,
+[data-theme="light"] .topic-card:hover,
+[data-theme="light"] .jump-chip:hover {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+[data-theme="light"] .subtask-item {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .subtask-label {
+  color: #0284c7;
+}
+
+[data-theme="light"] .step-row {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-left: 3px solid #0284c7;
+}
+
+[data-theme="light"] .latex-block {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-theme="light"] .latex-block.is-overflowing {
+  background:
+    linear-gradient(90deg, rgba(241, 245, 249, 0) 88%, rgba(2, 132, 199, 0.15) 100%),
+    #f1f5f9;
+}
+
+[data-theme="light"] .cas-card {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.07), #f8fafc);
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+[data-theme="light"] .cas-card.geogebra {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.07), #f8fafc);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+[data-theme="light"] .cas-screen {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+[data-theme="light"] .cas-row {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .cas-in {
+  color: #0369a1;
+}
+
+[data-theme="light"] .cas-out {
+  color: #047857;
+}
+
+[data-theme="light"] .cas-accordion summary {
+  color: #0369a1;
+}
+
+[data-theme="light"] .badge-ea {
+  background: rgba(217, 119, 6, 0.13);
+  border-color: rgba(217, 119, 6, 0.38);
+  color: #92400e;
+}
+
+[data-theme="light"] .badge-hmf {
+  background: rgba(5, 150, 105, 0.13);
+  border-color: rgba(5, 150, 105, 0.38);
+  color: #065f46;
+}
+
+[data-theme="light"] .badge-cas {
+  background: rgba(2, 132, 199, 0.13);
+  border-color: rgba(2, 132, 199, 0.38);
+  color: #0369a1;
+}
+
+[data-theme="light"] .badge-be {
+  background: rgba(124, 58, 237, 0.13);
+  border-color: rgba(124, 58, 237, 0.38);
+  color: #5b21b6;
+}
+
+[data-theme="light"] .badge-afb {
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #334155;
+}
+
+[data-theme="light"] .badge-afb-1 {
+  background: rgba(5, 150, 105, 0.14);
+  color: #065f46;
+}
+
+[data-theme="light"] .badge-afb-2 {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
+[data-theme="light"] .badge-afb-3 {
+  background: rgba(225, 29, 72, 0.13);
+  color: #9f1239;
+}
+
+[data-theme="light"] .mini-tag {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+[data-theme="light"] .mini-tag.sim {
+  background: rgba(5, 150, 105, 0.14);
+  color: #065f46;
+}
+
+[data-theme="light"] .mini-tag.tasks {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
+[data-theme="light"] .mini-tag.abi {
+  background: rgba(217, 119, 6, 0.14);
+  color: #92400e;
+}
+
+[data-theme="light"] .solution-toggle {
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.38);
+  color: #0369a1;
+}
+
+[data-theme="light"] .copy-tex-btn {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+[data-theme="light"] .sim-ctrl label span {
+  color: #0f172a;
+}
+
+[data-theme="light"] .sim-ctrl select {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+[data-theme="light"] .sim-check {
+  color: #334155;
+}
+
+[data-theme="light"] .sim-canvas-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}

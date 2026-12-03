@@ -1,10 +1,11 @@
 # Mathematik LK · Niedersachsen (eA) — Interaktiver Wissensgraph
 
-Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anforderungsniveau, eA)** nach dem niedersächsischen Kerncurriculum — optimiert für **Desktop, Touchscreen-Laptops und Schul-iPads**.
+Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anforderungsniveau, eA)** nach dem niedersächsischen Kerncurriculum — mit umschaltbarem **Dunkel- und Hell-Modus** und Optimierung für **Desktop, Touchscreen-Laptops und Schul-iPads**.
 
 ## Funktionen im Überblick
 
 - **74 Themenknoten & 14 Querverbindungen**: Radial-Graph vom Zentrum *Mathematik LK* in die drei Sachgebiete **Analysis**, **Analytische Geometrie & Lineare Algebra** und **Stochastik**, inklusive kontextbezogener Querverbindungen (*Fokus / Alle / Aus*).
+- **Dunkel- & Hell-Modus**: Umschalter direkt oben rechts im HUD (`☀ Hell` / `☾ Dunkel`) für Graph, Formeln, CAS-Fenster und alle Simulationen.
 - **Kontextabhängige dynamische Masken**:
   - **Ebene 0 (`Mathematik LK`)**: Curriculum-Dashboard mit Fortschritt, Prüfungsaufbau und Arbeitsweisen.
   - **Ebene 1 & 2 (Sachgebiete & Unterkapitel)**: Vertiefte Fachüberblicke mit Leitideen, Entscheidungsregeln, Formeln, Kompetenzen und Themen-Katalog.
@@ -13,16 +14,22 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
   - **54 eigenständige, am Niedersachsen-Abitur orientierte Aufgaben** (27 × **Teil A · Rechnerfrei** ohne CAS-Hilfsmittel und 27 × **Teil B · Mit Hilfsmitteln** inklusive strukturiertem Erwartungshorizont sowie **TI-Nspire CX II-T CAS** / **GeoGebra CAS**-Eingabefenstern).
   - **82 kompakte Übungsaufgaben** direkt zu allen **57 Einzelthemen**, gemeinsam mit den Abiturtrainings filterbar nach Prüfungsteil (*Alle*, *Teil A · Rechnerfrei*, *Teil B · Mit Hilfsmitteln*) sowie *AFB I–III*.
 - **Saubere Formeldarstellung**: Formeln über KaTeX (mit Offline-Fallback) mehrzeilig und ohne störende Scrollbalken dargestellt; mehrschrittige CAS-Lösungen stehen übersichtlich Zeile für Zeile.
-- **9 Interaktive JavaScript-/Canvas-Simulationen**:
+- **15 Interaktive JavaScript-/Canvas-Simulationen (mit festem Koordinatenursprung)**:
   1. Funktionsklassen, Transformationen & Umkehrfunktion (`functions`)
   2. Hauptsatz (HDI) & Integralfunktion (`hdi`)
   3. 3D-Rotationskörper um die x-Achse (`rotation`)
   4. Ableitungsbegriff (Sekante → Tangente) & Kurvendiskussion (`tangent`)
   5. Wachstumsmodelle & Richtungsfeld (`growth`)
-  6. Interaktiver 3D-Vektorraum $\mathbb{R}^3$ (`vectors3d`)
-  7. Übergangsmatrizen & Markow-Ketten (`matrices`)
-  8. Binomialverteilung & Moivre-Laplace (`binomial`)
-  9. Gauß’sche Normalverteilung & $\sigma$-Regeln (`normal`)
+  6. Funktionenscharen & Ortskurve der Extrempunkte (`scharen`)
+  7. Extremwertprobleme unter Nebenbedingung (`extremwert`)
+  8. Interaktiver 3D-Vektorraum $\mathbb{R}^3$ (`vectors3d`)
+  9. Übergangsmatrizen & Markow-Ketten (`matrices`)
+  10. 3D-Geraden: Windschiefheit, Minimalabstand & Punkt–Gerade (`lines3d`)
+  11. Binomialverteilung & Moivre-Laplace (`binomial`)
+  12. Gauß’sche Normalverteilung & $\sigma$-Regeln (`normal`)
+  13. Bedingte Wahrscheinlichkeit, Einheitsquadrat & Satz von Bayes (`bayes`)
+  14. Signifikanztest, Ablehnungsbereich & $\alpha$-/$\beta$-Fehler (`hyptest`)
+  15. Konfidenzintervalle & Stichproben-Überdeckung (`confidence`)
 - **iPad- & Multi-Touch-Optimierung**: Echtes 2-Finger-Pinch-Zoom & Pan direkt im Graphen ohne Browser-Seitenzoom sowie per Finger drehbare 3D-Simulationen.
 
 ## Projektstruktur
@@ -48,10 +55,10 @@ Interaktive, dunkel gestaltete Wissenslandkarte für den **Mathematik-Leistungsk
 │   ├── modal-views.js           # 4 kontextabhängige Modal-Ansichten
 │   └── app.js                   # HUD, Suche & Interaktion
 └── simulations/
-    ├── sim-helpers.js           # HiDPI & mathematische Hilfsfunktionen
-    ├── sim-analysis.js          # functions, hdi, rotation, tangent, growth
-    ├── sim-geometrie.js         # vectors3d, matrices
-    └── sim-stochastik.js        # binomial, normal
+    ├── sim-helpers.js           # HiDPI, Theme-Palette & feste Koordinatengitter
+    ├── sim-analysis.js          # functions, hdi, rotation, tangent, growth, scharen, extremwert
+    ├── sim-geometrie.js         # vectors3d, matrices, lines3d
+    └── sim-stochastik.js        # binomial, normal, bayes, hyptest, confidence
 ```
 
 ## Hosting über GitHub Pages

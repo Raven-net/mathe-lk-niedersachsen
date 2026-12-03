@@ -27,11 +27,11 @@
     const head = document.createElement('div');
     head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;';
     const titleSpan = document.createElement('span');
-    titleSpan.style.cssText = 'font-size:12px;font-weight:700;color:' + (isGgb ? '#ddd6fe' : '#bae6fd') + ';';
+    titleSpan.style.cssText = 'font-size:12px;font-weight:700;color:' + (isGgb ? 'var(--cas-ggb)' : 'var(--cas-ti)') + ';';
     titleSpan.textContent = data.label || data.title || (isGgb ? 'GeoGebra CAS · Eingabefenster' : 'TI-Nspire CX II-T CAS · Eingabefenster');
 
     const metaBadge = document.createElement('span');
-    metaBadge.style.cssText = 'font-family:var(--font-mono);font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;';
+    metaBadge.style.cssText = 'font-family:var(--font-mono);font-size:10.5px;padding:2px 8px;border-radius:6px;background:var(--bg-formula);border:1px solid var(--border-subtle);color:var(--text-muted);';
     metaBadge.textContent = data.menu || (isGgb ? 'CAS-Ansicht' : 'Calculator');
     head.appendChild(titleSpan);
     head.appendChild(metaBadge);
@@ -41,7 +41,7 @@
     screen.className = 'cas-screen';
 
     const winBar = document.createElement('div');
-    winBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748b;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:4px;margin-bottom:2px;';
+    winBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--text-dim);border-bottom:1px solid var(--border-subtle);padding-bottom:4px;margin-bottom:2px;';
     const ggbHeader = Array.isArray(data.lines) && data.lines.length > 1
       ? ('GeoGebra CAS · Zeilen 1–' + data.lines.length)
       : 'GeoGebra CAS · Zeile 1';
@@ -235,7 +235,7 @@
 
       card.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-          '<div style="display:flex;align-items:center;gap:8px;"><span class="dot" style="background:' + cMeta.color + ';width:10px;height:10px;"></span><strong style="font-size:15px;color:#f8fafc;">' + escapeHtml(p.title) + '</strong></div>' +
+          '<div style="display:flex;align-items:center;gap:8px;"><span class="dot" style="background:' + cMeta.color + ';width:10px;height:10px;"></span><strong style="font-size:15px;color:var(--text-main);">' + escapeHtml(p.title) + '</strong></div>' +
           '<span class="mini-tag">' + chapters.length + ' Kapitel</span>' +
         '</div>' +
         '<div style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">' + escapeHtml(p.subtitle || '') + '</div>' +

@@ -558,3 +558,130 @@ html, body {
     font-size: 14px;
   }
 }
+
+
+/* ---------- Hell-Modus (Light Mode) ---------- */
+[data-theme="light"] {
+  --bg-void: #f4f7fb;
+  --bg-obsidian: #eef3f9;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-formula: rgba(15, 23, 42, 0.04);
+  --border-subtle: rgba(15, 23, 42, 0.13);
+  --border-bright: rgba(15, 23, 42, 0.28);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+
+  --cas-ti: #0284c7;
+  --cas-ggb: #6d28d9;
+  --shadow-hud: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --shadow-modal: 0 22px 60px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] body {
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+  color: var(--text-main);
+}
+
+[data-theme="light"] .brand-main {
+  color: #0f172a;
+}
+
+[data-theme="light"] #search-input {
+  background: rgba(15, 23, 42, 0.045);
+  color: #0f172a;
+}
+
+[data-theme="light"] #search-input:focus {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.65);
+}
+
+[data-theme="light"] .search-dropdown {
+  background: #ffffff;
+  border-color: var(--border-bright);
+}
+
+[data-theme="light"] .search-item:hover,
+[data-theme="light"] .search-item.active {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .search-item-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .pill-btn {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+}
+
+[data-theme="light"] .pill-btn:hover {
+  background: rgba(15, 23, 42, 0.11);
+  color: #0f172a;
+}
+
+[data-theme="light"] .pill-btn.active {
+  background: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.28);
+  box-shadow: none;
+}
+
+[data-theme="light"] .pill-btn[data-cat="analysis"].active {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.5);
+  color: #0369a1;
+}
+
+[data-theme="light"] .pill-btn[data-cat="geometrie"].active {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.5);
+  color: #6d28d9;
+}
+
+[data-theme="light"] .pill-btn[data-cat="stochastik"].active {
+  background: rgba(5, 150, 105, 0.14);
+  border-color: rgba(5, 150, 105, 0.5);
+  color: #047857;
+}
+
+[data-theme="light"] .progress-bar-track {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .breadcrumb-bar,
+[data-theme="light"] .hud-bottom-left {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .crumb-btn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="light"] .crumb-btn.current {
+  color: #0f172a;
+}
+
+[data-theme="light"] .icon-btn {
+  background: rgba(15, 23, 42, 0.055);
+  color: #0f172a;
+}
+
+[data-theme="light"] .icon-btn:hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .icon-btn.active {
+  background: rgba(2, 132, 199, 0.15);
+  border-color: rgba(2, 132, 199, 0.5);
+  color: #0369a1;
+}
+
+[data-theme="light"] .toast {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(2, 132, 199, 0.45);
+}

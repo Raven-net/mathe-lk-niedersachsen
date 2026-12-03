@@ -18,6 +18,7 @@
     progress: {},
     collapsed: new Set(),
     casTool: 'tiNspire',
+    theme: 'dark',
     catFilter: 'all',
     eaOnlyFilter: false,
     simOnlyFilter: false,
@@ -152,6 +153,9 @@
       if (parsed.casTool === 'tiNspire' || parsed.casTool === 'geogebra') {
         state.casTool = parsed.casTool;
       }
+      if (parsed.theme === 'light' || parsed.theme === 'dark') {
+        state.theme = parsed.theme;
+      }
       if (parsed.pinnedPositions && typeof parsed.pinnedPositions === 'object') {
         state.pinnedPositions = parsed.pinnedPositions;
       }
@@ -163,8 +167,9 @@
   function savePersistedState() {
     try {
       const payload = {
-        version: 3,
+        version: 4,
         casTool: state.casTool,
+        theme: state.theme,
         progress: state.progress,
         pinnedPositions: state.pinnedPositions
       };

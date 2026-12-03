@@ -838,7 +838,8 @@
           ],
           "answerTex": "\\text{a) } y=0 \\text{ für } x\\to+\\infty;\\quad \\text{b) } y=3 \\text{ und Polstelle } x=1"
         }
-      ]
+      ],
+      "simulationId": "scharen"
     },
     {
       "id": "ana-ableitung",
@@ -1159,7 +1160,8 @@
           ],
           "answerTex": "f'(x)=\\frac{2x}{x^2+3},\\quad g'(x)=8(2x-1)^3"
         }
-      ]
+      ],
+      "simulationId": "tangent"
     },
     {
       "id": "ana-kurven",
@@ -1417,7 +1419,8 @@
           },
           "answerTex": "u = \\sqrt{3} \\approx 1{,}73,\\quad A_{\\max} = 12\\sqrt{3} \\approx 20{,}78\\text{ FE}"
         }
-      ]
+      ],
+      "simulationId": "extremwert"
     },
     {
       "id": "ana-steckbrief",
@@ -1540,7 +1543,8 @@
           },
           "answerTex": "f(x) = -x^3 + 3x^2"
         }
-      ]
+      ],
+      "simulationId": "scharen"
     },
     {
       "id": "ana-scharen",
@@ -1756,7 +1760,8 @@
           },
           "answerTex": "\\begin{gathered} T_t\\bigl(t-1 \\mid -e^{t-1}\\bigr), \\\\[6pt] y_{\\text{Ort}}(x) = -e^x \\end{gathered}"
         }
-      ]
+      ],
+      "simulationId": "scharen"
     },
     {
       "id": "ana-bestand",
@@ -1898,7 +1903,8 @@
           ],
           "answerTex": "F_1(x) = 6e^{0{,}5x-1} + 2,\\quad F_2(x) = \\frac{1}{2}\\sin(2x)"
         }
-      ]
+      ],
+      "simulationId": "hdi"
     },
     {
       "id": "ana-hdi",

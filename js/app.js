@@ -65,6 +65,25 @@
     }
   }
 
+  function applyTheme(theme, silent) {
+    MG.state.theme = theme === 'light' ? 'light' : 'dark';
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.setAttribute('data-theme', MG.state.theme);
+    }
+    const btn = document.getElementById('btn-theme-toggle');
+    if (btn) {
+      btn.textContent = MG.state.theme === 'light' ? '☾ Dunkel' : '☀ Hell';
+      btn.classList.toggle('active', MG.state.theme === 'light');
+    }
+    store.savePersistedState();
+    if (MG.modal && MG.modal.getActiveNodeId()) {
+      MG.modal.renderModalBody();
+    }
+    if (!silent) {
+      showToast(MG.state.theme === 'light' ? 'Heller Modus aktiviert' : 'Dunkler Modus aktiviert');
+    }
+  }
+
   function setCasTool(tool) {
     MG.state.casTool = tool === 'geogebra' ? 'geogebra' : 'tiNspire';
     document.querySelectorAll('#modal-cas-switch .cas-switch-btn').forEach(function (b) {
@@ -79,6 +98,7 @@
     store.loadPersistedState();
     store.rebuildIndices();
     MG.layout.computeLayout(MG.state.nodes);
+    applyTheme(MG.state.theme, true);
     updateProgressUI();
 
     const canvasWrap = document.getElementById('canvas-wrap');
@@ -261,10 +281,15 @@
       }
     });
 
+    document.getElementById('btn-theme-toggle').addEventListener('click', function () {
+      applyTheme(MG.state.theme === 'light' ? 'dark' : 'light', false);
+    });
+
     window.MatheGraphAPI = {
       getNodes: function () { return MG.state.nodes; },
       getAbiTasks: function () { return MG.state.abiTasks; },
-      setCasTool
+      setCasTool,
+      setTheme: applyTheme
     };
   }
 
@@ -274,7 +299,8 @@
     handleNodeClick,
     updateProgressUI,
     updateBreadcrumbBar,
-    setCasTool
+    setCasTool,
+    setTheme: applyTheme
   };
 
   if (typeof document !== 'undefined') {

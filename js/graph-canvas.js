@@ -166,7 +166,9 @@
     ctx.quadraticCurveTo(x, y, x + r, y);
     ctx.closePath();
 
-    ctx.fillStyle = 'rgba(3, 5, 10, ' + (bgAlpha !== undefined ? bgAlpha : 0.86) + ')';
+    ctx.fillStyle = (MG.state.theme === 'light')
+      ? ('rgba(255, 255, 255, ' + (bgAlpha !== undefined ? Math.max(0.92, bgAlpha) : 0.94) + ')')
+      : ('rgba(3, 5, 10, ' + (bgAlpha !== undefined ? bgAlpha : 0.86) + ')');
     ctx.fill();
     if (borderColor) {
       ctx.strokeStyle = borderColor;
@@ -195,6 +197,8 @@
   function drawGraph(now) {
     if (!ctx) return;
     animPhase = (now || 0) * 0.001;
+    const isLight = MG.state.theme === 'light';
+    const lightCatColors = { root: '#d97706', analysis: '#0284c7', geometrie: '#7c3aed', stochastik: '#059669' };
 
     if (flight && flight.active) {
       const rawT = Math.min(1, (now - flight.startTime) / flight.duration);
@@ -216,9 +220,15 @@
 
     ctx.clearRect(0, 0, viewW, viewH);
     const bgGrad = ctx.createRadialGradient(viewW * 0.5, viewH * 0.5, 40, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.78);
-    bgGrad.addColorStop(0, '#090d18');
-    bgGrad.addColorStop(0.55, '#030408');
-    bgGrad.addColorStop(1, '#000000');
+    if (isLight) {
+      bgGrad.addColorStop(0, '#ffffff');
+      bgGrad.addColorStop(0.55, '#f1f5f9');
+      bgGrad.addColorStop(1, '#e2e8f0');
+    } else {
+      bgGrad.addColorStop(0, '#090d18');
+      bgGrad.addColorStop(0.55, '#030408');
+      bgGrad.addColorStop(1, '#000000');
+    }
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, viewW, viewH);
 
@@ -234,7 +244,7 @@
     const worldBottom = camera.y + (viewH / 2) / camera.scale + step;
 
     if (camera.scale > 0.25) {
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.12)';
       const startX = Math.floor(worldLeft / step) * step;
       const startY = Math.floor(worldTop / step) * step;
       for (let gx = startX; gx <= worldRight; gx += step) {
@@ -247,7 +257,9 @@
     [280, 615, 945].forEach(function (r, idx) {
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = idx === 0 ? 'rgba(251, 191, 36, 0.08)' : 'rgba(255, 255, 255, 0.035)';
+      ctx.strokeStyle = isLight
+        ? (idx === 0 ? 'rgba(217, 119, 6, 0.14)' : 'rgba(15, 23, 42, 0.06)')
+        : (idx === 0 ? 'rgba(251, 191, 36, 0.08)' : 'rgba(255, 255, 255, 0.035)');
       ctx.lineWidth = 1 / camera.scale;
       ctx.stroke();
     });
@@ -278,8 +290,8 @@
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       ctx.quadraticCurveTo(ctrlX, ctrlY, n.x, n.y);
-      ctx.strokeStyle = cat.color;
-      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = isLight ? (lightCatColors[n.category] || cat.color) : cat.color;
+      ctx.globalAlpha = !match ? 0.1 : (inFocus ? (n.level <= 2 ? (isLight ? 0.78 : 0.65) : (isLight ? 0.55 : 0.42)) : (isLight ? 0.2 : 0.14));
       ctx.lineWidth = (n.level === 1 ? 3.2 : (n.level === 2 ? 2.1 : 1.35)) / Math.max(0.55, Math.min(1.2, camera.scale));
       ctx.stroke();
     }
@@ -303,9 +315,9 @@
         const cy = my * 0.72 + (mx / normLen) * arcPull * 0.35;
 
         const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-        grad.addColorStop(0, (MG.CAT_META[a.category] || MG.CAT_META.analysis).color);
-        grad.addColorStop(0.5, '#fb7185');
-        grad.addColorStop(1, (MG.CAT_META[b.category] || MG.CAT_META.stochastik).color);
+        grad.addColorStop(0, isLight ? (lightCatColors[a.category] || '#0284c7') : (MG.CAT_META[a.category] || MG.CAT_META.analysis).color);
+        grad.addColorStop(0.5, isLight ? '#e11d48' : '#fb7185');
+        grad.addColorStop(1, isLight ? (lightCatColors[b.category] || '#059669') : (MG.CAT_META[b.category] || MG.CAT_META.stochastik).color);
 
         ctx.save();
         ctx.beginPath();
@@ -314,7 +326,7 @@
         ctx.setLineDash([7 / camera.scale, 6 / camera.scale]);
         ctx.lineDashOffset = -(animPhase * 18) / camera.scale;
         ctx.strokeStyle = grad;
-        ctx.globalAlpha = isTouched ? 0.92 : 0.3;
+        ctx.globalAlpha = isTouched ? 0.92 : (isLight ? 0.42 : 0.3);
         ctx.lineWidth = (isTouched ? 2.3 : 1.3) / Math.max(0.55, camera.scale);
         ctx.stroke();
         ctx.restore();
@@ -322,7 +334,15 @@
         if (isTouched && cl.label) {
           const lx = 0.25 * a.x + 0.5 * cx + 0.25 * b.x;
           const ly = 0.25 * a.y + 0.5 * cy + 0.25 * b.y;
-          drawRoundedPill(lx, ly, '↔ ' + cl.label, '600 ' + Math.round(11 / Math.min(1, camera.scale * 1.1)) + 'px Inter, Segoe UI, sans-serif', '#fecdd3', 'rgba(251, 113, 133, 0.55)', 0.92);
+          drawRoundedPill(
+            lx,
+            ly,
+            '↔ ' + cl.label,
+            '600 ' + Math.round(11 / Math.min(1, camera.scale * 1.1)) + 'px Inter, Segoe UI, sans-serif',
+            isLight ? '#9f1239' : '#fecdd3',
+            isLight ? 'rgba(225, 29, 72, 0.45)' : 'rgba(251, 113, 133, 0.55)',
+            0.94
+          );
         }
       }
     }
@@ -330,6 +350,7 @@
     // Knoten & Erkennbarkeits-Indikatoren (Simulation / Uebungs- & Abituraufgaben / eA)
     for (const n of visibleNodes) {
       const cat = MG.CAT_META[n.category] || MG.CAT_META.root;
+      const strokeCat = isLight ? (lightCatColors[n.category] || cat.color) : cat.color;
       const match = store.matchesFilters(n);
       const inFocus = !activeFocus || highlightSet.has(n.id);
       const isHovered = st.hoveredId === n.id;
@@ -338,12 +359,12 @@
       const r = n.radius || 12;
 
       ctx.save();
-      ctx.globalAlpha = !match ? 0.16 : (inFocus ? 1 : 0.28);
+      ctx.globalAlpha = !match ? 0.16 : (inFocus ? 1 : (isLight ? 0.38 : 0.28));
 
       if (isHovered || isSelected || n.level <= 1) {
         const glowR = r * (isHovered ? 2.6 : 2.1);
         const g = ctx.createRadialGradient(n.x, n.y, r * 0.4, n.x, n.y, glowR);
-        g.addColorStop(0, cat.glow);
+        g.addColorStop(0, isLight ? strokeCat + '44' : cat.glow);
         g.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -353,10 +374,10 @@
 
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = n.id === 'root' ? '#171206' : '#080c16';
+      ctx.fillStyle = isLight ? (n.id === 'root' ? '#fef3c7' : '#ffffff') : (n.id === 'root' ? '#171206' : '#080c16');
       ctx.fill();
       ctx.lineWidth = isHovered || isSelected ? 3 : (n.level <= 2 ? 2.3 : 1.7);
-      ctx.strokeStyle = isSelected ? '#ffffff' : cat.color;
+      ctx.strokeStyle = isSelected ? (isLight ? '#0f172a' : '#ffffff') : strokeCat;
       ctx.stroke();
 
       // Lernstatus-Ring (nur Themenebene)
@@ -368,13 +389,15 @@
         ctx.stroke();
       }
 
+      const indBorder = isLight ? '#ffffff' : '#020307';
+
       // 1. Gruener Simulations-Indikator (oben rechts)
       if (n.level >= 3 && n.simulationId && MG.simulations[n.simulationId]) {
         ctx.beginPath();
         ctx.arc(n.x + r * 0.82, n.y - r * 0.82, 4.4, 0, Math.PI * 2);
-        ctx.fillStyle = '#34d399';
+        ctx.fillStyle = isLight ? '#059669' : '#34d399';
         ctx.fill();
-        ctx.strokeStyle = '#020307';
+        ctx.strokeStyle = indBorder;
         ctx.lineWidth = 1.3;
         ctx.stroke();
       }
@@ -389,9 +412,9 @@
         ctx.lineTo(dx, dy + 4.4);
         ctx.lineTo(dx - 4.4, dy);
         ctx.closePath();
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = isLight ? '#0284c7' : '#38bdf8';
         ctx.fill();
-        ctx.strokeStyle = '#020307';
+        ctx.strokeStyle = indBorder;
         ctx.lineWidth = 1.1;
         ctx.stroke();
       }
@@ -400,7 +423,7 @@
       if (n.eaOnly && n.level >= 2) {
         ctx.beginPath();
         ctx.arc(n.x - r * 0.82, n.y - r * 0.82, 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = '#fbbf24';
+        ctx.fillStyle = isLight ? '#d97706' : '#fbbf24';
         ctx.fill();
       }
 
@@ -408,7 +431,7 @@
       if (st.collapsed.has(n.id)) {
         const cnt = store.countDescendants(n.id);
         if (cnt > 0) {
-          drawRoundedPill(n.x, n.y + r + 13, '+' + cnt, '700 10px JetBrains Mono, monospace', '#fde68a', 'rgba(251, 191, 36, 0.55)', 0.94);
+          drawRoundedPill(n.x, n.y + r + 13, '+' + cnt, '700 10px JetBrains Mono, monospace', isLight ? '#92400e' : '#fde68a', isLight ? 'rgba(217, 119, 6, 0.45)' : 'rgba(251, 191, 36, 0.55)', 0.94);
         }
       }
 
@@ -417,8 +440,8 @@
         const offsetY = st.collapsed.has(n.id) ? r + 32 : r + 16;
         const fontSize = n.level === 0 ? 15 : (n.level === 1 ? 13.5 : (n.level === 2 ? 12 : 11));
         const fontWeight = n.level <= 2 ? '700' : '600';
-        const border = isHovered || isSelected ? cat.color : 'rgba(255,255,255,0.12)';
-        drawRoundedPill(n.x, n.y + offsetY, n.title, fontWeight + ' ' + fontSize + 'px Inter, Segoe UI, sans-serif', '#f8fafc', border, 0.86);
+        const border = isHovered || isSelected ? strokeCat : (isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.12)');
+        drawRoundedPill(n.x, n.y + offsetY, n.title, fontWeight + ' ' + fontSize + 'px Inter, Segoe UI, sans-serif', isLight ? '#0f172a' : '#f8fafc', border, 0.9);
       }
 
       ctx.restore();

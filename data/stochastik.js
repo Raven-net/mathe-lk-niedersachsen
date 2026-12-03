@@ -256,7 +256,8 @@
           ],
           "answerTex": "P(A)=\\frac{1}{9},\\quad P(B)=\\frac{11}{36}"
         }
-      ]
+      ],
+      "simulationId": "bayes"
     },
     {
       "id": "sto-kombinatorik",
@@ -324,7 +325,8 @@
           ],
           "answerTex": "P = \\frac{15}{34} \\approx 44{,}1\\,\\%"
         }
-      ]
+      ],
+      "simulationId": "binomial"
     },
     {
       "id": "sto-bedingt",
@@ -453,7 +455,8 @@
           ],
           "answerTex": "P_M(E)=\\frac{1}{3},\\quad P(M\\cup E)=18\\,\\%"
         }
-      ]
+      ],
+      "simulationId": "bayes"
     },
     {
       "id": "sto-bayes",
@@ -552,7 +555,8 @@
           },
           "answerTex": "P_A(H)=\\frac{48}{67}\\approx 71{,}64\\,\\%"
         }
-      ]
+      ],
+      "simulationId": "bayes"
     },
     {
       "id": "sto-unabh",
@@ -620,7 +624,8 @@
           ],
           "answerTex": "0{,}6\\cdot 0{,}5 = 0{,}30 = P(P\\cap I) \\;\\Rightarrow\\; \\text{unabhängig}"
         }
-      ]
+      ],
+      "simulationId": "bayes"
     },
     {
       "id": "sto-zufall",
@@ -712,7 +717,8 @@
           ],
           "answerTex": "E(X) = 1{,}6\\,\\text{€},\\quad V(X) = 3{,}64"
         }
-      ]
+      ],
+      "simulationId": "confidence"
     },
     {
       "id": "sto-bernoulli",
@@ -1415,7 +1421,7 @@
           "note": "Tatsächliche Irrtumswahrscheinlichkeit α_eff am Ende immer mitangeben!"
         }
       ],
-      "simulationId": "binomial",
+      "simulationId": "hyptest",
       "cas": {
         "attribute": "casTool",
         "tiNspire": {
@@ -1537,7 +1543,7 @@
           "note": "Schnelle Vorabschätzung der Grenzen über μ ± 1,96·σ (bei α=5%)."
         }
       ],
-      "simulationId": "binomial",
+      "simulationId": "hyptest",
       "cas": {
         "attribute": "casTool",
         "tiNspire": {
@@ -1715,7 +1721,8 @@
           },
           "answerTex": "\\alpha \\approx 3{,}40\\,\\%,\\quad \\beta \\approx 9{,}51\\,\\%"
         }
-      ]
+      ],
+      "simulationId": "hyptest"
     },
     {
       "id": "sto-konfidenz",
@@ -1749,7 +1756,7 @@
           "note": "Vierfache Stichprobe halbiert die Intervallbreite."
         }
       ],
-      "simulationId": "normal",
+      "simulationId": "confidence",
       "cas": {
         "attribute": "casTool",
         "tiNspire": {

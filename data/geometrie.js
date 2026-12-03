@@ -384,7 +384,8 @@
           ],
           "answerTex": "\\text{Linear abhängig } (\\vec{c} = 2\\vec{a} + 3\\vec{b})"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-skalar",
@@ -1014,7 +1015,8 @@
           ],
           "answerTex": "S_1(4\\mid 0\\mid 0),\\; S_2(0\\mid 6\\mid 0),\\; S_3(0\\mid 0\\mid 2)"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-lage-gg",
@@ -1147,7 +1149,8 @@
           ],
           "answerTex": "r=2,\\; s=2 \\;\\Rightarrow\\; S(3\\mid 0\\mid 7)"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-lage-ge",
@@ -1339,7 +1342,8 @@
           ],
           "answerTex": "s:\\; \\vec{x}=\\begin{pmatrix}4\\\\2\\\\0\\end{pmatrix}+t\\begin{pmatrix}-2\\\\1\\\\1\\end{pmatrix}"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-winkel",
@@ -1771,7 +1775,8 @@
           },
           "answerTex": "F\\!\\left(\\tfrac{35}{9}\\,\\middle|\\,\\tfrac{13}{9}\\,\\middle|\\,-\\tfrac{8}{9}\\right),\\quad d(P,g) \\approx 1{,}80\\text{ LE}"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-abst-ww",
@@ -1911,7 +1916,8 @@
           },
           "answerTex": "d(g,h) = \\frac{2}{\\sqrt{6}}\\text{ LE} \\approx 0{,}82\\text{ LE}"
         }
-      ]
+      ],
+      "simulationId": "lines3d"
     },
     {
       "id": "geo-gauss",
