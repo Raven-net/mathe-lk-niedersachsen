@@ -1,0 +1,9 @@
+# Urheberrechtlich geschuetzte Abiturklausuren & Erwartungshorizonte nicht ins oeffentliche Repo
+Abiturklausuren/
+
+# System- & Editor-Dateien
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log

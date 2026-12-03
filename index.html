@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mathe LK NDS" />
+  <title>Mathematik LK · Niedersachsen (eA) — Interaktiver Wissensgraph</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="canvas-wrap">
+    <canvas id="graph-canvas"></canvas>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-panel">
+      <div class="brand-title">
+        <span class="brand-orb"></span>
+        <div class="brand-text-wrap">
+          <span class="brand-main">Mathematik LK · Niedersachsen</span>
+          <span class="brand-sub">Kerncurriculum eA · Wissensgraph &amp; Abitur</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="text" placeholder="Thema, Formel oder CAS-Befehl..." autocomplete="off" />
+        <span class="kbd-hint">Strg+K</span>
+        <div id="search-results" class="search-dropdown"></div>
+      </div>
+
+      <button id="btn-toggle-filters" class="icon-btn filter-toggle-btn" type="button">Filter ▾</button>
+    </div>
+
+    <div id="hud-filters-drawer" class="hud-filters-collapsible">
+      <div class="hud-panel">
+        <div id="cat-filters" class="pill-group">
+          <button class="pill-btn active" data-cat="all">Alle</button>
+          <button class="pill-btn" data-cat="analysis"><span class="dot" style="background:var(--cat-analysis)"></span>Analysis</button>
+          <button class="pill-btn" data-cat="geometrie"><span class="dot" style="background:var(--cat-geometrie)"></span>Geometrie &amp; Lin. Alg.</button>
+          <button class="pill-btn" data-cat="stochastik"><span class="dot" style="background:var(--cat-stochastik)"></span>Stochastik</button>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <button id="toggle-ea" class="pill-btn" title="Nur vertiefte eA-Inhalte hervorheben">Nur eA</button>
+        <button id="toggle-sim" class="pill-btn" title="Nur Themen mit interaktiver Simulation hervorheben">Simulation</button>
+        <button id="toggle-tasks" class="pill-btn" title="Nur Themen mit Übungs- oder Abituraufgaben hervorheben">Mit Aufgaben</button>
+      </div>
+
+      <div class="hud-panel">
+        <span class="hud-label">Quer</span>
+        <div id="crosslink-mode" class="pill-group">
+          <button class="pill-btn active" data-cl="focus">Fokus</button>
+          <button class="pill-btn" data-cl="all">Alle</button>
+          <button class="pill-btn" data-cl="off">Aus</button>
+        </div>
+        <button id="mode-discover" class="pill-btn" title="Unterkapitel ein-/ausklappen zum schrittweisen Erkunden">Entdecken</button>
+      </div>
+    </div>
+
+    <div class="hud-panel">
+      <div class="progress-wrap" title="Lernfortschritt im Leistungskurs">
+        <div class="progress-bar-track"><div id="progress-fill" class="progress-bar-fill"></div></div>
+        <span id="progress-text" class="progress-text">0 / 0</span>
+      </div>
+      <button id="btn-add-node" class="icon-btn" type="button">+ Knoten</button>
+      <button id="btn-json-modal" class="icon-btn" type="button">JSON</button>
+    </div>
+  </header>
+
+  <nav id="breadcrumb-bar" class="breadcrumb-bar"></nav>
+
+  <div class="hud-bottom-left">
+    <span class="legend-item"><span class="dot" style="background:#34d399"></span>Simulation</span>
+    <span class="legend-item"><span style="color:#38bdf8;font-size:11px;line-height:1;">◆</span>Aufgaben / Abitur</span>
+    <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>eA-Vertiefung</span>
+    <span style="color:var(--text-dim);">·</span>
+    <span>2 Finger: Zoom &amp; Pan · Tipp: Thema · Doppeltipp: Klappen</span>
+  </div>
+
+  <div class="hud-bottom-right">
+    <button id="zoom-out" class="icon-btn" type="button" title="Herauszoomen">−</button>
+    <span id="zoom-level" class="zoom-badge">100%</span>
+    <button id="zoom-in" class="icon-btn" type="button" title="Hineinzoomen">+</button>
+    <button id="zoom-fit" class="icon-btn" type="button" title="Gesamten Graphen einpassen">Einpassen</button>
+    <button id="toggle-labels" class="icon-btn active" type="button" title="Detail-Labels bei kleiner Ansicht ein-/ausblenden">Labels</button>
+  </div>
+
+  <!-- Kontextabhaengiges Modal -->
+  <div id="node-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modal-accent" class="modal-accent"></div>
+      <div class="modal-header">
+        <div class="modal-header-top">
+          <div id="modal-breadcrumb" class="modal-crumb"></div>
+          <div class="modal-actions-top">
+            <div id="modal-status-group" class="status-group" title="Eigenen Lernstand markieren">
+              <button class="status-btn" type="button" data-status="offen">Offen</button>
+              <button class="status-btn" type="button" data-status="arbeit">In Arbeit</button>
+              <button class="status-btn" type="button" data-status="sicher">Verstanden ✓</button>
+            </div>
+            <button id="modal-close" class="modal-close" type="button" title="Schließen (Esc)">×</button>
+          </div>
+        </div>
+        <div id="modal-badges" class="modal-badges"></div>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-summary" class="modal-summary"></p>
+      </div>
+
+      <div id="modal-tabs-bar" class="modal-tabs-bar">
+        <div id="modal-tabs" class="modal-tabs">
+          <button class="tab-btn active" type="button" data-tab="defs">Überblick &amp; Formeln</button>
+          <button class="tab-btn" type="button" data-tab="examples">Aufgaben &amp; CAS <span id="tab-examples-count"></span></button>
+          <button id="tab-sim-btn" class="tab-btn" type="button" data-tab="sim"><span id="tab-sim-dot" class="sim-dot"></span>Interaktive Simulation</button>
+        </div>
+        <div id="modal-cas-switch" class="cas-switch-wrap" title="Rechnermodus für Aufgabenbeispiele">
+          <button class="cas-switch-btn active" type="button" data-cas="tiNspire">TI-Nspire CAS</button>
+          <button class="cas-switch-btn" type="button" data-cas="geogebra">GeoGebra (vorbereitet)</button>
+        </div>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- + Knoten Editor Modal -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card compact">
+      <div class="modal-accent" style="background:linear-gradient(90deg, #38bdf8, #34d399);"></div>
+      <div class="modal-header">
+        <div class="modal-header-top">
+          <h2 class="modal-title" style="font-size:18px;">Neuen Knoten zum Graphen hinzufügen</h2>
+          <button id="editor-close" class="modal-close" type="button">×</button>
+        </div>
+        <p class="modal-summary">Erweitert den Graphen lokal im Browser (wird in <code>localStorage</code> gespeichert und per JSON exportierbar).</p>
+      </div>
+      <form id="editor-form" class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-parent">Übergeordneter Knoten</label>
+            <select id="ed-parent" required></select>
+          </div>
+          <div class="field">
+            <label for="ed-title">Thementitel *</label>
+            <input id="ed-title" type="text" required placeholder="z. B. Partielle Integration (Ausblick)" />
+          </div>
+          <div class="field">
+            <label for="ed-subtitle">Kurzbeschreibung / Untertitel</label>
+            <input id="ed-subtitle" type="text" placeholder="z. B. Produktintegration für Spezialfälle" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:18px; flex-wrap:wrap;">
+          <label class="sim-check"><input id="ed-ea" type="checkbox" checked /> Vertiefung im eA-Kurs</label>
+          <label class="sim-check"><input id="ed-hmf" type="checkbox" /> Auch hilfsmittelfrei relevant</label>
+        </div>
+
+        <div class="field">
+          <label for="ed-summary">Zusammenfassung *</label>
+          <textarea id="ed-summary" required placeholder="Worum geht es in diesem Unterkapitel im Niedersachsen-LK?"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-def-term">Definition / Satz (Titel)</label>
+            <input id="ed-def-term" type="text" placeholder="z. B. Merkregel" />
+          </div>
+          <div class="field">
+            <label for="ed-def-text">Definition (Erklärung)</label>
+            <input id="ed-def-text" type="text" placeholder="Kurze präzise Formulierung" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-formula-title">Zentrale Formel (Titel)</label>
+            <input id="ed-formula-title" type="text" placeholder="z. B. Berechnungsformel" />
+          </div>
+          <div class="field">
+            <label for="ed-formula-tex">LaTeX-Code der Formel</label>
+            <input id="ed-formula-tex" type="text" placeholder="z. B. \int_a^b f(x)\,dx = F(b)-F(a)" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-cas-cmd">TI-Nspire CAS Befehl</label>
+            <input id="ed-cas-cmd" type="text" placeholder="z. B. solve(f(x)=0, x)" />
+          </div>
+          <div class="field">
+            <label for="ed-cas-example">TI-Nspire Beispielrechnung (Eingabe → Ergebnis)</label>
+            <input id="ed-cas-example" type="text" placeholder="z. B. solve(x^2-4=0,x) -> x=-2 or x=2" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-ex-title">Optionale Beispielaufgabe (Titel)</label>
+            <input id="ed-ex-title" type="text" placeholder="z. B. Typische Übungsaufgabe" />
+          </div>
+          <div class="field">
+            <label for="ed-ex-afb">AFB dieser Beispielaufgabe</label>
+            <select id="ed-ex-afb">
+              <option value="1">AFB I · Grundlagen</option>
+              <option value="2" selected>AFB II · Anwenden</option>
+              <option value="3">AFB III · Transfer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-ex-task">Aufgabenstellung</label>
+            <input id="ed-ex-task" type="text" placeholder="Aufgabentext..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ed-ex-solution">Lösungsweg / Lösungsattribut (LaTeX oder Text)</label>
+          <input id="ed-ex-solution" type="text" placeholder="z. B. F(x) = \frac{1}{3}x^3 \Rightarrow A = 9" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-cross-target">Optionale Querverbindung zu</label>
+            <select id="ed-cross-target">
+              <option value="">— keine Querverbindung —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-cross-label">Grund der Querverbindung</label>
+            <input id="ed-cross-label" type="text" placeholder="z. B. Nutzt LGS aus Gauß-Verfahren" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:6px;">
+          <button type="submit" class="primary-btn">Knoten speichern &amp; im Graph anzeigen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JSON Export / Import Modal -->
+  <div id="json-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card compact">
+      <div class="modal-accent" style="background:linear-gradient(90deg, #a78bfa, #fbbf24);"></div>
+      <div class="modal-header">
+        <div class="modal-header-top">
+          <h2 class="modal-title" style="font-size:18px;">Graph exportieren, importieren &amp; verwalten</h2>
+          <button id="json-close" class="modal-close" type="button">×</button>
+        </div>
+        <p class="modal-summary">Sichere deine Weiterentwicklungen, eigenen Aufgaben, Lernfortschritt und Abitur-Verknüpfungen als JSON-Datei.</p>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button id="json-export" class="primary-btn" type="button">Als .json herunterladen</button>
+          <label class="icon-btn" style="display:inline-flex; align-items:center;">
+            JSON-Datei wählen <input id="json-import-file" type="file" accept=".json" style="display:none;" />
+          </label>
+          <button id="json-reset" class="danger-btn" type="button">Auf Niedersachsen-Standard zurücksetzen</button>
+        </div>
+        <div class="field">
+          <label for="json-import-text">Oder JSON direkt einfügen:</label>
+          <textarea id="json-import-text" style="min-height:150px;" placeholder='{"nodes": [...], "crossLinks": [...]}'></textarea>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span id="json-status-msg" style="font-size:12px; color:var(--text-muted);"></span>
+          <button id="json-import-apply" class="icon-btn" type="button">Eingefügtes JSON laden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Modulare Softwarepaket-Skripte (laeuft ueber Web-Hosting und file://) -->
+  <script src="data/curriculum-meta.js"></script>
+  <script src="data/analysis.js"></script>
+  <script src="data/geometrie.js"></script>
+  <script src="data/stochastik.js"></script>
+  <script src="data/abitur-index.js"></script>
+
+  <script src="js/latex.js"></script>
+  <script src="simulations/sim-helpers.js"></script>
+  <script src="simulations/sim-analysis.js"></script>
+  <script src="simulations/sim-geometrie.js"></script>
+  <script src="simulations/sim-stochastik.js"></script>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/graph-canvas.js"></script>
+  <script src="js/gestures.js"></script>
+  <script src="js/modal-views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
