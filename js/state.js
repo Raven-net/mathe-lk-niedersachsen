@@ -21,8 +21,7 @@
     theme: 'dark',
     catFilter: 'all',
     eaOnlyFilter: false,
-    simOnlyFilter: false,
-    tasksOnlyFilter: false,
+    statusFilters: new Set(),
     taskAfbFilter: 'all', // nur im Aufgaben-Tab: 'all' | '1' | '2' | '3'
     abiPartFilter: 'all', // 'all' | 'Teil A' | 'Teil B'
     crossLinkMode: 'focus',
@@ -137,8 +136,17 @@
     if (node.id === 'root') return true;
     if (state.catFilter !== 'all' && node.category !== state.catFilter) return false;
     if (state.eaOnlyFilter && !node.eaOnly && node.level >= 2) return false;
-    if (state.simOnlyFilter && !(node.simulationId && MG.simulations[node.simulationId]) && node.level >= 2) return false;
-    if (state.tasksOnlyFilter && !hasTasksOrAbi(node) && node.level >= 3) return false;
+    if (state.statusFilters.size > 0) {
+      if (node.level >= 3) {
+        return state.statusFilters.has(state.progress[node.id] || 'offen');
+      }
+      const hasMatch = getSubtreeTopics(node.id).some(function (t) {
+        if (state.catFilter !== 'all' && t.category !== state.catFilter) return false;
+        if (state.eaOnlyFilter && !t.eaOnly) return false;
+        return state.statusFilters.has(state.progress[t.id] || 'offen');
+      });
+      if (!hasMatch) return false;
+    }
     return true;
   }
 

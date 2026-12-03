@@ -49,8 +49,11 @@
 
       <div class="hud-panel">
         <button id="toggle-ea" class="pill-btn" title="Nur vertiefte eA-Inhalte hervorheben">Nur eA</button>
-        <button id="toggle-sim" class="pill-btn" title="Nur Themen mit interaktiver Simulation hervorheben">Simulation</button>
-        <button id="toggle-tasks" class="pill-btn" title="Nur Themen mit Übungs- oder Abituraufgaben hervorheben">Mit Aufgaben</button>
+        <div id="status-filters" class="pill-group" title="Nach eigenem Lernstand filtern (Mehrfachauswahl möglich)">
+          <button class="pill-btn" type="button" data-status-filter="offen" title="Themen mit Status „Offen“ hervorheben"><span class="dot" style="background:#94a3b8"></span>Offen</button>
+          <button class="pill-btn" type="button" data-status-filter="arbeit" title="Themen mit Status „In Arbeit“ hervorheben"><span class="dot" style="background:#f59e0b"></span>In Arbeit</button>
+          <button class="pill-btn" type="button" data-status-filter="sicher" title="Themen mit Status „Verstanden“ hervorheben"><span class="dot" style="background:#10b981"></span>Verstanden</button>
+        </div>
       </div>
 
       <div class="hud-panel">

@@ -326,6 +326,24 @@ html, body {
   color: #a7f3d0;
 }
 
+.pill-btn[data-status-filter="offen"].active {
+  background: rgba(148, 163, 184, 0.22);
+  border-color: rgba(148, 163, 184, 0.55);
+  color: #f1f5f9;
+}
+
+.pill-btn[data-status-filter="arbeit"].active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.58);
+  color: #fde68a;
+}
+
+.pill-btn[data-status-filter="sicher"].active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.58);
+  color: #a7f3d0;
+}
+
 .dot {
   width: 7px;
   height: 7px;
@@ -645,6 +663,24 @@ html, body {
   background: rgba(5, 150, 105, 0.14);
   border-color: rgba(5, 150, 105, 0.5);
   color: #047857;
+}
+
+[data-theme="light"] .pill-btn[data-status-filter="offen"].active {
+  background: rgba(100, 116, 139, 0.16);
+  border-color: rgba(100, 116, 139, 0.5);
+  color: #334155;
+}
+
+[data-theme="light"] .pill-btn[data-status-filter="arbeit"].active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(217, 119, 6, 0.52);
+  color: #92400e;
+}
+
+[data-theme="light"] .pill-btn[data-status-filter="sicher"].active {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(5, 150, 105, 0.52);
+  color: #065f46;
 }
 
 [data-theme="light"] .progress-bar-track {

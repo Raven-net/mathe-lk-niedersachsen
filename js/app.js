@@ -192,14 +192,17 @@
       e.currentTarget.classList.toggle('active', MG.state.eaOnlyFilter);
     });
 
-    document.getElementById('toggle-sim').addEventListener('click', function (e) {
-      MG.state.simOnlyFilter = !MG.state.simOnlyFilter;
-      e.currentTarget.classList.toggle('active', MG.state.simOnlyFilter);
-    });
-
-    document.getElementById('toggle-tasks').addEventListener('click', function (e) {
-      MG.state.tasksOnlyFilter = !MG.state.tasksOnlyFilter;
-      e.currentTarget.classList.toggle('active', MG.state.tasksOnlyFilter);
+    document.getElementById('status-filters').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-status-filter]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-status-filter');
+      if (MG.state.statusFilters.has(key)) {
+        MG.state.statusFilters.delete(key);
+        btn.classList.remove('active');
+      } else {
+        MG.state.statusFilters.add(key);
+        btn.classList.add('active');
+      }
     });
 
     document.getElementById('crosslink-mode').addEventListener('click', function (e) {
