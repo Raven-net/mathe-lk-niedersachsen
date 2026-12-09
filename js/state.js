@@ -34,7 +34,10 @@
     selectedId: null,
     hoveredId: null,
     activeTab: 'defs',
-    pinnedPositions: {}
+    pinnedPositions: {},
+    inputMode: 'classic',
+    preferredInputMode: null,
+    handVideoMode: 'pip'
   };
 
   let nodeById = new Map();
@@ -388,6 +391,12 @@
       if (parsed.pinnedPositions && typeof parsed.pinnedPositions === 'object') {
         state.pinnedPositions = parsed.pinnedPositions;
       }
+      if (parsed.preferredInputMode === 'classic') {
+        state.preferredInputMode = 'classic';
+      }
+      if (parsed.handVideoMode === 'pip' || parsed.handVideoMode === 'ar' || parsed.handVideoMode === 'off') {
+        state.handVideoMode = parsed.handVideoMode;
+      }
     } catch (err) {
       /* ignore malformed localStorage */
     }
@@ -403,7 +412,9 @@
         solvedTasks: state.solvedTasks,
         focusIds: Array.from(state.focusIds),
         notes: state.notes,
-        pinnedPositions: state.pinnedPositions
+        pinnedPositions: state.pinnedPositions,
+        preferredInputMode: state.preferredInputMode,
+        handVideoMode: state.handVideoMode
       };
       localStorage.setItem(MG.STORAGE_KEY, JSON.stringify(payload));
     } catch (err) {
@@ -422,6 +433,8 @@
     state.focusOnlyFilter = false;
     state.notes = {};
     state.pinnedPositions = {};
+    state.preferredInputMode = null;
+    state.handVideoMode = 'pip';
     rebuildIndices();
   }
 

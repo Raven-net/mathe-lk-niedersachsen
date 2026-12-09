@@ -155,6 +155,8 @@
       }
     });
 
+    if (MG.handTracking) MG.handTracking.init();
+
     /* ---------- Suche (Strg+K) mit Kameraflug ---------- */
     const searchInput = document.getElementById('search-input');
     const searchDropdown = document.getElementById('search-results');
@@ -354,14 +356,36 @@
 
     /* ---------- Tastaturkuerzel ---------- */
     window.addEventListener('keydown', function (e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      const isEditing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         searchInput.focus();
         searchInput.select();
       } else if (e.key === 'Escape') {
+        if (MG.handTracking && MG.handTracking.isOverlayOpen()) {
+          MG.handTracking.closeStartOverlayClassic();
+          return;
+        }
+        const handHelp = document.getElementById('hand-help-popover');
+        const handHelpBtn = document.getElementById('btn-hand-help');
+        if (handHelp && handHelp.classList.contains('open')) {
+          handHelp.classList.remove('open');
+          if (handHelpBtn) handHelpBtn.classList.remove('active');
+        }
         MG.modal.closeNodeModal();
         if (MG.examTrainer) MG.examTrainer.closeExamModal();
         searchDropdown.classList.remove('open');
+      } else if (!isEditing && !e.ctrlKey && !e.metaKey && !e.altKey && MG.handTracking) {
+        const key = e.key.toLowerCase();
+        if (key === 'h') {
+          MG.handTracking.toggleHandMode();
+        } else if (key === 's' && MG.handTracking.isActive()) {
+          MG.handTracking.toggleSkeleton();
+        } else if (key === 'i' && MG.handTracking.isActive()) {
+          MG.handTracking.toggleCallouts();
+        }
       }
     });
 
@@ -373,7 +397,10 @@
       getNodes: function () { return MG.state.nodes; },
       getAbiTasks: function () { return MG.state.abiTasks; },
       setCasTool,
-      setTheme: applyTheme
+      setTheme: applyTheme,
+      startHandMode: function () { return MG.handTracking ? MG.handTracking.startHandMode() : Promise.resolve(false); },
+      stopHandMode: function () { if (MG.handTracking) MG.handTracking.stopHandMode(false); },
+      getInputMode: function () { return MG.state.inputMode; }
     };
   }
 

@@ -219,18 +219,24 @@
     updateZoomBadge();
 
     ctx.clearRect(0, 0, viewW, viewH);
-    const bgGrad = ctx.createRadialGradient(viewW * 0.5, viewH * 0.5, 40, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.78);
-    if (isLight) {
-      bgGrad.addColorStop(0, '#ffffff');
-      bgGrad.addColorStop(0.55, '#f1f5f9');
-      bgGrad.addColorStop(1, '#e2e8f0');
+    const arBackdrop = MG.state.inputMode === 'hand' && MG.state.handVideoMode === 'ar';
+    if (arBackdrop) {
+      ctx.fillStyle = isLight ? 'rgba(241, 245, 249, 0.58)' : 'rgba(5, 9, 18, 0.56)';
+      ctx.fillRect(0, 0, viewW, viewH);
     } else {
-      bgGrad.addColorStop(0, '#090d18');
-      bgGrad.addColorStop(0.55, '#030408');
-      bgGrad.addColorStop(1, '#000000');
+      const bgGrad = ctx.createRadialGradient(viewW * 0.5, viewH * 0.5, 40, viewW * 0.5, viewH * 0.5, Math.max(viewW, viewH) * 0.78);
+      if (isLight) {
+        bgGrad.addColorStop(0, '#ffffff');
+        bgGrad.addColorStop(0.55, '#f1f5f9');
+        bgGrad.addColorStop(1, '#e2e8f0');
+      } else {
+        bgGrad.addColorStop(0, '#090d18');
+        bgGrad.addColorStop(0.55, '#030408');
+        bgGrad.addColorStop(1, '#000000');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, viewW, viewH);
     }
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, viewW, viewH);
 
     ctx.save();
     ctx.translate(viewW / 2, viewH / 2);

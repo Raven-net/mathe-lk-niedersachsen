@@ -1,0 +1,696 @@
+/* ---------- Hand-Tracking & Eingabemodus-Auswahl ---------- */
+
+#hand-webcam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#graph-canvas {
+  position: relative;
+  z-index: 1;
+}
+
+body.hand-ar-active #hand-webcam {
+  opacity: 0.45;
+}
+
+[data-theme="light"] body.hand-ar-active #hand-webcam {
+  opacity: 0.34;
+}
+
+#hand-overlay-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 160;
+  pointer-events: none;
+  display: none;
+}
+
+#hand-overlay-canvas.active {
+  display: block;
+}
+
+/* ---------- HUD Button ---------- */
+.hand-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hand-mode-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #e0f2fe;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.24);
+}
+
+.hand-mode-btn.active::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+[data-theme="light"] .hand-mode-btn.active {
+  background: rgba(2, 132, 199, 0.16);
+  border-color: rgba(2, 132, 199, 0.55);
+  color: #0369a1;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.16);
+}
+
+/* ---------- Start-Auswahl Overlay ---------- */
+#input-mode-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.82) 0%, rgba(2, 4, 9, 0.94) 76%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 1;
+  transition: opacity 0.28s ease;
+  overflow-y: auto;
+}
+
+#input-mode-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input-mode-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 26px 26px 22px;
+  border-radius: 22px;
+  background: rgba(11, 16, 28, 0.94);
+  border: 1px solid var(--border-bright);
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+}
+
+.input-mode-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.input-mode-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.input-mode-sub {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto 20px;
+}
+
+.input-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.mode-option-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.mode-option-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.mode-option-card:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mode-option-classic:hover:not(:disabled) {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 12px 28px rgba(251, 191, 36, 0.12);
+}
+
+.mode-option-hand {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.11) 0%, rgba(167, 139, 250, 0.06) 100%);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.mode-option-hand:hover:not(:disabled) {
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.18) 0%, rgba(167, 139, 250, 0.1) 100%);
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.18);
+}
+
+.mode-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mode-option-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mode-option-hand .mode-option-icon {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.mode-option-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.mode-option-hand .mode-option-badge {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+}
+
+.mode-option-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.mode-option-desc {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.mode-option-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mode-option-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+.mode-option-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mode-option-hand .mode-option-cta {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.88), rgba(14, 165, 233, 0.92));
+  color: #04131f;
+  border-color: rgba(186, 230, 253, 0.65);
+}
+
+.input-mode-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.input-mode-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.input-mode-remember-label input {
+  width: 15px;
+  height: 15px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.input-mode-hint-pill {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+#hand-start-status {
+  margin-top: 12px;
+  min-height: 18px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: #7dd3fc;
+}
+
+#hand-start-status.error {
+  color: #fda4af;
+}
+
+/* ---------- Schwebendes Hand-Dock & PiP ---------- */
+#hand-dock {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(62px, calc(env(safe-area-inset-bottom) + 54px));
+  z-index: 150;
+  width: 224px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: var(--shadow-hud);
+}
+
+#hand-dock.visible {
+  display: flex;
+}
+
+.hand-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hand-status-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+#hand-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #64748b;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+#hand-status-dot.idle {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+}
+
+#hand-status-dot.ready {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+#hand-status-dot.pinching {
+  background: #38bdf8;
+  box-shadow: 0 0 11px rgba(56, 189, 248, 0.95);
+}
+
+#hand-status-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hand-dock-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.hand-dock-close:hover {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #ffe4e6;
+}
+
+#hand-pip-wrap {
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#hand-pip-wrap.pip-hidden {
+  display: none;
+}
+
+#hand-pip-canvas {
+  width: 100%;
+  height: 112px;
+  border-radius: 8px;
+  display: block;
+}
+
+.hand-dock-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.hand-dock-btn {
+  padding: 5px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.hand-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #f8fafc;
+}
+
+.hand-dock-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+}
+
+.hand-dock-btn.danger:hover {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.55);
+  color: #fecdd3;
+}
+
+/* ---------- Gesten-Hilfe Popover ---------- */
+#hand-help-popover {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(258px, calc(env(safe-area-inset-bottom) + 250px));
+  z-index: 155;
+  width: 280px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(10, 15, 27, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: var(--shadow-modal);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#hand-help-popover.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hand-help-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.hand-help-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+}
+
+.hand-help-row:last-child {
+  border-bottom: none;
+}
+
+.hand-help-key {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.hand-help-desc {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ---------- Hand-Cursor Hover Highlight ---------- */
+.hand-hover {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.85), 0 0 14px rgba(56, 189, 248, 0.32) !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .input-mode-card {
+    padding: 20px 16px 18px;
+  }
+  .input-mode-title {
+    font-size: 20px;
+  }
+  .input-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  #hand-dock {
+    width: 196px;
+  }
+  #hand-pip-canvas {
+    height: 98px;
+  }
+}
+
+/* ---------- Hell-Modus Overrides ---------- */
+[data-theme="light"] #input-mode-overlay {
+  background: radial-gradient(circle at 50% 35%, rgba(241, 245, 249, 0.84) 0%, rgba(226, 232, 240, 0.94) 78%);
+}
+
+[data-theme="light"] .input-mode-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .input-mode-eyebrow {
+  color: #0284c7;
+}
+
+[data-theme="light"] .input-mode-title,
+[data-theme="light"] .mode-option-name {
+  color: #0f172a;
+}
+
+[data-theme="light"] .mode-option-card {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .mode-option-card:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.055);
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+[data-theme="light"] .mode-option-classic:hover:not(:disabled) {
+  border-color: rgba(217, 119, 6, 0.55);
+  box-shadow: 0 12px 28px rgba(217, 119, 6, 0.12);
+}
+
+[data-theme="light"] .mode-option-hand {
+  background: linear-gradient(155deg, rgba(2, 132, 199, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border-color: rgba(2, 132, 199, 0.32);
+}
+
+[data-theme="light"] .mode-option-hand:hover:not(:disabled) {
+  background: linear-gradient(155deg, rgba(2, 132, 199, 0.16) 0%, rgba(124, 58, 237, 0.08) 100%);
+  border-color: rgba(2, 132, 199, 0.65);
+}
+
+[data-theme="light"] .mode-option-icon {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .mode-option-hand .mode-option-icon {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+[data-theme="light"] .mode-option-badge {
+  background: rgba(15, 23, 42, 0.07);
+  color: #475569;
+}
+
+[data-theme="light"] .mode-option-hand .mode-option-badge {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
+[data-theme="light"] .mode-option-tag {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+[data-theme="light"] .mode-option-cta {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .mode-option-hand .mode-option-cta {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  border-color: rgba(2, 132, 199, 0.8);
+}
+
+[data-theme="light"] #hand-start-status {
+  color: #0284c7;
+}
+
+[data-theme="light"] #hand-start-status.error {
+  color: #be123c;
+}
+
+[data-theme="light"] #hand-dock {
+  border-color: rgba(2, 132, 199, 0.34);
+}
+
+[data-theme="light"] .hand-dock-close {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+}
+
+[data-theme="light"] .hand-dock-close:hover {
+  background: rgba(225, 29, 72, 0.14);
+  border-color: rgba(225, 29, 72, 0.4);
+  color: #be123c;
+}
+
+[data-theme="light"] #hand-pip-wrap {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .hand-dock-btn {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+}
+
+[data-theme="light"] .hand-dock-btn:hover {
+  background: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-theme="light"] .hand-dock-btn.active {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.48);
+  color: #0369a1;
+}
+
+[data-theme="light"] .hand-dock-btn.danger:hover {
+  background: rgba(225, 29, 72, 0.12);
+  border-color: rgba(225, 29, 72, 0.42);
+  color: #be123c;
+}
+
+[data-theme="light"] #hand-help-popover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(2, 132, 199, 0.34);
+}
+
+[data-theme="light"] .hand-help-title {
+  color: #0284c7;
+}
+
+[data-theme="light"] .hand-help-row {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .hand-help-key {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.34);
+}

@@ -36,6 +36,7 @@ Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anfo
   14. Signifikanztest, Ablehnungsbereich & $\alpha$-/$\beta$-Fehler (`hyptest`)
   15. Konfidenzintervalle & Stichproben-Überdeckung (`confidence`)
 - **iPad- & Multi-Touch-Optimierung**: Echtes 2-Finger-Pinch-Zoom & Pan direkt im Graphen ohne Browser-Seitenzoom sowie per Finger drehbare 3D-Simulationen.
+- **21-Punkte-Handgesten-Steuerung (MediaPipe)**: Optionale Eingabeauswahl zum Start (*Touch & Maus* vs. *Handgesten-Steuerung*) sowie jederzeitiger Wechsel im HUD (`✋ Handgesten` oder Taste `H`). Mit 1× Daumen-Zeigefinger-Pinch lassen sich Themen öffnen, verschieben, Listen scrollen, Schieberegler bedienen, 3D-Simulationen drehen und ins Karo-Rechenfeld zeichnen; 2× Pinch zoomt und verschiebt den Graphen (inkl. wählbarem PiP-/AR-Kamerahintergrund).
 
 ## Projektstruktur
 
@@ -44,7 +45,8 @@ Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anfo
 ├── mathe-lk-niedersachsen.html  # Weiterleitung auf index.html
 ├── css/
 │   ├── base.css                 # Obsidian-Design, HUD, iPad-Touch-Regeln
-│   └── modals.css               # Dynamische Masken, CAS-Fenster, Simulationen
+│   ├── modals.css               # Dynamische Masken, CAS-Fenster, Simulationen
+│   └── hand-tracking.css        # Start-Auswahl, Hand-Dock, PiP/AR & Overlay-Styles
 ├── data/
 │   ├── curriculum-meta.js       # Kategorien, CAS-Helfer, Querverbindungen
 │   ├── analysis.js              # Root + Analysis-Knoten
@@ -57,6 +59,7 @@ Interaktive Wissenslandkarte für den **Mathematik-Leistungskurs (erhöhtes Anfo
 │   ├── layout.js                # Radial-Sektor-Layout & Kollisionsauflösung
 │   ├── graph-canvas.js          # HiDPI Canvas-Engine & Arc-Kameraflug
 │   ├── gestures.js              # iPad Multi-Touch 2-Finger-Pinch & Pan
+│   ├── hand-tracking.js         # MediaPipe 21-Punkte-Handtracking & Gestensteuerung
 │   ├── scratchpad.js            # Apple-Pencil-Karo-Rechenfeld (Palm Rejection)
 │   ├── modal-views.js           # 4 kontextabhängige Masken, Aufgabenkarten & Notizen
 │   ├── exam-trainer.js          # Klausur-Mix ohne Themen-Spoiler & Timer

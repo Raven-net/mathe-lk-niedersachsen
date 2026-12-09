@@ -10,12 +10,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/hand-tracking.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="canvas-wrap">
+    <video id="hand-webcam" autoplay playsinline muted></video>
     <canvas id="graph-canvas"></canvas>
   </div>
+  <canvas id="hand-overlay-canvas" aria-hidden="true"></canvas>
 
   <!-- Top HUD -->
   <header class="hud-top">
@@ -74,6 +77,7 @@
         <span id="progress-text" class="progress-text">0 / 0</span>
       </div>
       <button id="btn-exam-mix" class="icon-btn exam-mix-btn" type="button" title="Zufällige Aufgaben ohne Themen-Spoiler für die Klausurvorbereitung">🎯 Klausur-Mix</button>
+      <button id="btn-hand-mode" class="icon-btn hand-mode-btn" type="button" title="Handgesten-Steuerung per Webcam aktivieren oder beenden (H)">✋ Handgesten</button>
       <button id="btn-theme-toggle" class="icon-btn" type="button" title="Zwischen Dunkel- und Hell-Modus wechseln">☀ Hell</button>
     </div>
   </header>
@@ -87,7 +91,7 @@
     <span class="legend-item"><span style="color:#fb7185;font-size:11px;line-height:1;">?</span>Offene Frage</span>
     <span class="legend-item"><span class="dot" style="background:#fbbf24"></span>eA</span>
     <span style="color:var(--text-dim);">·</span>
-    <span>2 Finger: Zoom &amp; Pan · Tipp: Thema · Doppeltipp: Klappen</span>
+    <span id="hud-input-hint">2 Finger: Zoom &amp; Pan · Tipp: Thema · Doppeltipp: Klappen</span>
   </div>
 
   <div class="hud-bottom-right">
@@ -165,6 +169,92 @@
 
   <div id="toast" class="toast"></div>
 
+  <!-- Eingabemodus-Auswahl zum Start -->
+  <div id="input-mode-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="input-mode-heading">
+    <div class="input-mode-card">
+      <div class="input-mode-eyebrow">Mathematik LK · Niedersachsen (eA)</div>
+      <h1 id="input-mode-heading" class="input-mode-title">Wie möchtest du den Wissensgraphen steuern?</h1>
+      <p class="input-mode-sub">
+        Wähle die klassische Bedienung per Touch/Maus oder aktiviere die berührungslose 21-Punkte-Handgesten-Steuerung über die Kamera. Du kannst jederzeit oben rechts wechseln.
+      </p>
+
+      <div class="input-mode-grid">
+        <button id="btn-start-classic" class="mode-option-card mode-option-classic" type="button">
+          <div class="mode-option-head">
+            <span class="mode-option-icon" aria-hidden="true">🖱</span>
+            <span class="mode-option-badge">iPad · Laptop · PC</span>
+          </div>
+          <div class="mode-option-name">Touch &amp; Maus</div>
+          <div class="mode-option-desc">
+            Sofort startklar mit 2-Finger-Pinch-Zoom, Mausrad, Tastaturkürzeln und Apple-Pencil-Unterstützung im Rechenfeld.
+          </div>
+          <div class="mode-option-tags">
+            <span class="mode-option-tag">Keine Kamera nötig</span>
+            <span class="mode-option-tag">Apple Pencil bereit</span>
+          </div>
+          <span class="mode-option-cta">Klassisch starten</span>
+        </button>
+
+        <button id="btn-start-hand" class="mode-option-card mode-option-hand" type="button">
+          <div class="mode-option-head">
+            <span class="mode-option-icon" aria-hidden="true">✋</span>
+            <span class="mode-option-badge">Webcam · 21-Punkte-KI</span>
+          </div>
+          <div class="mode-option-name">Handgesten-Steuerung</div>
+          <div class="mode-option-desc">
+            Steuere Graph, Menüs, Regler und 3D-Simulationen direkt in der Luft per Daumen-Zeigefinger-Pinch – lokal im Browser via MediaPipe.
+          </div>
+          <div class="mode-option-tags">
+            <span class="mode-option-tag">1× Pinch: Öffnen &amp; Ziehen</span>
+            <span class="mode-option-tag">2× Pinch: Zoom &amp; Pan</span>
+            <span class="mode-option-tag">Auch für 3D-Simulationen &amp; Karo</span>
+          </div>
+          <span class="mode-option-cta">Mit Kamera starten</span>
+        </button>
+      </div>
+
+      <div class="input-mode-footer">
+        <label class="input-mode-remember-label">
+          <input id="input-mode-remember" type="checkbox" />
+          <span>Klassischen Modus merken (Auswahl beim nächsten Start überspringen)</span>
+        </label>
+        <span class="input-mode-hint-pill">Wechsel jederzeit über „✋ Handgesten“ oder Taste H</span>
+      </div>
+
+      <div id="hand-start-status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Schwebendes Hand-Tracking Dock & Gesten-Hilfe -->
+  <aside id="hand-dock" aria-label="Handgesten-Steuerung">
+    <div class="hand-dock-head">
+      <div class="hand-status-wrap">
+        <span id="hand-status-dot" class="idle"></span>
+        <span id="hand-status-label">Handgesten aktiv</span>
+      </div>
+      <button id="btn-hand-dock-close" class="hand-dock-close" type="button" title="Handgesten beenden">×</button>
+    </div>
+    <div id="hand-pip-wrap">
+      <canvas id="hand-pip-canvas"></canvas>
+    </div>
+    <div class="hand-dock-actions">
+      <button id="btn-hand-cam-mode" class="hand-dock-btn active" type="button" title="Kamera-Ansicht umschalten: PiP / AR / Aus">PiP</button>
+      <button id="btn-hand-skeleton" class="hand-dock-btn active" type="button" title="Handskelett ein-/ausblenden (S)">Skelett</button>
+      <button id="btn-hand-help" class="hand-dock-btn" type="button" title="Gesten-Hilfe anzeigen">?</button>
+      <button id="btn-hand-stop" class="hand-dock-btn danger" type="button" title="Handgesten beenden (H)">Stop</button>
+    </div>
+  </aside>
+
+  <div id="hand-help-popover" role="dialog" aria-label="Handgesten-Übersicht">
+    <div class="hand-help-title">Handgesten-Steuerung</div>
+    <div class="hand-help-row"><span class="hand-help-key">Offene Hand</span><span class="hand-help-desc">Cursor auf Knoten &amp; Buttons führen</span></div>
+    <div class="hand-help-row"><span class="hand-help-key">1× Pinch (kurz)</span><span class="hand-help-desc">Thema / Button / Tab öffnen &amp; klicken</span></div>
+    <div class="hand-help-row"><span class="hand-help-key">2× Pinch (kurz)</span><span class="hand-help-desc">Zweig ein- oder ausklappen</span></div>
+    <div class="hand-help-row"><span class="hand-help-key">1× Pinch + Ziehen</span><span class="hand-help-desc">Graph verschieben, Regler &amp; 3D drehen, scrollen</span></div>
+    <div class="hand-help-row"><span class="hand-help-key">2× Pinch (2 Hände)</span><span class="hand-help-desc">Stufenlos in den Graphen zoomen &amp; bewegen</span></div>
+    <div class="hand-help-row"><span class="hand-help-key">H / S / I</span><span class="hand-help-desc">Handmodus · Skelett · Gesten-Badges</span></div>
+  </div>
+
   <!-- Modulare Softwarepaket-Skripte (laeuft ueber Web-Hosting und file://) -->
   <script src="data/curriculum-meta.js"></script>
   <script src="data/analysis.js"></script>
@@ -185,6 +275,7 @@
   <script src="js/scratchpad.js"></script>
   <script src="js/modal-views.js"></script>
   <script src="js/exam-trainer.js"></script>
+  <script src="js/hand-tracking.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
